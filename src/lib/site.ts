@@ -7,6 +7,8 @@ export const contact = {
   email: "info@asfraservices.com",
   instagramHandle: "@asfraservices",
   instagramUrl: "https://instagram.com/asfraservices",
+  // Legal business address (clients are served by phone and WhatsApp, not in person).
+  address: { street: "1005 Spring Garden Rd", city: "Miami", region: "FL", zip: "33136" },
 } as const;
 
 export function whatsappLink(text?: string) {

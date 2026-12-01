@@ -3,6 +3,7 @@ import { geoAlbersUsa, geoBounds, geoContains, geoPath } from "d3-geo";
 import type { Feature, Geometry } from "geojson";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
+import albersTopo from "us-atlas/states-albers-10m.json";
 import statesTopo from "us-atlas/states-10m.json";
 import { STATES, type StateCode } from "./site";
 
@@ -101,4 +102,38 @@ export function getUsMap(): UsMapData {
     grid,
   };
   return cache;
+}
+
+export type FlatMap = {
+  /** Outlines of every state ASFRA does not work in, as one path. */
+  base: string;
+  /** Each active state: path, visual centre and bounding box [x0, y0, x1, y1]. */
+  act: Record<StateCode, { d: string; c: [number, number]; b: [number, number, number, number] }>;
+};
+
+let flatCache: FlatMap | null = null;
+
+/** Flat U.S. map (975×610, already projected) for the "Dónde trabajamos" tour. */
+export function getFlatMap(): FlatMap {
+  if (flatCache) return flatCache;
+  const topo = albersTopo as unknown as Topology<{ states: GeometryCollection }>;
+  const features = feature(topo, topo.objects.states).features as Feature<Geometry>[];
+  const path = geoPath().digits(1);
+  const fipsToCode = new Map<string, StateCode>(STATES.map((s) => [s.fips, s.code]));
+  const r1 = (n: number) => Math.round(n * 10) / 10;
+  let base = "";
+  const act = {} as FlatMap["act"];
+  for (const f of features) {
+    const code = fipsToCode.get(String(f.id));
+    const d = path(f) ?? "";
+    if (!code) {
+      base += d;
+      continue;
+    }
+    const [[x0, y0], [x1, y1]] = path.bounds(f);
+    const [cx, cy] = path.centroid(f);
+    act[code] = { d, c: [r1(cx), r1(cy)], b: [r1(x0), r1(y0), r1(x1), r1(y1)] };
+  }
+  flatCache = { base, act };
+  return flatCache;
 }

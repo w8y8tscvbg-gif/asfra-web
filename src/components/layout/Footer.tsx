@@ -86,9 +86,19 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
           </div>
         </div>
 
-        <p className="mt-14 text-xs text-white/45">
-          © <CurrentYear /> ASFRA SERVICES LLC. {t.footer.rights}
-        </p>
+        <div className="mt-14 flex flex-col gap-3 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <CurrentYear /> ASFRA SERVICES LLC. {t.footer.rights} {t.legal.notInsurer}
+          </p>
+          <nav aria-label={`${t.legal.privacy} · ${t.legal.terms}`} className="flex gap-5">
+            <Link href={localePath(lang, "/privacidad")} className="hover:text-white">
+              {t.legal.privacy}
+            </Link>
+            <Link href={localePath(lang, "/terminos")} className="hover:text-white">
+              {t.legal.terms}
+            </Link>
+          </nav>
+        </div>
       </div>
     </footer>
   );

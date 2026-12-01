@@ -17,6 +17,8 @@ export const quoteSchema = z.object({
   phone,
   state: z.enum(STATE_CODES, { error: "required" }),
   service: z.enum(SERVICE_SLUGS, { error: "required" }),
+  /** The visitor ticked the box agreeing to be contacted by call, text or WhatsApp (TCPA-style consent). */
+  consent: z.literal(true, { error: "consent" }),
   website: honeypot,
   lang,
 });
@@ -38,4 +40,4 @@ export const leadSchema = z.discriminatedUnion("type", [quoteSchema, agencySchem
 export type QuoteLead = z.infer<typeof quoteSchema>;
 export type AgencyLead = z.infer<typeof agencySchema>;
 export type Lead = z.infer<typeof leadSchema>;
-export type ValidationKey = "required" | "phone" | "email" | "number";
+export type ValidationKey = "required" | "phone" | "email" | "number" | "consent";

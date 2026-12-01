@@ -1,4 +1,5 @@
 import "server-only";
+import en from "@/i18n/dictionaries/en";
 import es from "@/i18n/dictionaries/es";
 import type { Lead } from "./leads";
 import { STATES, type ServiceSlug } from "./site";
@@ -60,6 +61,11 @@ export function toCrmPayload(lead: Lead) {
       service_slug: lead.service,
       service_name: es.serviceList[lead.service].name,
       requested_service: GHL_REQUESTED_SERVICE[lead.service],
+      // Proof of consent to be contacted: what the visitor agreed to and when.
+      contact_consent: "yes",
+      // The form shows a link to the policy after the text ("Ver la Política de privacidad"); keep the agreement itself.
+      contact_consent_text: (lead.lang === "en" ? en : es).wizard.consent.replace(/\s*(Ver la|See the)$/, ""),
+      contact_consent_at: base.received_at,
       agency_name: "",
       license_number: "",
       weekly_capacity: "",
@@ -78,6 +84,9 @@ export function toCrmPayload(lead: Lead) {
     service_slug: "",
     service_name: "",
     requested_service: "",
+    contact_consent: "",
+    contact_consent_text: "",
+    contact_consent_at: "",
     agency_name: lead.agencyName.trim(),
     license_number: lead.license.trim(),
     weekly_capacity: String(lead.capacity),

@@ -9,6 +9,8 @@ import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { contact, SITE_URL, STATES } from "@/lib/site";
 import "../globals.css";
+// Styles of the home sections; the quote form (also on service and contact pages) uses them too.
+import "./home.css";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -70,6 +72,21 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     url: SITE_URL,
     telephone: contact.phoneE164,
     email: contact.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: contact.address.street,
+      addressLocality: contact.address.city,
+      addressRegion: contact.address.region,
+      postalCode: contact.address.zip,
+      addressCountry: "US",
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "08:00",
+      closes: "22:00",
+    },
+    knowsLanguage: ["es", "en"],
     sameAs: [contact.instagramUrl],
     areaServed: STATES.map((s) => ({ "@type": "State", name: s.name })),
   };

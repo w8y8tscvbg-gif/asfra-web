@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Audiences } from "@/components/home/Audiences";
-import { Hero } from "@/components/home/Hero";
-import { PinnedServices } from "@/components/home/PinnedServices";
+import { ForAgencies } from "@/components/home/ForAgencies";
+import { HeroDeck } from "@/components/home/HeroDeck";
+import { HomeMotion } from "@/components/home/HomeMotion";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { Lines, Mono } from "@/components/home/Lines";
 import { QuoteSection } from "@/components/home/QuoteSection";
-import { ServiceCards } from "@/components/home/ServiceCards";
-import { StatesSection } from "@/components/home/StatesSection";
-import { RevealText } from "@/components/motion/RevealText";
-import { MapScene } from "@/components/scene/MapScene";
-import { ScrollLine } from "@/components/scene/ScrollLine";
-import { ServiceFly } from "@/components/scene/ServiceFly";
-import { container } from "@/components/ui/styles";
+import { StatesTour } from "@/components/home/StatesTour";
+import { AboutUs, Faq, HaveReady } from "@/components/home/TrustSections";
 import { hasLocale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { alternates } from "@/lib/seo";
 import { SERVICE_SLUGS } from "@/lib/site";
-import { getUsMap } from "@/lib/usMap";
+import { getFlatMap } from "@/lib/usMap";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -33,42 +30,54 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
+  const h = t.home;
 
-  const items = SERVICE_SLUGS.map((slug) => ({ slug, name: t.serviceList[slug].name, pinned: t.serviceList[slug].pinned }));
-  const cards = SERVICE_SLUGS.map((slug) => ({
-    slug,
-    href: localePath(lang, `/servicios/${slug}`),
-    name: t.serviceList[slug].name,
-    short: t.serviceList[slug].short,
-  }));
-
-  const map = getUsMap();
-  const map3d = { width: map.width, height: map.height, grid: map.grid, nodes: map.nodes };
+  const services = SERVICE_SLUGS.map((slug) => ({ slug, name: t.serviceList[slug].name, text: t.serviceList[slug].description }));
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: h.faq.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
 
   return (
-    <>
-      <MapScene data={map3d} />
-      <Hero lang={lang} t={t} />
-      <ServiceFly />
-      {/* One blue line runs down this wrapper, from the services to the quote form. */}
-      <div className="relative">
-        <ScrollLine />
-        <PinnedServices items={items} eyebrow={t.pinned.eyebrow} progress={t.pinned.progress} />
+    <div className="home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />
 
-        <section id="servicios" data-cue="services" className="scroll-mt-28 py-24 sm:py-32">
-          <div className={container}>
-            <p className="eyebrow">{t.services.eyebrow}</p>
-            <RevealText as="h2" className="mb-12 mt-4 max-w-3xl text-[2.6rem] leading-none sm:text-6xl">
-              {t.services.title}
-            </RevealText>
-            <ServiceCards cards={cards} viewLabel={t.services.viewService} />
-          </div>
-        </section>
+      {/* 1 · The title opens and the logo deals the six services */}
+      <HeroDeck
+        lead={[h.hero.lead[0], h.hero.lead[1]]}
+        word={h.hero.word}
+        services={services}
+        t={h.hero}
+        agencyHref={localePath(lang, "/agencias")}
+      />
 
-        <Audiences lang={lang} t={t} />
-        <StatesSection t={t} />
-        <QuoteSection lang={lang} t={t} brand />
-      </div>
-    </>
+      {/* 2 · For you, how it works, for agencies */}
+      <section className="jst">
+        <div className="in">
+          <Mono n="01">{h.forYou.eyebrow}</Mono>
+          <Lines lines={h.forYou.title} />
+          <p>{h.forYou.sub}</p>
+          <a className="btn blue" href="#cotizar">
+            {h.forYou.cta} ↗
+          </a>
+        </div>
+      </section>
+      <HowItWorks t={h.how} n="02" />
+      <ForAgencies t={h.agencies} n="03" href={localePath(lang, "/agencias")} />
+
+      {/* 3 · Where we work */}
+      <StatesTour map={getFlatMap()} t={{ ...h.states, counters: t.states.counters }} n="04" />
+
+      {/* About us, questions, what to have ready */}
+      <AboutUs t={h.about} n="05" />
+      <Faq t={h.faq} n="06" />
+      <HaveReady t={h.ready} n="07" />
+
+      {/* 4 · The quote form, step by step */}
+      <QuoteSection lang={lang} t={t} home n="08" />
+
+      <HomeMotion />
+    </div>
   );
 }
