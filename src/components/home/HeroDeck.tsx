@@ -67,10 +67,13 @@ export function HeroDeck({ lead, word, services, t, agencyHref }: Props) {
     };
     zone.addEventListener("focusin", focus);
 
+    // On phones the closing buttons take the whole width: WhatsApp steps aside while they are on screen.
+    const heroEnd = (on: boolean) => document.documentElement.toggleAttribute("data-hero-end", on);
+
     const draw = (now: number) => {
       const r = tr.getBoundingClientRect();
       const H = stage.clientHeight, W = stage.clientWidth;
-      if (r.bottom < -50 || r.top > innerHeight + 50) return; // off screen
+      if (r.bottom < -50 || r.top > innerHeight + 50) { heroEnd(false); return; } // off screen
       const p = reduce ? 1 : clamp01(-r.top / Math.max(1, r.height - H));
 
       // The lead words leave, "negocio" grows and the screen floods blue from it.
@@ -139,11 +142,13 @@ export function HeroDeck({ lead, word, services, t, agencyHref }: Props) {
       end.style.opacity = String(fin);
       end.style.transform = `translateY(${(1 - fin) * 20}px)`;
       end.style.visibility = fin < 0.02 ? "hidden" : "visible";
+      heroEnd(W < 640 && fin > 0.02 && r.bottom > innerHeight * 0.5);
       hint.style.opacity = p > 0.02 ? "0" : "1";
     };
     const stop = onEveryFrame(draw);
     return () => {
       stop();
+      heroEnd(false);
       zone.removeEventListener("pointerdown", down);
       zone.removeEventListener("pointermove", move);
       zone.removeEventListener("pointerup", up);

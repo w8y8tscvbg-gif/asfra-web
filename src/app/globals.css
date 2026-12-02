@@ -183,11 +183,12 @@ html.js-motion .usmap[data-animate] .m-link {
 .usmap .m-ring {
   opacity: 0;
 }
-/* The WhatsApp button steps aside while the quote form covers the bottom of the screen */
+/* The WhatsApp button steps aside while the quote form, or the hero's closing buttons on phones, use the bottom of the screen */
 .wa-fab {
   transition: opacity 0.3s, scale 0.3s;
 }
-html[data-form-bottom] .wa-fab {
+html[data-form-bottom] .wa-fab,
+html[data-hero-end] .wa-fab {
   opacity: 0;
   scale: 0.6;
   pointer-events: none;
