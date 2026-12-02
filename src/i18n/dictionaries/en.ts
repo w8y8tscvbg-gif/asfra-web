@@ -171,7 +171,7 @@ const en: Dictionary = {
       title: ["Real people", "who *help* you."],
       open: "Open now · until 10 p.m. (Miami time)",
       closed: "Closed now · we open at 8 a.m. (Miami time)",
-      team: [["Julián Ascencio", "CEO"], ["Luciana Francese", "Manager"], ["Mateo Francese", "Sales"], ["Carolina Witjens", "Sales"], ["Alejo Rivas", "Sales"]],
+      team: [["Julián Ascencio", "CEO"], ["Luciana Francese", "Manager"], ["Mateo Francese", "Sales"], ["Carolina Witjens", "Sales"], ["Alejo Ribas", "Sales"]],
       facts: [["Hours", "Every day, 8 a.m. to 10 p.m. (Miami time)"], ["Languages", "Spanish and English"], ["Where", "13 states"]],
       phoneLabel: "Phone and WhatsApp",
       emailLabel: "Email",

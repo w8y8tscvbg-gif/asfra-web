@@ -169,7 +169,7 @@ const es = {
       title: ["Personas reales", "que te *atienden*."],
       open: "Abiertos ahora · hasta las 10 p. m. (hora de Miami)",
       closed: "Cerrado ahora · abrimos a las 8 a. m. (hora de Miami)",
-      team: [["Julián Ascencio", "CEO"], ["Luciana Francese", "Manager"], ["Mateo Francese", "Ventas"], ["Carolina Witjens", "Ventas"], ["Alejo Rivas", "Ventas"]],
+      team: [["Julián Ascencio", "CEO"], ["Luciana Francese", "Manager"], ["Mateo Francese", "Ventas"], ["Carolina Witjens", "Ventas"], ["Alejo Ribas", "Ventas"]],
       facts: [["Horario", "Todos los días, de 8 a. m. a 10 p. m. (hora de Miami)"], ["Idiomas", "Español e inglés"], ["Dónde", "13 estados"]],
       phoneLabel: "Teléfono y WhatsApp",
       emailLabel: "Correo",
