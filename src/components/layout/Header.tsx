@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Logo } from "@/components/ui/Logo";
 import { btn } from "@/components/ui/styles";
+import { AUTOPILOT_ID, AUTOPILOT_NAV } from "@/content/autopilot";
 import { localePath, stripLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/es";
 
@@ -45,6 +46,8 @@ export function Header({ lang, t }: Props) {
   const links = [
     { href: `${home === "/" ? "" : home}/#servicios`, label: t.nav.services },
     { href: localePath(lang, "/agencias"), label: t.nav.agencies },
+    // Spanish-only section of the home page.
+    ...(lang === "es" ? [{ href: `/#${AUTOPILOT_ID}`, label: AUTOPILOT_NAV }] : []),
     { href: localePath(lang, "/contacto"), label: t.nav.contact },
   ];
   const quoteHref = `${home === "/" ? "" : home}/#cotizar`;
@@ -96,7 +99,7 @@ export function Header({ lang, t }: Props) {
           <ul className="hidden items-center gap-1 md:flex">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="rounded-full px-4 py-2 text-[15px] text-navy/80 transition-colors hover:text-navy">
+                <Link href={l.href} className="whitespace-nowrap rounded-full px-2.5 py-2 text-[15px] text-navy/80 transition-colors hover:text-navy lg:px-4">
                   {l.label}
                 </Link>
               </li>

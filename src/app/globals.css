@@ -188,6 +188,7 @@ html.js-motion .usmap[data-animate] .m-link {
   transition: opacity 0.3s, scale 0.3s;
 }
 html[data-form-bottom] .wa-fab,
+html[data-cover-bottom] .wa-fab,
 html[data-hero-end] .wa-fab {
   opacity: 0;
   scale: 0.6;

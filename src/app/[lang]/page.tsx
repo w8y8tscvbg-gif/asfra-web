@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Autopilot } from "@/components/home/Autopilot";
 import { ForAgencies } from "@/components/home/ForAgencies";
 import { HeroDeck } from "@/components/home/HeroDeck";
 import { HomeMotion } from "@/components/home/HomeMotion";
@@ -39,6 +40,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     mainEntity: h.faq.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
 
+  // The autopilot section (04) is only in Spanish; the sections after it are numbered accordingly.
+  const showAutopilot = lang === "es";
+  const num = (i: number) => String(i + (showAutopilot ? 1 : 0)).padStart(2, "0");
+
   return (
     <div className="home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />
@@ -65,17 +70,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
       <HowItWorks t={h.how} n="02" />
       <ForAgencies t={h.agencies} n="03" href={localePath(lang, "/agencias")} />
+      {showAutopilot ? <Autopilot n="04" /> : null}
 
       {/* 3 · Where we work */}
-      <StatesTour map={getFlatMap()} t={{ ...h.states, counters: t.states.counters }} n="04" />
+      <StatesTour map={getFlatMap()} t={{ ...h.states, counters: t.states.counters }} n={num(4)} />
 
       {/* About us, questions, what to have ready */}
-      <AboutUs t={h.about} n="05" />
-      <Faq t={h.faq} n="06" />
-      <HaveReady t={h.ready} n="07" />
+      <AboutUs t={h.about} n={num(5)} />
+      <Faq t={h.faq} n={num(6)} />
+      <HaveReady t={h.ready} n={num(7)} />
 
       {/* 4 · The quote form, step by step */}
-      <QuoteSection lang={lang} t={t} home n="08" />
+      <QuoteSection lang={lang} t={t} home n={num(8)} />
 
       <HomeMotion />
     </div>

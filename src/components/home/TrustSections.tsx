@@ -82,34 +82,40 @@ export function AboutUs({ t, n }: { t: AboutText; n: string }) {
   );
 }
 
+/** List of questions; one answer open at a time. */
+export function Accordion({ items, idPrefix }: { items: string[][]; idPrefix: string }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <div className="faq">
+      {items.map(([q, a], i) => {
+        const isOpen = open === i;
+        return (
+          <div className={`qa rv${isOpen ? " open" : ""}`} key={q}>
+            <button type="button" aria-expanded={isOpen} aria-controls={`${idPrefix}-${i}`} onClick={() => setOpen(isOpen ? -1 : i)}>
+              <span className="qn">{String(i + 1).padStart(2, "0")}</span>
+              <span>{q}</span>
+              <span className="pm" aria-hidden />
+            </button>
+            <div className="ans" id={`${idPrefix}-${i}`} role="region">
+              <div>
+                <p>{a}</p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Questions that stop people from writing, answered with what ASFRA confirmed. */
 export function Faq({ t, n }: { t: Dictionary["home"]["faq"]; n: string }) {
-  const { eyebrow, title, items } = t;
-  const [open, setOpen] = useState(0);
   return (
     <section className="x" id="preguntas">
       <div className="in">
-        <Mono n={n}>{eyebrow}</Mono>
-        <Lines lines={title} />
-        <div className="faq">
-          {items.map(([q, a], i) => {
-            const isOpen = open === i;
-            return (
-              <div className={`qa rv${isOpen ? " open" : ""}`} key={q}>
-                <button type="button" aria-expanded={isOpen} aria-controls={`faq-${i}`} onClick={() => setOpen(isOpen ? -1 : i)}>
-                  <span className="qn">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{q}</span>
-                  <span className="pm" aria-hidden />
-                </button>
-                <div className="ans" id={`faq-${i}`} role="region">
-                  <div>
-                    <p>{a}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <Mono n={n}>{t.eyebrow}</Mono>
+        <Lines lines={t.title} />
+        <Accordion items={t.items} idPrefix="faq" />
       </div>
     </section>
   );

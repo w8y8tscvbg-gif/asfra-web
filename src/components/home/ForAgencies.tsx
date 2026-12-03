@@ -39,8 +39,6 @@ export function ForAgencies({ t, n, href }: { t: AgenciesText; n: string; href: 
       // The blue comes in with a curved top that flattens as it reaches the top of the screen.
       const R = 190 * clamp01(r.top / H);
       bg.style.borderRadius = R > 0.5 ? `50% 50% 0 0 / ${R}px ${R}px 0 0` : "";
-      const onBlue = r.top < H * 0.55 && r.bottom > H * 0.45;
-      document.documentElement.toggleAttribute("data-on-blue", onBlue);
       if (r.bottom < 0 || r.top > H) return;
 
       const p = reduce ? 1 : clamp01(-r.top / Math.max(1, r.height - stage.clientHeight));
@@ -88,15 +86,11 @@ export function ForAgencies({ t, n, href }: { t: AgenciesText; n: string; href: 
       cta.style.opacity = String(g);
       cta.style.transform = `translateY(${(1 - g) * 14}px)`;
     };
-    const stop = onScrollFrame(update);
-    return () => {
-      stop();
-      document.documentElement.removeAttribute("data-on-blue");
-    };
+    return onScrollFrame(update);
   }, [t]);
 
   return (
-    <section className="jag curve" ref={root} id="agencias">
+    <section className="jag curve" ref={root} id="agencias" data-blue>
       <div className="bg" />
       <div className="jstage">
         <div className="in">

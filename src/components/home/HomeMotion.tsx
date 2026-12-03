@@ -15,6 +15,9 @@ export function HomeMotion() {
     const heads = Array.from(document.querySelectorAll<HTMLElement>(".home .jl"));
     const blocks = Array.from(document.querySelectorAll<HTMLElement>(".home .rv"));
     const hero = document.querySelector<HTMLElement>(".home .q-track");
+    const blues = Array.from(document.querySelectorAll<HTMLElement>(".home [data-blue]"));
+    const covers = Array.from(document.querySelectorAll<HTMLElement>(".home [data-cover]"));
+    const html = document.documentElement;
     const bud = buddy.current!;
     const img = bud.querySelector("img")!;
 
@@ -32,9 +35,22 @@ export function HomeMotion() {
       // The logo comes in once the first screen (title + services) is over.
       const heroEnd = hero ? hero.getBoundingClientRect().bottom : 0;
       bud.classList.toggle("on", heroEnd < 120);
+      // Behind the corner logo: blue sections make it glow; an embedded form hides it and the WhatsApp button.
+      const y = innerHeight - 48;
+      const behind = (el: HTMLElement) => {
+        const r = el.getBoundingClientRect();
+        return r.top < y && r.bottom > y;
+      };
+      html.toggleAttribute("data-on-blue", blues.some(behind));
+      html.toggleAttribute("data-cover-bottom", covers.some((el) => behind(el) && el.getBoundingClientRect().right > innerWidth - 90));
       if (!reduce) img.style.transform = `perspective(260px) rotateY(${Math.sin(scrollY / 140) * 38}deg)`;
     };
-    return onScrollFrame(update);
+    const stop = onScrollFrame(update);
+    return () => {
+      stop();
+      html.removeAttribute("data-on-blue");
+      html.removeAttribute("data-cover-bottom");
+    };
   }, []);
 
   return (
