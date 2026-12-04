@@ -11,6 +11,8 @@ import { contact, SITE_URL, STATES } from "@/lib/site";
 import "../globals.css";
 // Styles of the home sections; the quote form (also on service and contact pages) uses them too.
 import "./home.css";
+// The front door, its glass and the pages behind each door.
+import "./gate.css";
 
 const display = Space_Grotesk({
   subsets: ["latin"],

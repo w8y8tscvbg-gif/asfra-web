@@ -1,0 +1,205 @@
+/* The front door (approved demo v3): liquid glass over moving brand light, the intro, and the
+   view transition that turns each glass button into the header of its page. */
+@property --sx { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
+
+:root {
+  --g-deep: #0a2f87; --g-royal: #005dff; --g-sky: #7fb0ff; --g-night: #06123a; --g-navy: #0e1a3d;
+  --g-soft: #eef3ff; --g-muted: #55627f;
+  --g-e: cubic-bezier(.2, .8, .2, 1); --g-spring: cubic-bezier(.3, 1.32, .5, 1);
+}
+
+/* ---------- moving light ---------- */
+.g-sky { position: absolute; inset: 0; overflow: hidden; background: #f4f7ff; pointer-events: none; z-index: -1; }
+.g-sky.night { background: var(--g-deep); }
+.g-sky .blob, .gate .blob { position: absolute; width: 85vmax; aspect-ratio: 1; border-radius: 50%; animation: g-wander 22s ease-in-out infinite alternate; }
+.g-sky .b1, .gate .b1 { left: -35vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(0, 93, 255, .6), transparent); }
+.g-sky .b2 { right: -40vmax; top: 2vmax; background: radial-gradient(closest-side, rgba(127, 176, 255, .75), transparent); animation-duration: 26s; animation-delay: -8s; }
+.g-sky .b3, .gate .b3 { left: -22vmax; bottom: -45vmax; background: radial-gradient(closest-side, rgba(10, 47, 135, .55), transparent); animation-duration: 30s; animation-delay: -15s; }
+.g-sky .b4 { right: -30vmax; bottom: -40vmax; width: 60vmax; background: radial-gradient(closest-side, rgba(0, 93, 255, .5), transparent); animation-duration: 19s; animation-delay: -4s; }
+.g-sky.night .b1 { background: radial-gradient(closest-side, rgba(0, 93, 255, .85), transparent); }
+.g-sky.night .b3 { background: radial-gradient(closest-side, rgba(127, 176, 255, .45), transparent); }
+@keyframes g-wander { 0% { translate: 0 0; scale: 1; } 50% { translate: 12vmax 8vmax; scale: 1.1; } 100% { translate: -6vmax 14vmax; scale: .95; } }
+.g-sky .dot { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgba(255, 255, 255, 0)); animation: g-float linear infinite; }
+@keyframes g-float { from { translate: 0 0; } to { translate: var(--dx) -120vh; } }
+
+/* ---------- liquid glass ---------- */
+.glass {
+  position: relative; border: 0; border-radius: 30px; isolation: isolate; color: var(--g-navy);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .26) 55%, rgba(255, 255, 255, .4));
+  -webkit-backdrop-filter: blur(24px) saturate(190%); backdrop-filter: blur(24px) saturate(190%);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .95), inset 0 -2px 2px rgba(255, 255, 255, .35), inset 0 -24px 40px -26px rgba(0, 93, 255, .35), inset 0 0 0 1px rgba(255, 255, 255, .45), 0 28px 60px -28px rgba(10, 47, 135, .6);
+}
+.glass.blue {
+  background: linear-gradient(150deg, rgba(10, 47, 135, .85), rgba(0, 93, 255, .5) 60%, rgba(60, 130, 255, .6)); color: #fff;
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .6), inset 0 -2px 2px rgba(255, 255, 255, .18), inset 0 -24px 40px -26px rgba(127, 176, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .2), 0 28px 60px -26px rgba(7, 13, 34, .75);
+}
+/* the moving highlight: drifts on its own, follows the pointer once it moves */
+.glass::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: radial-gradient(200px circle at var(--mx, var(--sx)) var(--my, 0%), rgba(255, 255, 255, .85), transparent 65%);
+  opacity: .75; animation: g-spec 7s ease-in-out infinite alternate;
+}
+.glass.blue::before { opacity: .38; }
+@keyframes g-spec { from { --sx: 15%; } to { --sx: 85%; } }
+/* the rim, with a faint cool fringe like real glass */
+.glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1.5px;
+  background: linear-gradient(150deg, #fff, rgba(160, 232, 255, .5) 20%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 62%, rgba(190, 170, 255, .45) 85%, rgba(255, 255, 255, .8));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+/* ---------- the two objects ---------- */
+.obj { width: 94px; height: 94px; flex: none; overflow: visible; display: block; }
+.obj .float { animation: g-sway 5s ease-in-out infinite; transform-origin: 60px 70px; transform-box: view-box; }
+@keyframes g-sway { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-3px); } }
+.obj .shadow { animation: g-shrink 5s ease-in-out infinite; transform-origin: 60px 112px; transform-box: view-box; }
+@keyframes g-shrink { 0%, 100% { transform: scaleX(1); opacity: .35; } 50% { transform: scaleX(.85); opacity: .25; } }
+.obj .check { stroke-dasharray: 62; stroke-dashoffset: 0; }
+.act .obj .check { animation: g-draw .7s var(--g-e) both; }
+@keyframes g-draw { from { stroke-dashoffset: 62; } to { stroke-dashoffset: 0; } }
+.obj .glint { opacity: 0; }
+.act .obj .glint { animation: g-glint .8s var(--g-e) .25s both; }
+@keyframes g-glint { 0% { opacity: 0; transform: translateX(-50px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateX(60px); } }
+.act .obj .shield { animation: g-pop .6s var(--g-spring) both; transform-origin: 60px 60px; transform-box: view-box; }
+@keyframes g-pop { 0% { transform: scale(1); } 40% { transform: scale(1.15) rotate(-5deg); } 100% { transform: scale(1); } }
+.obj .win { fill: #21409c; transition: fill .25s; }
+.obj .win.on { fill: #cfe0ff; }
+.act .obj .win { fill: #eaf2ff; transition-delay: calc(var(--k) * 40ms); }
+.obj .beacon { animation: g-blink 1.6s steps(2) infinite; }
+@keyframes g-blink { 50% { opacity: .25; } }
+.obj .door { transform-origin: 52px 104px; transform-box: view-box; transition: transform .5s var(--g-spring) .3s; }
+.act .obj .door { transform: scaleX(.2); }
+.obj .bubble { opacity: 0; transform: translateY(8px) scale(.6); transform-origin: 94px 30px; transform-box: view-box; }
+.act .obj .bubble { animation: g-bubble .6s var(--g-spring) .35s both; }
+@keyframes g-bubble { to { opacity: 1; transform: none; } }
+.obj .spark { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.act .obj .spark { animation: g-spark .7s var(--g-e) .2s both; }
+@keyframes g-spark { 0% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* ---------- the door ---------- */
+html.on-gate { overflow: hidden; }
+/* the door has no menu, footer or WhatsApp bubble: only its two buttons */
+html.on-gate [data-chrome], html.on-gate body > footer, html.on-gate .wa-fab { display: none; }
+.gate { position: fixed; inset: 0; z-index: 60; overflow: auto; isolation: isolate; background: #f4f7ff; color: var(--g-navy); }
+.g-entry {
+  min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(18px, 3svh, 30px); padding: 28px 18px calc(28px + env(safe-area-inset-bottom, 0px));
+}
+.g-top { text-align: center; }
+.g-top .g-logo { width: 60px; height: 60px; margin: 0 auto 14px; filter: drop-shadow(0 10px 18px rgba(10, 47, 135, .25)); }
+.g-top h1 { font: 700 clamp(32px, 8.6vw, 56px)/1.06 var(--font-display), ui-sans-serif, system-ui, sans-serif; letter-spacing: -.03em; margin: 0; text-wrap: balance; color: var(--g-navy); }
+.g-top h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+.g-top h1 .w > span { display: inline-block; }
+.g-top p { margin: 10px 0 0; color: var(--g-muted); font-size: 16px; }
+.g-choices { display: grid; gap: 16px; width: min(100%, 520px); }
+.gate .choice {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 16px 18px 16px 12px;
+  text-align: left; min-height: 122px; text-decoration: none; transition: scale .5s var(--g-spring); animation: g-bob 6s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.gate .choice:nth-child(2) { animation-delay: -3s; }
+.gate .choice:active { scale: .96; }
+.gate .choice:focus-visible { outline: 3px solid var(--g-sky); outline-offset: 4px; }
+.gate .choice b { display: block; font: 700 clamp(28px, 7.4vw, 38px)/1.05 var(--font-display), ui-sans-serif, system-ui, sans-serif; letter-spacing: -.025em; }
+.gate .choice small { display: block; margin-top: 5px; font-size: 15px; line-height: 1.35; opacity: .75; }
+.gate .go { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; background: var(--g-royal); color: #fff; box-shadow: 0 8px 18px -8px rgba(0, 93, 255, .8); transition: translate .4s var(--g-spring); }
+.gate .choice:hover .go { translate: 4px 0; }
+.gate .blue .go { background: #fff; color: var(--g-deep); }
+@keyframes g-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.g-lang { font-size: 14px; font-weight: 600; color: var(--g-muted); padding: 10px 14px; border-radius: 999px; text-decoration: none; }
+.g-lang:hover { color: var(--g-navy); }
+@media (min-width: 780px) {
+  .g-choices { grid-template-columns: 1fr 1fr; width: min(100%, 900px); }
+  .gate .choice { grid-template-columns: 1fr auto; grid-template-rows: auto auto; padding: 26px; min-height: 300px; align-content: space-between; }
+  .gate .choice .obj { grid-column: 1 / -1; width: 132px; height: 132px; }
+  .gate .choice .go { align-self: end; }
+}
+
+/* ---------- intro ---------- */
+.g-intro { display: none; position: absolute; inset: 0; z-index: 20; cursor: pointer; }
+html.gate-intro .g-intro { display: block; }
+.g-intro .curtain { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 42%, #0e2c86, var(--g-night) 70%); }
+.g-intro .curtain .blob { opacity: .8; }
+.g-intro svg.drops { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.g-intro .ilogo { position: absolute; width: 76px; height: 76px; margin: -38px 0 0 -38px; z-index: 2; }
+.g-intro .skip {
+  position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 3; border: 0; border-radius: 999px;
+  padding: 10px 18px; min-height: 42px; font-size: 14px; font-weight: 600; color: #fff; background: rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer;
+}
+html.gate-intro .gate .g-logo, html.gate-intro .gate .g-top p, html.gate-intro .gate .choice, html.gate-intro .gate .g-lang { opacity: 0; }
+html.gate-intro .gate .g-top h1 .w > span { translate: 0 110%; }
+
+/* ---------- the pages behind each door ---------- */
+.g-band { position: relative; isolation: isolate; overflow: hidden; padding: 128px 0 34px; }
+.g-band.night { color: #fff; }
+.g-in { width: min(1080px, 100% - 2 * max(4vw, 14px)); margin: 0 auto; display: grid; gap: 14px; }
+.g-hero { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 22px 22px 26px; }
+.g-hero .obj { width: 112px; height: 112px; }
+.g-hero h1 { font: 700 clamp(40px, 11vw, 72px)/1 var(--font-display), ui-sans-serif, system-ui, sans-serif; letter-spacing: -.03em; margin: 0; }
+.g-hero p { margin: 8px 0 0; font-size: 17px; opacity: .8; }
+.g-card { border-radius: 24px; padding: 22px; }
+.g-card h2 { font: 700 25px/1.1 var(--font-display), ui-sans-serif, system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 14px; }
+.g-lead { font-size: 20px; line-height: 1.35; margin: 0 0 16px; max-width: 30ch; }
+.g-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: var(--g-royal); color: #fff; font-weight: 600; padding: 14px 22px; min-height: 48px; text-decoration: none; transition: scale .3s var(--g-spring), background-color .2s; }
+.g-btn:hover { background: #0050dc; }
+.g-btn:active { scale: .97; }
+.g-svc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.g-svc a { display: block; height: 100%; border-radius: 18px; overflow: hidden; background: rgba(255, 255, 255, .72); color: inherit; text-decoration: none; transition: translate .4s var(--g-spring), box-shadow .3s; }
+.g-svc a:hover { translate: 0 -3px; box-shadow: 0 18px 34px -22px rgba(10, 47, 135, .55); }
+.g-svc img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.g-svc span { display: block; padding: 10px 12px 12px; font-size: 14px; line-height: 1.35; color: var(--g-muted); }
+.g-svc b { display: block; color: var(--g-navy); font-size: 15px; }
+.g-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
+.g-steps li { display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: center; counter-increment: s; }
+.g-steps li::before { content: counter(s); width: 42px; height: 42px; border-radius: 50%; background: var(--g-royal); color: #fff; display: grid; place-items: center; font: 700 18px var(--font-display), sans-serif; }
+.g-steps b { display: block; }
+.g-steps span { color: var(--g-muted); font-size: 15px; }
+.g-offers { display: grid; gap: 14px; }
+.g-offer { color: var(--g-navy); }
+/* on the night band the offers are frosted white, so their text reads clearly */
+.g-band.night .g-offer { background: linear-gradient(150deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .8) 60%, rgba(255, 255, 255, .88)); }
+.g-offer h2 { margin: 14px 0 8px; }
+.g-offer p { margin: 0 0 16px; color: #44506e; }
+.g-tag { display: inline-block; font-size: 14px; font-weight: 600; color: var(--g-royal); background: var(--g-soft); border-radius: 999px; padding: 6px 12px; }
+.g-chips { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.g-chips li { background: var(--g-soft); border-radius: 999px; padding: 7px 12px; font-size: 14px; color: #44506e; }
+.g-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.g-facts div { background: var(--g-soft); border-radius: 14px; padding: 8px 12px; font-size: 14px; color: #44506e; }
+.g-facts b { display: block; font: 700 20px/1.1 var(--font-display), sans-serif; color: var(--g-navy); }
+.g-note { margin: 8px 0 0; font-size: 15px; opacity: .85; }
+.g-note a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 780px) {
+  .g-band { padding: 140px 0 56px; }
+  .g-hero { padding: 26px 30px 30px; }
+  .g-svc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+  .g-steps li { grid-template-columns: 1fr; }
+  .g-offers { grid-template-columns: 1fr 1fr; }
+  .g-offers.one { grid-template-columns: minmax(0, 640px); }
+}
+/* "For you" laid out once out of sight while the door shows (see Gate) */
+.g-warm { position: fixed; left: 0; top: 0; width: 100%; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; z-index: -1; }
+/* the parts of the page rise in after the glass lands */
+.g-rise { animation: g-rise .9s var(--g-spring) both; animation-delay: calc(var(--i, 0) * 80ms + 380ms); }
+@keyframes g-rise { from { opacity: 0; translate: 0 40px; scale: .95; } to { opacity: 1; translate: 0; scale: 1; } }
+/* Piloto Automático as its own page: its dark opening sits under the fixed menu */
+.pa-page .pa > .pa-b.pa-dark:first-child { padding-top: 136px; }
+
+/* ---------- door → page: the glass morphs into the header ---------- */
+::view-transition-group(.morph) { animation-duration: .8s; animation-timing-function: cubic-bezier(.3, 1.2, .5, 1); }
+::view-transition-old(.morph), ::view-transition-new(.morph) { height: 100%; }
+/* the door steps back, the page rises in; for agencies the night spreads from the button */
+::view-transition-old(.door-recede) { animation: .42s var(--g-e) both g-recede; }
+::view-transition-old(.door-hold) { animation: .5s var(--g-e) .3s both g-recede; }
+::view-transition-new(.door-arrive) { animation: .6s var(--g-e) .3s both g-arrive; }
+::view-transition-new(.door-wave) { animation: .8s cubic-bezier(.65, 0, .35, 1) both g-wave; }
+@keyframes g-recede { to { opacity: 0; scale: .94; filter: blur(6px); } }
+@keyframes g-arrive { from { opacity: 0; translate: 0 26px; } }
+@keyframes g-wave { from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); } to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gate *, .gate *::before, .gate *::after, .g-band *, .g-band *::before, .g-band *::after, .glass::before { animation: none !important; transition-duration: .01ms !important; }
+  .g-rise { animation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

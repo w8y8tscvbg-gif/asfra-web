@@ -1,6 +1,13 @@
 /** "Agencia en Piloto Automático": social media service for agencies. Spanish only, so /en does not show it. */
 export const AUTOPILOT_ID = "piloto-automatico";
 export const AUTOPILOT_NAV = "Piloto Automático";
+export const AUTOPILOT_PATH = "/piloto-automatico";
+export const autopilotMeta = {
+  title: "Agencia en Piloto Automático · ASFRA SERVICES",
+  description:
+    "Tu agencia de seguros en redes sin grabar ni aprender nada: lees un guion en una nota de voz y publicamos videos con tu voz.",
+  cta: "Ver Piloto Automático",
+};
 
 export const autopilot = {
   name: "Agencia en Piloto Automático",

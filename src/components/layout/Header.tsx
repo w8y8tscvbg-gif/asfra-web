@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Logo } from "@/components/ui/Logo";
 import { btn } from "@/components/ui/styles";
-import { AUTOPILOT_ID, AUTOPILOT_NAV } from "@/content/autopilot";
+import { AUTOPILOT_NAV, AUTOPILOT_PATH } from "@/content/autopilot";
 import { localePath, stripLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/es";
 
@@ -43,14 +43,15 @@ export function Header({ lang, t }: Props) {
   }, [menuOpen]);
 
   const home = localePath(lang, "/");
+  const forYou = localePath(lang, "/para-ti");
   const links = [
-    { href: `${home === "/" ? "" : home}/#servicios`, label: t.nav.services },
+    { href: `${forYou}#servicios`, label: t.nav.services },
     { href: localePath(lang, "/agencias"), label: t.nav.agencies },
-    // Spanish-only section of the home page.
-    ...(lang === "es" ? [{ href: `/#${AUTOPILOT_ID}`, label: AUTOPILOT_NAV }] : []),
+    // Spanish-only page.
+    ...(lang === "es" ? [{ href: AUTOPILOT_PATH, label: AUTOPILOT_NAV }] : []),
     { href: localePath(lang, "/contacto"), label: t.nav.contact },
   ];
-  const quoteHref = `${home === "/" ? "" : home}/#cotizar`;
+  const quoteHref = `${forYou}#cotizar`;
   const rest = stripLocale(pathname);
   const otherLang: Locale = lang === "es" ? "en" : "es";
   const switchHref = localePath(otherLang, rest);
@@ -59,12 +60,12 @@ export function Header({ lang, t }: Props) {
 
   return (
     <>
-      <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-navy">
+      <a href="#contenido" data-chrome className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-navy">
         {t.nav.skip}
       </a>
 
       {barOpen && (
-        <div className="relative z-40 flex h-10 items-center overflow-hidden bg-royal text-[13px] font-semibold text-white">
+        <div data-chrome className="relative z-40 flex h-10 items-center overflow-hidden bg-royal text-[13px] font-semibold text-white">
           <div className="marquee-track flex shrink-0 whitespace-nowrap" aria-hidden="true">
             {Array.from({ length: 8 }).map((_, i) => (
               <span key={i} className="px-8">
@@ -85,6 +86,7 @@ export function Header({ lang, t }: Props) {
       )}
 
       <header
+        data-chrome
         className="fixed inset-x-3 z-50 transition-[top] duration-300 ease-brand sm:inset-x-6"
         style={{ top: navTop }}
       >

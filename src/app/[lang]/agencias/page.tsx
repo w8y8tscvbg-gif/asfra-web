@@ -1,16 +1,21 @@
-import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import { AgencyRegister } from "@/components/agencies/AgencyRegister";
-import { Magnetic } from "@/components/motion/Magnetic";
 import { Reveal } from "@/components/motion/Reveal";
 import { RevealText } from "@/components/motion/RevealText";
-import { btn, container } from "@/components/ui/styles";
+import { container } from "@/components/ui/styles";
+import { DoorPage, GlassHero } from "@/components/gate/GlassHero";
+import { GlassDefs, Sky } from "@/components/gate/objects";
+import { AUTOPILOT_PATH, autopilot, autopilotMeta } from "@/content/autopilot";
 import { hasLocale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { alternates } from "@/lib/seo";
+import { contact } from "@/lib/site";
 import { getUsMap } from "@/lib/usMap";
+
+const rise = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/agencias">): Promise<Metadata> {
   const { lang } = await params;
@@ -29,34 +34,54 @@ export default async function AgenciesPage({ params }: PageProps<"/[lang]/agenci
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
   const map = getUsMap();
+  // The social media service is offered in Spanish only.
+  const showAutopilot = lang === "es";
 
   return (
-    <>
-      <section className="relative isolate overflow-hidden pb-20 pt-40 sm:pt-48">
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_15%_0%,rgba(0,93,255,.35)_0%,rgba(14,26,61,0)_65%)]" />
-        <div className={container}>
-          <Reveal onMount y={12}>
-            <p className="eyebrow">{t.agenciesPage.eyebrow}</p>
-          </Reveal>
-          <RevealText as="h1" onMount delay={0.15} className="mt-5 max-w-5xl text-[2.9rem] leading-[0.95] sm:text-7xl lg:text-[5.5rem]">
-            {t.agenciesPage.title}
-          </RevealText>
-          <Reveal onMount delay={0.7} className="mt-7">
-            <p className="max-w-xl text-xl text-navy/80">{t.agenciesPage.lead}</p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {t.audiences.agencies.items.map((i) => (
-                <li key={i} className="inline-flex items-center gap-2 rounded-full bg-navy/[0.06] px-4 py-2 text-sm">
-                  <Check className="size-4 text-royal" strokeWidth={3} aria-hidden />
-                  {i}
-                </li>
-              ))}
-            </ul>
-            <Magnetic className="mt-9">
-              <Link href="#registro" className={btn.primary}>
-                {t.agenciesPage.cta}
-              </Link>
-            </Magnetic>
-          </Reveal>
+    <DoorPage>
+      <section className="g-band night">
+        <GlassDefs />
+        <Sky night />
+        <div className="g-in">
+          <GlassHero who="agencies" title={t.agencyHub.title} sub={t.agencyHub.sub} />
+          <div className={`g-offers${showAutopilot ? "" : " one"}`}>
+            <article className="glass g-card g-offer g-rise" style={rise(0)}>
+              <span className="g-tag">{t.agencyHub.leadsTag}</span>
+              <h2>{t.agenciesPage.title}</h2>
+              <p>{t.agenciesPage.lead}</p>
+              <ul className="g-chips">
+                {t.audiences.agencies.items.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+              <a className="g-btn" href="#registro">
+                {t.agenciesPage.cta} ↓
+              </a>
+            </article>
+            {showAutopilot ? (
+              <article className="glass g-card g-offer g-rise" style={rise(1)}>
+                <span className="g-tag">{autopilot.name}</span>
+                <h2>{autopilot.hero.title.join(" ").replace(/\*/g, "")}.</h2>
+                <p>{autopilot.hero.text}</p>
+                <div className="g-facts">
+                  {autopilot.hero.facts.map(([big, small]) => (
+                    <div key={big}>
+                      <b>{big}</b>
+                      {small}
+                    </div>
+                  ))}
+                </div>
+                <Link className="g-btn" href={localePath(lang, AUTOPILOT_PATH)}>
+                  {autopilotMeta.cta} →
+                </Link>
+              </article>
+            ) : null}
+          </div>
+          <p className="g-note g-rise" style={rise(2)}>
+            <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
+              {t.agencyHub.whatsapp}
+            </a>
+          </p>
         </div>
       </section>
 
@@ -92,6 +117,6 @@ export default async function AgenciesPage({ params }: PageProps<"/[lang]/agenci
           />
         </div>
       </section>
-    </>
+    </DoorPage>
   );
 }

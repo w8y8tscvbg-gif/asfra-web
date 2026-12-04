@@ -9,6 +9,8 @@ const en: Dictionary = {
     agenciesTitle: "For insurance agencies · ASFRA SERVICES",
     agenciesDescription:
       "Latino clients ready to insure, in your state. Exclusive leads with license, VIN and documents.",
+    forYouDescription:
+      "Auto insurance, accident assistance, LLC, EIN, ITIN and taxes. Get a quote on WhatsApp or with the step-by-step form.",
     contactTitle: "Contact · ASFRA SERVICES",
     contactDescription: "Phone and WhatsApp 650-460-3470, info@asfraservices.com and Instagram @asfraservices.",
   },
@@ -257,6 +259,27 @@ const en: Dictionary = {
       { title: "Receive exclusive leads", text: "With license, VIN and documents." },
     ],
     mapTitle: "Available states",
+  },
+  gate: {
+    title: "Solutions for you and your business",
+    sub: "Choose where to start.",
+    you: ["For you", "Insurance, LLC, EIN, ITIN and taxes"],
+    agencies: ["For agencies", "Clients for your insurance agency"],
+    skip: "Skip intro",
+    other: "Español",
+  },
+  forYouPage: {
+    metaTitle: "For you · ASFRA SERVICES",
+    title: "For you",
+    sub: "You need it. We get it done.",
+    services: "Services",
+    how: "How it works",
+  },
+  agencyHub: {
+    title: "For agencies",
+    sub: "Choose what your agency needs.",
+    leadsTag: "Get clients",
+    whatsapp: "Or message us on WhatsApp: 650-460-3470.",
   },
   servicePage: {
     eyebrow: "Service",

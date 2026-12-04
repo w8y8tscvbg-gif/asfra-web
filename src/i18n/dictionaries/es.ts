@@ -7,6 +7,8 @@ const es = {
     agenciesTitle: "Para agencias de seguros · ASFRA SERVICES",
     agenciesDescription:
       "Clientes latinos listos para asegurar, en tu estado. Leads exclusivos con licencia, VIN y documentos.",
+    forYouDescription:
+      "Seguros de auto, asistencia en accidentes, LLC, EIN, ITIN y taxes. Cotiza por WhatsApp o con el formulario paso a paso.",
     contactTitle: "Contacto · ASFRA SERVICES",
     contactDescription: "Teléfono y WhatsApp 650-460-3470, info@asfraservices.com e Instagram @asfraservices.",
   },
@@ -255,6 +257,27 @@ const es = {
       { title: "Recibe leads exclusivos", text: "Con licencia, VIN y documentos." },
     ],
     mapTitle: "Estados disponibles",
+  },
+  gate: {
+    title: "Soluciones para ti y tu negocio",
+    sub: "Elige por dónde empezar.",
+    you: ["Para ti", "Seguros, LLC, EIN, ITIN y taxes"],
+    agencies: ["Para agencias", "Clientes y redes para tu agencia"],
+    skip: "Saltar intro",
+    other: "English",
+  },
+  forYouPage: {
+    metaTitle: "Para ti · ASFRA SERVICES",
+    title: "Para ti",
+    sub: "Tú lo necesitas. Nosotros lo resolvemos.",
+    services: "Servicios",
+    how: "Cómo funciona",
+  },
+  agencyHub: {
+    title: "Para agencias",
+    sub: "Elige lo que tu agencia necesita.",
+    leadsTag: "Recibir clientes",
+    whatsapp: "O escríbenos por WhatsApp: 650-460-3470.",
   },
   servicePage: {
     eyebrow: "Servicio",

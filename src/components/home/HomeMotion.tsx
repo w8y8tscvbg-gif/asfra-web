@@ -14,7 +14,7 @@ export function HomeMotion() {
     const reduce = prefersReduced();
     const heads = Array.from(document.querySelectorAll<HTMLElement>(".home .jl"));
     const blocks = Array.from(document.querySelectorAll<HTMLElement>(".home .rv"));
-    const hero = document.querySelector<HTMLElement>(".home .q-track");
+    const hero = document.querySelector<HTMLElement>(".home .q-track, .home .g-band, .home .pa > .pa-dark:first-child");
     const blues = Array.from(document.querySelectorAll<HTMLElement>(".home [data-blue]"));
     const covers = Array.from(document.querySelectorAll<HTMLElement>(".home [data-cover]"));
     const html = document.documentElement;
