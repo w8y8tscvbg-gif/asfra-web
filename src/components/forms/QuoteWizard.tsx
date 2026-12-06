@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { useOpenNow } from "@/components/home/TrustSections";
 import type { Locale } from "@/i18n/config";
+import { trackLead } from "@/lib/analytics";
 import { fmt } from "@/lib/fmt";
 import { onScrollFrame, prefersReduced, scrollToEl, type QuotePrefill } from "@/lib/scroll";
 import { SERVICE_SLUGS, STATES, whatsappLink, type ServiceSlug, type StateCode } from "@/lib/site";
@@ -139,6 +140,7 @@ export function QuoteWizard({ lang, t, services, defaultService, privacyHref, ho
         body: JSON.stringify({ type: "quote", lang, name: name.trim(), phone, state, service, consent: true, website }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      trackLead("cotizacion", { state: state ?? "", service: service ?? "" });
       setStatus("done");
       requestAnimationFrame(() => card.current?.scrollIntoView({ block: "center", behavior: prefersReduced() ? "auto" : "smooth" }));
     } catch {

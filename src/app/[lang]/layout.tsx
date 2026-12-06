@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
@@ -108,6 +110,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <main id="contenido" className="relative z-10">{children}</main>
         <Footer lang={lang} t={t} />
         <WhatsAppFab label={t.whatsappFab} text={t.quote.whatsappText} />
+        <MetaPixel />
+        <Analytics />
       </body>
     </html>
   );

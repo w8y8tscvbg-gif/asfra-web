@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { btn } from "@/components/ui/styles";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/es";
+import { trackLead } from "@/lib/analytics";
 import { fmt } from "@/lib/fmt";
 import { agencySchema, type AgencyLead, type ValidationKey } from "@/lib/leads";
 import { STATES, whatsappLink, type StateCode } from "@/lib/site";
@@ -68,6 +69,8 @@ export function AgencyForm({ lang, t, onStateChange }: Props) {
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error(String(res.status));
+      // Solo cuando el lead salio de verdad: Meta no debe optimizar hacia intentos fallidos.
+      trackLead("agencia", { state: data.state });
       setStatus("success");
     } catch {
       setStatus("error");

@@ -17,7 +17,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc; updated
     privacy: {
       title: "Política de privacidad",
       description: "Qué datos pide ASFRA SERVICES LLC, para qué los usa, con quién los comparte y cómo dejar de recibir mensajes.",
-      updated: "1 de diciembre de 2026",
+      updated: "5 de diciembre de 2026",
       intro: "En ASFRA SERVICES LLC cuidamos los datos que nos das. Aquí te explicamos, en palabras simples, qué datos pedimos, para qué y con quién los compartimos.",
       sections: [
         {
@@ -35,7 +35,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc; updated
             "**Si registras tu agencia:** el nombre de la agencia, estado, número de licencia, WhatsApp, correo y cuántos clientes por semana puedes atender.",
             "**Datos técnicos:** al visitar la web, tu navegador envía datos básicos (como tu dirección IP y tipo de dispositivo) que nuestro proveedor de alojamiento registra para que la web funcione y esté segura.",
           ],
-          p: ["Hoy no usamos cookies de publicidad. Si más adelante usamos herramientas de medición o de anuncios (por ejemplo, de Meta), lo diremos aquí antes de activarlas."],
+          p: ["Usamos dos herramientas de medición. El píxel de Meta, que nos dice si nuestros anuncios traen visitas y si alguien envía un formulario, usando cookies propias de Meta. Y una analítica de visitas sin cookies, que cuenta cuántas personas entran a cada página sin identificar a nadie. No vendemos ni compartimos esta información con terceros distintos de esas herramientas. Puedes bloquear las cookies de publicidad desde la configuración de tu navegador o desde tus preferencias de anuncios en Meta."],
         },
         {
           h: "Para qué los usamos",
@@ -113,7 +113,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc; updated
     privacy: {
       title: "Privacy Policy",
       description: "What data ASFRA SERVICES LLC asks for, what it is used for, who it is shared with and how to stop receiving messages.",
-      updated: "December 1, 2026",
+      updated: "December 5, 2026",
       intro: "At ASFRA SERVICES LLC we take care of the information you give us. Here we explain, in plain words, what we ask for, why, and who we share it with.",
       sections: [
         {
@@ -131,7 +131,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc; updated
             "**If you register your agency:** the agency name, state, license number, WhatsApp, email and how many clients per week you can take.",
             "**Technical data:** when you visit the site, your browser sends basic data (such as your IP address and device type) that our hosting provider logs so the site works and stays secure.",
           ],
-          p: ["We do not use advertising cookies today. If we start using analytics or advertising tools (for example, Meta's), we will say so here before turning them on."],
+          p: ["We use two measurement tools. The Meta pixel, which tells us whether our ads bring visits and whether someone submits a form, using Meta's own cookies. And a cookieless visit analytics tool, which counts how many people reach each page without identifying anyone. We do not sell or share this information with third parties other than those tools. You can block advertising cookies in your browser settings or in your Meta ad preferences."],
         },
         {
           h: "How we use it",
