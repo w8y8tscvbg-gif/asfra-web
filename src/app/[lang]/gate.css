@@ -168,7 +168,7 @@ html.gate-intro .gate .g-top h1 .w > span { translate: 0 110%; }
 .g-facts div { background: var(--g-soft); border-radius: 14px; padding: 8px 12px; font-size: 14px; color: #44506e; }
 .g-facts b { display: block; font: 700 20px/1.1 var(--font-display), sans-serif; color: var(--g-navy); }
 .g-note { margin: 8px 0 0; font-size: 15px; opacity: .85; }
-.g-note a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.g-note a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding-block: 8px; }
 @media (min-width: 780px) {
   .g-band { padding: 140px 0 56px; }
   .g-hero { padding: 26px 30px 30px; }

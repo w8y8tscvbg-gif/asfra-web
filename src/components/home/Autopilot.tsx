@@ -27,7 +27,7 @@ export function Autopilot({ n }: { n: string }) {
           <Mono n={n} white>
             {t.hero.eyebrow}
           </Mono>
-          <Lines lines={t.hero.title} />
+          <Lines as="h1" lines={t.hero.title} />
           <p className="pa-lead">{t.hero.text}</p>
           <WhatsAppButton />
           <ul className="pa-facts rv">
@@ -43,11 +43,11 @@ export function Autopilot({ n }: { n: string }) {
 
       <section className="pa-b">
         <div className="in">
-          <Lines as="h3" lines={t.pains.title} />
+          <Lines as="h2" lines={t.pains.title} />
           <ul className="pa-cards c3">
             {t.pains.items.map(([a, b]) => (
               <li className="rv" key={a}>
-                <h4>“{a}”</h4>
+                <h3>“{a}”</h3>
                 <p>{b}</p>
               </li>
             ))}
@@ -57,7 +57,7 @@ export function Autopilot({ n }: { n: string }) {
 
       <section className="pa-b pa-soft">
         <div className="in">
-          <Lines as="h3" lines={t.how.title} />
+          <Lines as="h2" lines={t.how.title} />
           <ol className="pa-steps">
             {t.how.steps.map(([a, b], i) => (
               <li className="rv" key={a}>
@@ -65,7 +65,7 @@ export function Autopilot({ n }: { n: string }) {
                   0{i + 1}
                 </span>
                 <div>
-                  <h4>{a}</h4>
+                  <h3>{a}</h3>
                   <p>{b}</p>
                 </div>
               </li>
@@ -76,7 +76,7 @@ export function Autopilot({ n }: { n: string }) {
 
       <section className="pa-b">
         <div className="in">
-          <Lines as="h3" lines={t.includes.title} />
+          <Lines as="h2" lines={t.includes.title} />
           <ul className="pa-inc">
             {t.includes.items.map((x, i) => {
               const Icon = INCLUDE_ICONS[i];
@@ -95,12 +95,12 @@ export function Autopilot({ n }: { n: string }) {
 
       <section className="pa-b pa-soft">
         <div className="in">
-          <Lines as="h3" lines={t.plans.title} />
+          <Lines as="h2" lines={t.plans.title} />
           <ul className="pa-plans c3">
             {t.plans.items.map((p) => (
               <li className={`rv${p.top ? " top" : ""}`} key={p.name}>
                 {p.top ? <span className="badge">{t.plans.badge}</span> : null}
-                <h4>{p.name}</h4>
+                <h3>{p.name}</h3>
                 <p>{p.sub}</p>
                 <ul>
                   {p.items.map((x) => (
@@ -124,7 +124,7 @@ export function Autopilot({ n }: { n: string }) {
 
       <section className="pa-b">
         <div className="in">
-          <Lines as="h3" lines={t.faq.title} />
+          <Lines as="h2" lines={t.faq.title} />
           <Accordion items={t.faq.items} idPrefix="pa-faq" />
         </div>
       </section>
@@ -132,7 +132,7 @@ export function Autopilot({ n }: { n: string }) {
       <section className="pa-b pa-dark pa-close" data-blue>
         <div className="in">
           <div className="pa-copy">
-            <Lines as="h3" lines={t.close.title} />
+            <Lines as="h2" lines={t.close.title} />
             <p className="pa-lead">{t.close.text}</p>
           </div>
           <div className="pa-form">

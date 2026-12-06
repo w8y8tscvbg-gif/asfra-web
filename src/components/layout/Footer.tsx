@@ -27,10 +27,10 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
 
           <div>
             <p className="eyebrow mb-4">{t.footer.services}</p>
-            <ul className="space-y-2.5 text-[15px] text-white/75">
+            <ul className="text-[15px] text-white/75">
               {SERVICE_SLUGS.map((s) => (
                 <li key={s}>
-                  <Link href={localePath(lang, `/servicios/${s}`)} className="hover:text-white">
+                  <Link href={localePath(lang, `/servicios/${s}`)} className="inline-flex min-h-9 items-center hover:text-white">
                     {t.serviceList[s].name}
                   </Link>
                 </li>
@@ -40,19 +40,19 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
 
           <div>
             <p className="eyebrow mb-4">{t.footer.company}</p>
-            <ul className="space-y-2.5 text-[15px] text-white/75">
+            <ul className="text-[15px] text-white/75">
               <li>
-                <Link href={localePath(lang, "/agencias")} className="hover:text-white">
+                <Link href={localePath(lang, "/agencias")} className="inline-flex min-h-9 items-center hover:text-white">
                   {t.nav.agencies}
                 </Link>
               </li>
               <li>
-                <Link href={localePath(lang, "/contacto")} className="hover:text-white">
+                <Link href={localePath(lang, "/contacto")} className="inline-flex min-h-9 items-center hover:text-white">
                   {t.nav.contact}
                 </Link>
               </li>
               <li>
-                <Link href={localePath(lang === "es" ? "en" : "es", "/")} hrefLang={lang === "es" ? "en" : "es"} className="hover:text-white">
+                <Link href={localePath(lang === "es" ? "en" : "es", "/")} hrefLang={lang === "es" ? "en" : "es"} className="inline-flex min-h-9 items-center hover:text-white">
                   {lang === "es" ? "English" : "Español"}
                 </Link>
               </li>
@@ -61,24 +61,24 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
 
           <div>
             <p className="eyebrow mb-4">{t.footer.contact}</p>
-            <ul className="space-y-3 text-[15px] text-white/75">
+            <ul className="text-[15px] text-white/75">
               <li>
-                <a href={`tel:${contact.phoneE164}`} className="inline-flex items-center gap-2.5 hover:text-white">
+                <a href={`tel:${contact.phoneE164}`} className="inline-flex min-h-10 items-center gap-2.5 hover:text-white">
                   <Phone className="size-4 text-royal-400" aria-hidden /> {contact.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-white">
+                <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2.5 hover:text-white">
                   <WhatsAppIcon className="size-4 text-royal-400" /> WhatsApp
                 </a>
               </li>
               <li>
-                <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2.5 hover:text-white">
+                <a href={`mailto:${contact.email}`} className="inline-flex min-h-10 items-center gap-2.5 hover:text-white">
                   <Mail className="size-4 text-royal-400" aria-hidden /> {contact.email}
                 </a>
               </li>
               <li>
-                <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-white">
+                <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2.5 hover:text-white">
                   <InstagramIcon className="size-4 text-royal-400" /> {contact.instagramHandle}
                 </a>
               </li>
@@ -91,10 +91,10 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
             © <CurrentYear /> ASFRA SERVICES LLC. {t.footer.rights} {t.legal.notInsurer}
           </p>
           <nav aria-label={`${t.legal.privacy} · ${t.legal.terms}`} className="flex gap-5">
-            <Link href={localePath(lang, "/privacidad")} className="hover:text-white">
+            <Link href={localePath(lang, "/privacidad")} className="inline-flex min-h-9 items-center hover:text-white">
               {t.legal.privacy}
             </Link>
-            <Link href={localePath(lang, "/terminos")} className="hover:text-white">
+            <Link href={localePath(lang, "/terminos")} className="inline-flex min-h-9 items-center hover:text-white">
               {t.legal.terms}
             </Link>
           </nav>
