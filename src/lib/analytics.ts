@@ -2,8 +2,8 @@
  * Measurement, in one place.
  *
  * The site sends two things to Meta: a page view (handled by <MetaPixel/>) and a "Lead"
- * when a form is actually delivered. Nothing else is tracked, and nothing is sent when
- * NEXT_PUBLIC_META_PIXEL_ID is unset — so local development and preview deploys stay clean.
+ * when a form is actually delivered. Nothing else is tracked, and nothing is sent outside
+ * production — so local development and preview deploys stay clean.
  *
  * Why it matters: without a Lead event Meta cannot optimize a campaign toward people who
  * sign up, only toward people who click. That is the difference between ads that find
@@ -18,7 +18,16 @@ declare global {
   }
 }
 
-export const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+/**
+ * The pixel id is public — it ships in the HTML of every page served, so there is nothing to
+ * hide. It lives here, for production only, so measurement does not depend on a dashboard
+ * variable that can be lost on a project move. The env var still wins when set.
+ */
+const PIXEL_ID_PRODUCCION = "2178302582773226";
+
+export const PIXEL_ID =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID ||
+  (process.env.NEXT_PUBLIC_VERCEL_ENV === "production" ? PIXEL_ID_PRODUCCION : "");
 
 /** Which form produced the lead, so campaigns can be read apart in Events Manager. */
 export type LeadSource = "cotizacion" | "agencia" | "piloto-automatico";
