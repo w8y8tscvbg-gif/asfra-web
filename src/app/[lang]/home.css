@@ -532,3 +532,58 @@ html[data-cover-bottom] .home .buddy { opacity: 0; }
   .home .pa-close h2.jl { font-size: 46px; }
 }
 .home .pa-copy { display: grid; gap: 16px; }
+
+/* Piloto Automático: video, comparison, prices and the buy bar */
+.home .pa p.pa-sub { font-size: 16px; }
+.home .pa-checks { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: rgba(255, 255, 255, 0.85); }
+.home .pa-checks li { display: inline-flex; align-items: center; gap: 6px; }
+.home .pa-checks i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; color: var(--royal); display: grid; place-items: center; }
+.home .pa-media { display: grid; justify-items: center; gap: 14px; margin-top: 8px; }
+.home .pa-phone { position: relative; width: min(72vw, 280px); aspect-ratio: 9 / 16; border-radius: 30px; border: 6px solid var(--navy); background: #06123a; overflow: hidden; box-shadow: 0 26px 40px -22px rgba(0, 0, 0, 0.6), 0 0 0 7px rgba(255, 255, 255, 0.08); }
+.home .pa-phone .notch { position: absolute; z-index: 1; top: 8px; left: 50%; width: 54px; height: 14px; margin-left: -27px; border-radius: 999px; background: var(--navy); pointer-events: none; }
+.home .pa-phone video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home .pa-tag { font: 600 10px/1 var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
+.home .pa-who { display: inline-block; margin-left: 8px; vertical-align: 3px; padding: 4px 6px; border-radius: 6px; background: rgba(0, 93, 255, 0.1); color: var(--royal); font: 700 9.5px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+.home .pa-who.us { background: rgba(14, 26, 61, 0.06); color: var(--muted); }
+.home .pa-b > .in > .btn.soft { justify-self: start; }
+.home .pa-cmp > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 18px 16px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+.home .pa-cmp b { font: 700 17px/1.2 var(--display); }
+.home .pa-cmp small { grid-column: 1; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.home .pa-cmp .p { grid-row: span 2; grid-column: 2; font: 700 18px/1 var(--display); letter-spacing: -0.02em; text-align: right; }
+.home .pa-cmp > li.us { background: var(--deep); color: #fff; border-color: var(--deep); box-shadow: 0 24px 50px -24px rgba(10, 47, 135, 0.7); }
+.home .pa-cmp > li.us small { color: rgba(255, 255, 255, 0.82); }
+.home .pa-cmp > li.us .p { color: #a9caff; }
+.home .pa p.pa-src { font-size: 12px; }
+.home .pa-plans { display: grid; gap: 12px; }
+.home .pa-plans > li { grid-template-rows: none; }
+.home .pa-price { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
+.home .pa-price b { font: 700 48px/1 var(--display); letter-spacing: -0.05em; }
+.home .pa-price span { font-size: 15px; color: var(--muted); }
+.home .pa-plans > li.top .pa-price span { color: rgba(255, 255, 255, 0.75); }
+.home .pa-plans .btn.white { color: var(--royal); }
+.home .pa p.pa-secure { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.home .pa-secure svg { color: var(--royal); }
+.home .pa-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 39; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.88); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 0.3s; }
+.home .pa-bar.on { transform: none; }
+.home .pa-bar > div { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.3; color: var(--muted); }
+.home .pa-bar b { display: block; font: 700 16px/1.2 var(--display); color: var(--navy); }
+.home .pa-bar .btn { height: 46px; padding: 0 20px; font-size: 15px; }
+/* While the buy bar shows, the WhatsApp button and the corner logo sit above it */
+html[data-buy-bar] .wa-fab { translate: 0 -72px; }
+html[data-buy-bar] .home .buddy { translate: 0 -72px; }
+.wa-fab, .home .buddy { transition: opacity 0.3s, scale 0.3s, translate 0.3s; }
+@media (min-width: 768px) {
+  .home .pa-bar { display: none; }
+  html[data-buy-bar] .wa-fab, html[data-buy-bar] .home .buddy { translate: none; }
+  .home .pa-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (min-width: 960px) {
+  .home .pa-hero > .in { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); column-gap: 48px; align-items: center; }
+  .home .pa-hero > .in > * { grid-column: 1; }
+  .home .pa-hero .pa-media { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; }
+  .home .pa-hero .pa-phone { width: 300px; }
+  .home .pa-cmp { gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .pa-bar, .wa-fab, .home .buddy { transition: none; }
+}

@@ -37,6 +37,12 @@ export function trackLead(source: LeadSource, params: Record<string, string> = {
   window.fbq("track", "Lead", { content_category: source, ...params });
 }
 
+/** A visitor tapped a Piloto Automático plan and is leaving for the payment page. */
+export function trackCheckout(plan: string, value: number) {
+  if (!PIXEL_ID || typeof window === "undefined" || !window.fbq) return;
+  window.fbq("track", "InitiateCheckout", { content_name: plan, value, currency: "USD" });
+}
+
 export function trackPageView() {
   if (!PIXEL_ID || typeof window === "undefined" || !window.fbq) return;
   window.fbq("track", "PageView");

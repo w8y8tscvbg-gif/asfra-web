@@ -12,13 +12,23 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/piloto-aut
   return { title, description, alternates: { canonical: localePath(lang, AUTOPILOT_PATH) }, openGraph: { title, description, url: localePath(lang, AUTOPILOT_PATH) } };
 }
 
+/**
+ * Stripe payment links for each plan (Stripe account "ASFRA SERVICES LLC"). They are public — they
+ * ship in the page's HTML — so they live here; an env var still wins when set. After paying, Stripe
+ * sends the client to /piloto-automatico/bienvenida.
+ */
+const PAY_LINKS = {
+  esencial: process.env.STRIPE_LINK_ESENCIAL || "https://buy.stripe.com/7sY00l7Pb9IRfqu0pUaVa00",
+  completo: process.env.STRIPE_LINK_COMPLETO || "https://buy.stripe.com/cNi00l2uRg7f2DI5KeaVa01",
+};
+
 /** "Agencia en Piloto Automático" on its own page. Spanish only. */
 export default async function AutopilotPage({ params }: PageProps<"/[lang]/piloto-automatico">) {
   const { lang } = await params;
   if (!hasLocale(lang) || lang !== "es") notFound();
   return (
     <div className="home pa-page">
-      <Autopilot n="01" />
+      <Autopilot n="01" payLinks={PAY_LINKS} />
       <HomeMotion />
     </div>
   );
