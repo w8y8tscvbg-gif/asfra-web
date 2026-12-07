@@ -127,7 +127,14 @@ html.gate-intro .g-intro { display: block; }
   padding: 10px 18px; min-height: 42px; font-size: 14px; font-weight: 600; color: #fff; background: rgba(255, 255, 255, .14);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer;
 }
-html.gate-intro .gate .g-logo, html.gate-intro .gate .g-top p, html.gate-intro .gate .choice, html.gate-intro .gate .g-lang { opacity: 0; }
+/* The logo is NOT hidden here on purpose. It is the biggest thing on the door, so the browser
+   times the page by it (largest contentful paint), and hiding it with CSS meant that clock did
+   not start until React had hydrated AND the whole intro had played: 4.0 s on a first visit,
+   measured 2026-12-06, where Google calls anything over 4 s bad. Painting it in the first frame
+   costs nothing to look at — the curtain above it is opaque until the intro itself fades it —
+   and brings that clock down to ~0.4 s. During the intro the script holds it at opacity 0
+   (its animation fills backwards from the start) and hands it over to the logo that flies up. */
+html.gate-intro .gate .g-top p, html.gate-intro .gate .choice, html.gate-intro .gate .g-lang { opacity: 0; }
 html.gate-intro .gate .g-top h1 .w > span { translate: 0 110%; }
 
 /* ---------- the pages behind each door ---------- */
