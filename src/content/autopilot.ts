@@ -29,7 +29,7 @@ export const autopilot = {
     checks: ["Sin costo de inicio", "Sin contrato", "Cancela cuando quieras"],
     videoTag: "Así se ve un video tuyo",
     videoLabel: "Video de ejemplo de Piloto Automático, hecho con imágenes de Pexels",
-    facts: [["5 min", "a la semana"], ["0", "cámaras"], ["Hasta 4", "redes publicadas por ti"]],
+    facts: [["5 min", "a la semana"], ["0", "cámaras"], ["2 redes", "Instagram y Facebook"]],
   },
   how: {
     eyebrow: "Cómo funciona",
@@ -91,7 +91,6 @@ export const autopilot = {
         items: [
           "Todo lo del plan Esencial",
           "12 videos al mes con tu voz (3 por semana)",
-          "Instagram, Facebook, TikTok y Google",
           "Reporte mensual de resultados",
         ],
       },
@@ -132,7 +131,7 @@ export const autopilot = {
     text: "Stripe te envió el recibo a tu correo. Ahora armamos tu marca.",
     steps: [
       ["Mándanos tu logo y tus colores", "Por WhatsApp, con el botón de abajo. Si no tienes logo, te ayudamos."],
-      ["Conectamos tus redes", "Te escribimos para darnos acceso a Instagram, Facebook y las demás."],
+      ["Conectamos tus redes", "Te escribimos para darnos acceso a tu Instagram y tu Facebook."],
       ["Te llegan tus primeros guiones", "Los lees en notas de voz, apruebas tu primer video y lo publicamos."],
     ],
     cta: "Enviar mi logo por WhatsApp",

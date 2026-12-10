@@ -230,7 +230,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
       <section class="scr" data-s="4">
         <div class="bar"><img src="/brand/asfra-logo-512.png" alt=""><div>Tu calendario<small>Se publica solo a su hora</small></div></div>
         <div class="body">
-          <div class="week"><div><b>Lun</b>2 redes</div><div><b>Mar</b>2 redes</div><div><b>Mié</b>Google</div></div>
+          <div class="week"><div><b>Lun</b>2 redes</div><div><b>Mié</b>2 redes</div><div><b>Vie</b>2 redes</div></div>
           <div id="nets" style="display:grid;gap:7px"></div>
           <p class="note">Guion 1 de 3. Los otros 2 siguen el mismo camino.</p>
         </div>
@@ -240,7 +240,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
         <div class="bar"><img src="/brand/asfra-logo-512.png" alt=""><div>Tu reporte de noviembre<small>Llega el día 1 de cada mes</small></div></div>
         <div class="body">
           <div class="rhead"><small>Videos publicados con tu voz</small><b id="cnt">0</b><div class="grid16" id="g16"></div></div>
-          <div class="kpis"><div class="kpi"><b>3 por semana</b>videos nuevos</div><div class="kpi"><b>4 redes</b>activas</div><div class="kpi"><b>Dato real</b>me gusta y comentarios</div><div class="kpi"><b>Dato real</b>veces compartido</div></div>
+          <div class="kpis"><div class="kpi"><b>3 por semana</b>videos nuevos</div><div class="kpi"><b>2 redes</b>activas</div><div class="kpi"><b>Dato real</b>me gusta y comentarios</div><div class="kpi"><b>Dato real</b>veces compartido</div></div>
           <p class="note">Los números salen de tus redes. Nunca ponemos números inventados.</p>
         </div>
       </section>
@@ -279,7 +279,7 @@ const STEPS=[
  {k:"Grabas",a:"you",i:"mic",t:"Grabas con tu voz",p:"Abres tu grabadora, lees el guion en pantalla y grabas. Sin cámara.",l:["Audios de 30 a 45 segundos.","Repites las veces que quieras.","Si quieres, subes fotos o videos de tu equipo."],m:["Tu tiempo","5 min a la semana"],s:["Sistema","Guarda todo"],d:10500},
  {k:"Producción",a:"sys",i:"spark",t:"El sistema produce",p:"Con tu audio se arma todo solo. ASFRA revisa si algo falla.",l:["Audio limpio y subtítulos palabra por palabra.","Video vertical con tu marca.","Un texto corto con hashtags para publicar."],m:["Tu tiempo","Nada"],s:["Sistema","Unos minutos"],d:6500},
  {k:"Apruebas",a:"you",i:"check",t:"Tú apruebas",p:"Te llega tu video listo al WhatsApp: imágenes reales, subtítulos y tu marca. Lo ves y tocas Aprobar.",l:["Lleva tu voz y, si mandas, fotos o videos de tu equipo.","Nada se publica sin tu OK.","Si quieres cambiarlo, lo grabas otra vez y te llega la nueva versión."],m:["Tu tiempo","1 toque"],s:["Sistema","Espera tu OK"],d:19500},
- {k:"Publica",a:"sys",i:"send",t:"Se publica solo",p:"Cada pieza sale a su hora en tus redes.",l:["Instagram, Facebook y TikTok reciben el video.","Google recibe una imagen con texto, porque no acepta video."],m:["Tu tiempo","Nada"],s:["Sistema","Automático"],d:5800},
+ {k:"Publica",a:"sys",i:"send",t:"Se publica solo",p:"Cada pieza sale a su hora en tus redes.",l:["Instagram y Facebook reciben el video.","Cada uno a la hora en que más gente lo ve."],m:["Tu tiempo","Nada"],s:["Sistema","Automático"],d:5800},
  {k:"Reporte",a:"sys",i:"chart",t:"Tu reporte del mes",p:"El día 1 recibes por WhatsApp un resumen sencillo de lo que se publicó y cómo le fue.",l:["Videos publicados, me gusta, comentarios y compartidos.","Solo números reales de tus redes."],m:["Tu tiempo","2 min de lectura"],s:["Sistema","Día 1 del mes"],d:6000}
 ];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -331,7 +331,7 @@ $("#approve").onclick=()=>{stop();approve()};
 $("#change").onclick=()=>{stop();$("#apRow").hidden=true;$("#chBox").hidden=false};
 
 /* 4: publicación */
-const NETS=[["IG","Instagram","Reel · lun 6:00 pm","linear-gradient(135deg,#f9a03f,#d6249f 55%,#6a3bd8)"],["FB","Facebook","Video · lun 6:00 pm","#1877f2"],["TT","TikTok","Video · mar 12:00 pm","#111"],["G","Google","Imagen + texto · mié 10:00 am","#34a853"]];
+const NETS=[["IG","Instagram","Reel · lun 6:00 pm","linear-gradient(135deg,#f9a03f,#d6249f 55%,#6a3bd8)"],["FB","Facebook","Video · lun 6:00 pm","#1877f2"]];
 const run4=()=>{$("#nets").innerHTML=NETS.map(n=>`<div class="net"><span class="lg" style="background:${n[3]}">${n[0]}</span><div><b>${n[1]}</b><span>${n[2]}</span></div><em>Programado</em></div>`).join("");
   [...$("#nets").querySelectorAll("em")].forEach((e,i)=>later(()=>{e.textContent="Publicado ✓";e.classList.add("pub")},reduce?0:900+i*650))};
 
