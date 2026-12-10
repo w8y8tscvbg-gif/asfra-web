@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/piloto-aut
  */
 const PAY_LINKS = {
   esencial: process.env.STRIPE_LINK_ESENCIAL || "https://buy.stripe.com/7sY00l7Pb9IRfqu0pUaVa00",
-  completo: process.env.STRIPE_LINK_COMPLETO || "https://buy.stripe.com/cNi00l2uRg7f2DI5KeaVa01",
+  completo: process.env.STRIPE_LINK_COMPLETO || "https://buy.stripe.com/14AbJ31qNdZ7bae2y2aVa02",
 };
 
 /** "Agencia en Piloto Automático" on its own page. Spanish only. */
