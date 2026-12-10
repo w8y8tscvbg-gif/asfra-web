@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { Lines, Mono } from "@/components/home/Lines";
-import { AUTOPILOT_PATH, autopilot } from "@/content/autopilot";
+import { AUTOPILOT_PATH, AUTOPILOT_PORTAL, autopilot } from "@/content/autopilot";
 import { hasLocale } from "@/i18n/config";
 import { whatsappLink } from "@/lib/site";
 
@@ -49,7 +49,10 @@ export default async function WelcomePage({ params }: PageProps<"/[lang]/piloto-
               <WhatsAppIcon className="size-5 shrink-0" />
               {t.cta}
             </a>
-            <a className="btn soft" href={AUTOPILOT_PATH}>
+            <a className="btn soft" href={AUTOPILOT_PORTAL} rel="noopener noreferrer">
+              {t.manage}
+            </a>
+            <a className="pa-alt" href={AUTOPILOT_PATH}>
               {t.back}
             </a>
           </div>

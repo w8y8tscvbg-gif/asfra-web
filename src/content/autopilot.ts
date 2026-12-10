@@ -14,6 +14,8 @@ export type PlanId = "esencial" | "completo";
 
 /** Video shown in the hero: a sample reel built with stock clips (Pexels), not a real client. */
 export const AUTOPILOT_VIDEO = { src: "/piloto/ejemplo.mp4", poster: "/piloto/ejemplo.jpg" };
+/** Stripe customer portal: the client signs in with their email to change plan, update the card or cancel. */
+export const AUTOPILOT_PORTAL = "https://billing.stripe.com/p/login/7sY00l7Pb9IRfqu0pUaVa00";
 /** Interactive week demo, a static page in /public. */
 export const AUTOPILOT_WEEK_DEMO = "/piloto/semana.html";
 
@@ -27,7 +29,7 @@ export const autopilot = {
     checks: ["Sin costo de inicio", "Sin contrato", "Cancela cuando quieras"],
     videoTag: "Así se ve un video tuyo",
     videoLabel: "Video de ejemplo de Piloto Automático, hecho con imágenes de Pexels",
-    facts: [["5 min", "a la semana"], ["0", "cámaras"], ["4 redes", "publicadas por ti"]],
+    facts: [["5 min", "a la semana"], ["0", "cámaras"], ["Hasta 4", "redes publicadas por ti"]],
   },
   how: {
     eyebrow: "Cómo funciona",
@@ -39,7 +41,7 @@ export const autopilot = {
       ["Recibes tus guiones", "Cada lunes por WhatsApp, escritos para tu agencia y tu estado.", "us"],
       ["Los lees en notas de voz", "30 a 45 segundos cada uno. Sin cámara, desde donde estés.", "you"],
       ["Apruebas tu video", "Te llega listo al WhatsApp con imágenes, subtítulos y tu marca. Tocas \"Aprobar\".", "you"],
-      ["Lo publicamos", "En Instagram, Facebook, TikTok y Google, en los mejores horarios.", "us"],
+      ["Lo publicamos", "En tus redes, en los mejores horarios.", "us"],
     ],
     demo: "Ver la demo de una semana",
   },
@@ -48,9 +50,9 @@ export const autopilot = {
     title: ["Todo listo, *sin tocarlo*"],
     items: [
       "Videos con tu voz real",
-      "Publicación en Instagram, Facebook, TikTok y Google",
-      "Asistente que contesta mensajes",
-      "Reporte mensual de resultados",
+      "Guiones escritos para tu agencia y tu estado",
+      "Publicación en tus redes, en los mejores horarios",
+      "Apruebas cada video por WhatsApp",
     ],
   },
   compare: {
@@ -87,10 +89,9 @@ export const autopilot = {
         top: true,
         cta: "Empezar con Completo",
         items: [
+          "Todo lo del plan Esencial",
           "12 videos al mes con tu voz (3 por semana)",
-          "Posts y carruseles extra",
           "Instagram, Facebook, TikTok y Google",
-          "Asistente que contesta mensajes y te pasa interesados",
           "Reporte mensual de resultados",
         ],
       },
@@ -105,10 +106,10 @@ export const autopilot = {
     title: ["Preguntas *frecuentes*"],
     items: [
       ["¿Cuándo se me cobra?", "El primer pago es hoy, al activar tu plan. Después se cobra solo cada mes, el mismo día."],
-      ["¿Cómo cancelo?", "Con un clic desde el enlace de tu cuenta, o escribiéndonos. Sin contratos ni penalidades."],
+      ["¿Cómo cancelo?", "Desde tu cuenta: tocas \"¿Ya eres cliente? Administra tu plan\" al final de esta página, entras con tu correo y tocas \"Cancelar\". Sigues activo hasta el final del mes que pagaste. Sin contratos ni penalidades."],
       ["¿Tengo que grabar video?", "No. Solo lees los guiones en notas de voz por WhatsApp. Si quieres, también puedes mandar fotos o videos de tu oficina."],
       ["¿Qué necesitan de mí para empezar?", "El nombre de tu agencia, tu logo, tus colores y acceso a tus redes. Te los pedimos por WhatsApp después de pagar."],
-      ["¿Puedo cambiar de plan?", "Sí, cuando quieras. El cambio se aplica en tu siguiente mes."],
+      ["¿Puedo cambiar de plan?", "Sí, cuando quieras, desde tu cuenta. Si subes de plan, empieza de inmediato. Si bajas, se aplica en tu siguiente mes."],
       [
         "¿En qué estados trabajan?",
         "En 13: California, Texas, Mississippi, Alabama, Florida, Georgia, South Carolina, North Carolina, Virginia, Maryland, Pennsylvania, New Jersey y Connecticut.",
@@ -121,6 +122,7 @@ export const autopilot = {
     text: "Activa tu plan hoy y recibe tus primeros guiones por WhatsApp.",
     alt: "¿Dudas? Escríbenos por WhatsApp",
     altMessage: "Hola, tengo una pregunta sobre Piloto Automático.",
+    manage: "¿Ya eres cliente? Administra tu plan",
   },
   bar: { price: "Desde $197 / mes", sub: "Sin contrato · cancela cuando quieras", cta: "Empezar" },
   welcome: {
@@ -136,5 +138,6 @@ export const autopilot = {
     cta: "Enviar mi logo por WhatsApp",
     ctaMessage: "Hola, acabo de activar Piloto Automático. Les envío mi logo y mis colores.",
     back: "Volver a Piloto Automático",
+    manage: "Administrar o cancelar mi plan",
   },
 };

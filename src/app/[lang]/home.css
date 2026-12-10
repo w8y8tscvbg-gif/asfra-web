@@ -509,6 +509,7 @@ html[data-form-bottom] .home .buddy { opacity: 0; }
 .home .pa-frame { min-height: 1112px; }
 .home .pa-frame iframe { display: block !important; width: 100%; min-height: 900px; border: 0; position: relative !important; left: 0 !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
 .home .pa-alt { justify-self: start; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
+.home .pa-soft .pa-alt, .home .pa-b:not(.pa-dark) .pa-alt { color: var(--royal, #005dff); }
 html[data-cover-bottom] .home .buddy { opacity: 0; }
 @media (min-width: 768px) {
   .home .pa-b { padding-block: 72px; }

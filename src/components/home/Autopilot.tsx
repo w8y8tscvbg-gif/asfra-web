@@ -1,5 +1,5 @@
 import { ChartColumn, Check, Lock, MessageCircle, Mic, Share2 } from "lucide-react";
-import { AUTOPILOT_ID, AUTOPILOT_VIDEO, AUTOPILOT_WEEK_DEMO, autopilot as t, type PlanId } from "@/content/autopilot";
+import { AUTOPILOT_ID, AUTOPILOT_PORTAL, AUTOPILOT_VIDEO, AUTOPILOT_WEEK_DEMO, autopilot as t, type PlanId } from "@/content/autopilot";
 import { whatsappLink } from "@/lib/site";
 import { BuyBar, HeroVideo, PlanButton } from "./AutopilotParts";
 import { Lines, Mono } from "./Lines";
@@ -185,6 +185,9 @@ export function Autopilot({ n, payLinks }: { n: string; payLinks: Partial<Record
           </a>
           <a className="pa-alt" href={whatsappLink(t.close.altMessage)} target="_blank" rel="noopener noreferrer">
             {t.close.alt}
+          </a>
+          <a className="pa-alt" href={AUTOPILOT_PORTAL} rel="noopener noreferrer">
+            {t.close.manage}
           </a>
         </div>
       </section>

@@ -178,7 +178,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 <section class="head">
   <h1>Así funciona tu semana</h1>
   <p>Tú grabas y apruebas. El sistema hace el resto.</p>
-  <div class="legend"><span class="you"><i></i>Lo haces tú</span><span class="sys"><i></i>Lo hace el sistema</span><span class="bot"><i></i>Lo hace el asistente</span></div>
+  <div class="legend"><span class="you"><i></i>Lo haces tú</span><span class="sys"><i></i>Lo hace el sistema</span></div>
 </section>
 <div class="rail"><div class="chips" id="chips"></div><div class="prog"><b id="prog"></b></div></div>
 
@@ -222,7 +222,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
           <div class="sheet" id="sheet">
             <p>¿Publicamos este video?</p>
             <div class="row" id="apRow"><button class="btn soft" id="change">Pedir cambio</button><button class="btn ok" id="approve">Aprobar</button></div>
-            <div id="chBox" hidden><textarea aria-label="Qué cambiamos">Pon los subtítulos más grandes, por favor.</textarea><button class="btn" id="chSend">Enviar cambio</button></div>
+            <div id="chBox" hidden><p style="margin:0 0 10px">Para cambiarlo, graba el audio otra vez y mándalo. Te llega la nueva versión en minutos.</p><button class="btn" id="chSend" data-go="1">Grabar otra vez</button></div>
           </div>
         </div>
       </section>
@@ -237,16 +237,11 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
       </section>
 
       <section class="scr" data-s="5">
-        <div class="bar"><span class="av" style="width:34px;height:34px;font-size:13px">ML</span><div>María López · Seguros<small>Instagram · responde el asistente</small></div></div>
-        <div class="body chat" id="bot"></div>
-      </section>
-
-      <section class="scr" data-s="6">
         <div class="bar"><img src="/brand/asfra-logo-512.png" alt=""><div>Tu reporte de noviembre<small>Llega el día 1 de cada mes</small></div></div>
         <div class="body">
           <div class="rhead"><small>Videos publicados con tu voz</small><b id="cnt">0</b><div class="grid16" id="g16"></div></div>
-          <div class="kpis"><div class="kpi"><b>3 por semana</b>videos nuevos</div><div class="kpi"><b>4 redes</b>activas</div><div class="kpi"><b>Dato real</b>mensajes recibidos</div><div class="kpi"><b>Dato real</b>clientes que te pasamos</div></div>
-          <p class="note">Los mensajes y clientes salen de GoHighLevel. Nunca ponemos números inventados.</p>
+          <div class="kpis"><div class="kpi"><b>3 por semana</b>videos nuevos</div><div class="kpi"><b>4 redes</b>activas</div><div class="kpi"><b>Dato real</b>me gusta y comentarios</div><div class="kpi"><b>Dato real</b>veces compartido</div></div>
+          <p class="note">Los números salen de tus redes. Nunca ponemos números inventados.</p>
         </div>
       </section>
     </div></div></div>
@@ -278,15 +273,14 @@ const I={
  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>'
 };
 const svg=(k,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
-const ACT={you:"Lo haces tú",sys:"Lo hace el sistema",bot:"Lo hace el asistente"};
+const ACT={you:"Lo haces tú",sys:"Lo hace el sistema"};
 const STEPS=[
  {k:"Lunes",a:"sys",i:"msg",t:"Llegan tus guiones",p:"Cada lunes te llegan 3 guiones cortos por WhatsApp, escritos para tu agencia.",l:["Temas según tu estado y tus servicios.","Si no grabas en 2 días, te llega un recordatorio."],m:["Tu tiempo","Nada"],s:["Sistema","Automático"],d:4800},
  {k:"Grabas",a:"you",i:"mic",t:"Grabas con tu voz",p:"Abres tu grabadora, lees el guion en pantalla y grabas. Sin cámara.",l:["Audios de 30 a 45 segundos.","Repites las veces que quieras.","Si quieres, subes fotos o videos de tu equipo."],m:["Tu tiempo","5 min a la semana"],s:["Sistema","Guarda todo"],d:10500},
- {k:"Producción",a:"sys",i:"spark",t:"El sistema produce",p:"Con tu audio se arma todo solo. ASFRA revisa si algo falla.",l:["Audio limpio y subtítulos palabra por palabra.","Video vertical con tu marca.","Un texto distinto para cada red."],m:["Tu tiempo","Nada"],s:["Sistema","Unos minutos"],d:6500},
- {k:"Apruebas",a:"you",i:"check",t:"Tú apruebas",p:"Te llega tu video listo al WhatsApp: imágenes reales, subtítulos y tu marca. Lo ves y tocas Aprobar.",l:["Lleva tu voz y, si mandas, fotos o videos de tu equipo.","Nada se publica sin tu OK.","Si pides un cambio, te llega la nueva versión."],m:["Tu tiempo","1 toque"],s:["Sistema","Espera tu OK"],d:19500},
+ {k:"Producción",a:"sys",i:"spark",t:"El sistema produce",p:"Con tu audio se arma todo solo. ASFRA revisa si algo falla.",l:["Audio limpio y subtítulos palabra por palabra.","Video vertical con tu marca.","Un texto corto con hashtags para publicar."],m:["Tu tiempo","Nada"],s:["Sistema","Unos minutos"],d:6500},
+ {k:"Apruebas",a:"you",i:"check",t:"Tú apruebas",p:"Te llega tu video listo al WhatsApp: imágenes reales, subtítulos y tu marca. Lo ves y tocas Aprobar.",l:["Lleva tu voz y, si mandas, fotos o videos de tu equipo.","Nada se publica sin tu OK.","Si quieres cambiarlo, lo grabas otra vez y te llega la nueva versión."],m:["Tu tiempo","1 toque"],s:["Sistema","Espera tu OK"],d:19500},
  {k:"Publica",a:"sys",i:"send",t:"Se publica solo",p:"Cada pieza sale a su hora en tus redes.",l:["Instagram, Facebook y TikTok reciben el video.","Google recibe una imagen con texto, porque no acepta video."],m:["Tu tiempo","Nada"],s:["Sistema","Automático"],d:5800},
- {k:"Clientes",a:"bot",i:"bot",t:"Te llegan clientes",p:"Cuando alguien escribe, el asistente responde al instante y te pasa el cliente listo.",l:["No da precios ni consejos: solo toma datos.","Las primeras 2 semanas, tú apruebas sus respuestas."],m:["Tu tiempo","Atender al cliente"],s:["Asistente","24/7"],d:10000},
- {k:"Reporte",a:"sys",i:"chart",t:"Tu reporte del mes",p:"El día 1 recibes un resumen sencillo de lo que se hizo y lo que llegó.",l:["ASFRA lo revisa antes de enviarlo.","Con eso se eligen los temas del próximo mes."],m:["Tu tiempo","2 min de lectura"],s:["Sistema","Día 1 del mes"],d:6000}
+ {k:"Reporte",a:"sys",i:"chart",t:"Tu reporte del mes",p:"El día 1 recibes por WhatsApp un resumen sencillo de lo que se publicó y cómo le fue.",l:["Videos publicados, me gusta, comentarios y compartidos.","Solo números reales de tus redes."],m:["Tu tiempo","2 min de lectura"],s:["Sistema","Día 1 del mes"],d:6000}
 ];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=s=>document.querySelector(s);
@@ -319,7 +313,7 @@ $("#again").onclick=()=>{stop();clear();resetRec()};
 $("#file").onchange=e=>{const n=e.target.files.length;$("#files").textContent=n?`${n} archivo${n>1?"s":""} listo${n>1?"s":""} ✓`:"De tu equipo u oficina (opcional)"};
 
 /* 2: producción */
-const PROD=["Ruido eliminado","Subtítulos palabra por palabra","Video vertical con tu marca","Texto para cada red","Revisión: licencia visible, sin promesas","Listo para que María lo apruebe"];
+const PROD=["Ruido eliminado","Subtítulos palabra por palabra","Video vertical con tu marca","Texto con hashtags para tus redes","Revisión automática: imágenes y frases prohibidas","Listo para que María lo apruebe"];
 const run2=()=>{$("#prod").innerHTML=PROD.map(p=>`<li><i></i>${p}</li>`).join("");$("#toAp").hidden=true;
   const li=[...$("#prod").children],g=reduce?0:700;
   li.forEach((e,i)=>{later(()=>e.classList.add("go"),i*g);later(()=>{e.classList.replace("go","ok");e.querySelector("i").textContent="✓"},i*g+(reduce?0:620))});
@@ -335,25 +329,17 @@ const run3=()=>{
 const approve=()=>{$("#sheet").hidden=true;$(".reel").append(el("div","toast","Aprobado ✓"));if(!auto)later(()=>show(4),1100)};
 $("#approve").onclick=()=>{stop();approve()};
 $("#change").onclick=()=>{stop();$("#apRow").hidden=true;$("#chBox").hidden=false};
-$("#chSend").onclick=()=>{$("#chBox").hidden=true;$("#sheet").querySelector("p").textContent="Cambio pedido ✓ Te llega la nueva versión en minutos.";$("#apRow").hidden=false};
 
 /* 4: publicación */
 const NETS=[["IG","Instagram","Reel · lun 6:00 pm","linear-gradient(135deg,#f9a03f,#d6249f 55%,#6a3bd8)"],["FB","Facebook","Video · lun 6:00 pm","#1877f2"],["TT","TikTok","Video · mar 12:00 pm","#111"],["G","Google","Imagen + texto · mié 10:00 am","#34a853"]];
 const run4=()=>{$("#nets").innerHTML=NETS.map(n=>`<div class="net"><span class="lg" style="background:${n[3]}">${n[0]}</span><div><b>${n[1]}</b><span>${n[2]}</span></div><em>Programado</em></div>`).join("");
   [...$("#nets").querySelectorAll("em")].forEach((e,i)=>later(()=>{e.textContent="Publicado ✓";e.classList.add("pub")},reduce?0:900+i*650))};
 
-/* 5: asistente */
-const CHAT=[["c","Hola, vi tu video. ¿Cuánto cuesta el seguro de auto?"],["a","¡Hola! Con gusto. Para que María te prepare tu cotización, ¿en qué estado vives?"],["c","Texas"],["a","Gracias. ¿Qué carro tienes y de qué año?"],["c","Toyota Corolla 2019"],["a","Perfecto. Ya le pasé tus datos a María y te escribe hoy mismo."]];
-const run5=()=>{const b=$("#bot");b.innerHTML="";const g=reduce?0:1250;
-  CHAT.forEach((m,i)=>{if(m[0]==="a")later(()=>push(b,el("div","typing","<i></i><i></i><i></i>")),i*g);
-    later(()=>{b.querySelector(".typing")?.remove();const d=el("div","msg"+(m[0]==="c"?" me":""));d.textContent=m[1];push(b,d)},i*g+(m[0]==="a"&&!reduce?800:0))});
-  later(()=>push(b,el("div","alert",svg("bell")+"<div><b>Cliente nuevo para María</b>Seguro de auto · Texas · Toyota Corolla 2019. Ya está en tu lista para llamar.</div>")),CHAT.length*g+200)};
-
-/* 6: reporte */
+/* 5: reporte */
 const run6=()=>{$("#g16").innerHTML="<i></i>".repeat(12);const cells=[...$("#g16").children];$("#cnt").textContent="0";
   cells.forEach((c,i)=>later(()=>{c.classList.add("on");$("#cnt").textContent=i+1},reduce?0:300+i*110))};
 
-const RUN=[run0,resetRec,run2,run3,run4,run5,run6];
+const RUN=[run0,resetRec,run2,run3,run4,run6];
 const setPlay=p=>{const was=playing;playing=p;$("#play").innerHTML=svg(p?"pause":"play");$("#play").setAttribute("aria-label",p?"Pausar":"Reproducir");last=performance.now();if(p&&!was)requestAnimationFrame(loop)};
 const stop=()=>{auto=false;if(playing)setPlay(false)};
 const loop=ts=>{if(!playing)return;elapsed+=ts-last;last=ts;const d=STEPS[cur].d;$("#prog").style.width=Math.min(100,((cur+elapsed/d)/STEPS.length)*100)+"%";
