@@ -1,7 +1,8 @@
 import { ChartColumn, Check, Lock, MessageCircle, Mic, Share2 } from "lucide-react";
-import { AUTOPILOT_ID, AUTOPILOT_PORTAL, AUTOPILOT_VIDEO, AUTOPILOT_WEEK_DEMO, autopilot as t, type PlanId } from "@/content/autopilot";
+import { ViewTransition } from "react";
+import { AUTOPILOT_FILM, AUTOPILOT_ID, AUTOPILOT_PORTAL, AUTOPILOT_VIDEO, AUTOPILOT_WEEK_DEMO, autopilot as t, type PlanId } from "@/content/autopilot";
 import { whatsappLink } from "@/lib/site";
-import { BuyBar, HeroVideo, PlanButton } from "./AutopilotParts";
+import { BuyBar, FilmVideo, HeroVideo, PlanButton } from "./AutopilotParts";
 import { Lines, Mono } from "./Lines";
 import { Accordion } from "./TrustSections";
 
@@ -9,6 +10,7 @@ const INCLUDE_ICONS = [Mic, Share2, MessageCircle, ChartColumn];
 
 /**
  * "Agencia en Piloto Automático": social media run for insurance agencies, sold right here.
+ * The commercial opens the page and the plans come right after it; the details follow for whoever wants them.
  * Each plan button opens its payment page (a Stripe payment link). Until a link is set, the button
  * opens WhatsApp with the plan already written, so no visitor hits a dead end.
  */
@@ -18,14 +20,17 @@ export function Autopilot({ n, payLinks }: { n: string; payLinks: Partial<Record
     <div className="pa" id={AUTOPILOT_ID}>
       <section className="pa-b pa-dark pa-hero" data-blue aria-label={t.name}>
         <div className="in">
-          <Mono n={num(0)} white>
-            {t.hero.eyebrow}
-          </Mono>
+          <p className="pa-name">{t.name}</p>
+          <ViewTransition name="door-pilot" share="morph" default="none">
+            <div className="pa-film">
+              <FilmVideo src={AUTOPILOT_FILM.src} poster={AUTOPILOT_FILM.poster} label={t.hero.filmLabel} sound={t.hero.sound} mute={t.hero.mute} />
+            </div>
+          </ViewTransition>
+          <a className="btn white pa-hero-cta" href="#planes">
+            {t.hero.plansCta}
+          </a>
           <Lines as="h1" lines={t.hero.title} />
           <p className="pa-lead">{t.hero.text}</p>
-          <a className="btn white pa-hero-cta" href="#planes">
-            {t.start}
-          </a>
           <ul className="pa-checks">
             {t.hero.checks.map((x) => (
               <li key={x}>
@@ -36,88 +41,12 @@ export function Autopilot({ n, payLinks }: { n: string; payLinks: Partial<Record
               </li>
             ))}
           </ul>
-          <div className="pa-media">
-            <HeroVideo src={AUTOPILOT_VIDEO.src} poster={AUTOPILOT_VIDEO.poster} label={t.hero.videoLabel} />
-            <span className="pa-tag">{t.hero.videoTag}</span>
-          </div>
-          <ul className="pa-facts">
-            {t.hero.facts.map(([big, small]) => (
-              <li key={big}>
-                <b>{big}</b>
-                <span>{small}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="pa-b pa-soft" id="como-funciona">
-        <div className="in">
-          <Mono n={num(1)}>{t.how.eyebrow}</Mono>
-          <Lines as="h2" lines={t.how.title} />
-          <p className="pa-sub">{t.how.sub}</p>
-          <ol className="pa-steps">
-            {t.how.steps.map(([a, b, who], i) => (
-              <li className="rv" key={a}>
-                <span className="num" aria-hidden>
-                  0{i + 1}
-                </span>
-                <div>
-                  <h3>
-                    {a}
-                    <span className={`pa-who${who === "us" ? " us" : ""}`}>{who === "us" ? t.how.us : t.how.you}</span>
-                  </h3>
-                  <p>{b}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <a className="btn soft" href={AUTOPILOT_WEEK_DEMO}>
-            {t.how.demo}
-          </a>
-        </div>
-      </section>
-
-      <section className="pa-b">
-        <div className="in">
-          <Mono n={num(2)}>{t.includes.eyebrow}</Mono>
-          <Lines as="h2" lines={t.includes.title} />
-          <ul className="pa-inc">
-            {t.includes.items.map((x, i) => {
-              const Icon = INCLUDE_ICONS[i];
-              return (
-                <li className="rv" key={x}>
-                  <i aria-hidden>
-                    <Icon className="size-5" />
-                  </i>
-                  {x}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      <section className="pa-b pa-soft">
-        <div className="in">
-          <Mono n={num(3)}>{t.compare.eyebrow}</Mono>
-          <Lines as="h2" lines={t.compare.title} />
-          <ul className="pa-cmp c3">
-            {t.compare.items.map(([name, price, text], i) => (
-              <li className={`rv${i === t.compare.items.length - 1 ? " us" : ""}`} key={name}>
-                <b>{name}</b>
-                <span className="p">{price}</span>
-                <small>{text}</small>
-              </li>
-            ))}
-          </ul>
-          <p className="pa-src">{t.compare.source}</p>
         </div>
       </section>
 
       <section className="pa-b" id="planes">
         <div className="in">
-          <Mono n={num(4)}>{t.plans.eyebrow}</Mono>
+          <Mono n={num(0)}>{t.plans.eyebrow}</Mono>
           <Lines as="h2" lines={t.plans.title} />
           <p className="pa-sub">{t.plans.sub}</p>
           <ul className="pa-plans">
@@ -162,12 +91,83 @@ export function Autopilot({ n, payLinks }: { n: string; payLinks: Partial<Record
             <Lock className="size-4 shrink-0" aria-hidden />
             {t.plans.secure}
           </p>
+          <a className="pa-alt" href={whatsappLink(t.close.altMessage)} target="_blank" rel="noopener noreferrer">
+            {t.close.alt}
+          </a>
+        </div>
+      </section>
+
+      <section className="pa-b pa-soft" id="como-funciona">
+        <div className="in">
+          <Mono n={num(1)}>{t.how.eyebrow}</Mono>
+          <Lines as="h2" lines={t.how.title} />
+          <p className="pa-sub">{t.how.sub}</p>
+          <ol className="pa-steps">
+            {t.how.steps.map(([a, b, who], i) => (
+              <li className="rv" key={a}>
+                <span className="num" aria-hidden>
+                  0{i + 1}
+                </span>
+                <div>
+                  <h3>
+                    {a}
+                    <span className={`pa-who${who === "us" ? " us" : ""}`}>{who === "us" ? t.how.us : t.how.you}</span>
+                  </h3>
+                  <p>{b}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="pa-media">
+            <HeroVideo src={AUTOPILOT_VIDEO.src} poster={AUTOPILOT_VIDEO.poster} label={t.hero.videoLabel} />
+            <span className="pa-tag">{t.hero.videoTag}</span>
+          </div>
+          <a className="btn soft" href={AUTOPILOT_WEEK_DEMO}>
+            {t.how.demo}
+          </a>
+        </div>
+      </section>
+
+      <section className="pa-b">
+        <div className="in">
+          <Mono n={num(2)}>{t.includes.eyebrow}</Mono>
+          <Lines as="h2" lines={t.includes.title} />
+          <ul className="pa-inc">
+            {t.includes.items.map((x, i) => {
+              const Icon = INCLUDE_ICONS[i];
+              return (
+                <li className="rv" key={x}>
+                  <i aria-hidden>
+                    <Icon className="size-5" />
+                  </i>
+                  {x}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
       <section className="pa-b pa-soft">
         <div className="in">
-          <Mono n={num(5)}>{t.faq.eyebrow}</Mono>
+          <Mono n={num(3)}>{t.compare.eyebrow}</Mono>
+          <Lines as="h2" lines={t.compare.title} />
+          <ul className="pa-cmp c3">
+            {t.compare.items.map(([name, price, text], i) => (
+              <li className={`rv${i === t.compare.items.length - 1 ? " us" : ""}`} key={name}>
+                <b>{name}</b>
+                <span className="p">{price}</span>
+                <small>{text}</small>
+              </li>
+            ))}
+          </ul>
+          <p className="pa-src">{t.compare.source}</p>
+        </div>
+      </section>
+
+      <section className="pa-b">
+        <div className="in">
+          <Mono n={num(4)}>{t.faq.eyebrow}</Mono>
           <Lines as="h2" lines={t.faq.title} />
           <Accordion items={t.faq.items} idPrefix="pa-faq" />
         </div>
@@ -175,7 +175,7 @@ export function Autopilot({ n, payLinks }: { n: string; payLinks: Partial<Record
 
       <section className="pa-b pa-dark" data-blue>
         <div className="in">
-          <Mono n={num(6)} white>
+          <Mono n={num(5)} white>
             {t.close.eyebrow}
           </Mono>
           <Lines as="h2" lines={t.close.title} />

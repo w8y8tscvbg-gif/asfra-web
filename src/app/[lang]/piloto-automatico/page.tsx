@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { DoorPage } from "@/components/gate/GlassHero";
 import { Autopilot } from "@/components/home/Autopilot";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { AUTOPILOT_PATH, autopilotMeta } from "@/content/autopilot";
@@ -27,9 +28,11 @@ export default async function AutopilotPage({ params }: PageProps<"/[lang]/pilot
   const { lang } = await params;
   if (!hasLocale(lang) || lang !== "es") notFound();
   return (
-    <div className="home pa-page">
-      <Autopilot n="01" payLinks={PAY_LINKS} />
-      <HomeMotion />
-    </div>
+    <DoorPage>
+      <div className="home pa-page pa-film-page">
+        <Autopilot n="01" payLinks={PAY_LINKS} />
+        <HomeMotion />
+      </div>
+    </DoorPage>
   );
 }

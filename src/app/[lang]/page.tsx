@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { GATE_FLAG } from "@/components/gate/flag";
 import { Gate } from "@/components/gate/Gate";
 import { servicePhotoPreloads } from "@/components/gate/GlassHero";
+import { AUTOPILOT_DOOR, AUTOPILOT_PATH } from "@/content/autopilot";
 import { hasLocale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { alternates } from "@/lib/seo";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   };
 }
 
-/** The front door: only two glass buttons, "For you" and "For agencies". */
+/** The front door: only glass buttons, "For you", "For agencies" and (Spanish only) "Piloto Automático". */
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -36,6 +37,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         skip={g.skip}
         you={{ title: g.you[0], text: g.you[1], href: localePath(lang, "/para-ti") }}
         agencies={{ title: g.agencies[0], text: g.agencies[1], href: localePath(lang, "/agencias") }}
+        pilot={lang === "es" ? { ...AUTOPILOT_DOOR, href: localePath(lang, AUTOPILOT_PATH) } : undefined}
         other={{ label: g.other, href: localePath(otherLang, "/"), lang: otherLang }}
         logoAlt={t.home.hero.logoAlt}
         preload={servicePhotoPreloads()}

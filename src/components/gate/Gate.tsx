@@ -13,6 +13,8 @@ type Props = {
   skip: string;
   you: Door;
   agencies: Door;
+  /** Piloto Automático. Only on the Spanish door: the service has no English page. */
+  pilot?: Door;
   other: { label: string; href: string; lang: string };
   logoAlt: string;
   /** Photos of the "for you" page, loaded while the door is showing so the morph does not wait for them. */
@@ -26,12 +28,12 @@ const INOUT = "cubic-bezier(.65,0,.35,1)";
 type W = Window & { __gateReady?: boolean };
 
 /**
- * The front door (approved demo v3): two liquid-glass buttons, "For you" and "For agencies".
- * On a fresh visit a pearl of light forms around the logo, splits in two and each drop opens into a button.
+ * The front door (approved demo v3): liquid-glass buttons, "For you", "For agencies" and, in Spanish, "Piloto Automático".
+ * On a fresh visit a pearl of light forms around the logo, splits in one drop per button and each drop opens into a button.
  * A tap presses the glass, the object does its little action, and the glass morphs into the header of the
- * next page (a React view transition; for agencies night spreads from the button).
+ * next page (a React view transition; for the other two night spreads from the button).
  */
-export function Gate({ title, sub, skip, you, agencies, other, logoAlt, preload }: Props) {
+export function Gate({ title, sub, skip, you, agencies, pilot, other, logoAlt, preload }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
   const introOn = useRef(false);
@@ -136,7 +138,7 @@ export function Gate({ title, sub, skip, you, agencies, other, logoAlt, preload 
       const run = () => {
         if (cancelled) return;
         const ch = $$(".choice"), logo = $(".g-logo");
-        const S = box(gate), c = [box(ch[0]), box(ch[1])], L = box(logo);
+        const S = box(gate), c = ch.map(box), L = box(logo);
         const cx = S.W / 2, cy = Math.min(S.H * 0.45, c[0].t - 70);
         const R = 46, ringR = R + 16, circ = 2 * Math.PI * ringR;
         const NS = "http://www.w3.org/2000/svg";
@@ -144,7 +146,7 @@ export function Gate({ title, sub, skip, you, agencies, other, logoAlt, preload 
         svg.setAttribute("class", "drops");
         svg.setAttribute("viewBox", `0 0 ${S.W} ${S.H}`);
         svg.innerHTML = `<circle class="ring" cx="${cx}" cy="${cy}" r="${ringR}" fill="none" stroke="#7FB0FF" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"/>
-<g filter="url(#ao-goo)"><circle class="d" cx="${cx}" cy="${cy}" r="${R}" fill="url(#ao-drop)"/><circle class="d" cx="${cx}" cy="${cy}" r="${R}" fill="url(#ao-drop)"/></g>`;
+<g filter="url(#ao-goo)">${ch.map(() => `<circle class="d" cx="${cx}" cy="${cy}" r="${R}" fill="url(#ao-drop)"/>`).join("")}</g>`;
         const il = document.createElement("img");
         il.className = "ilogo";
         il.src = "/brand/asfra-logo.png";
@@ -153,20 +155,19 @@ export function Gate({ title, sub, skip, you, agencies, other, logoAlt, preload 
         $(".curtain", ov).after(svg);
         ov.append(il);
         added.push(svg, il);
-        const [d1, d2] = Array.from(svg.querySelectorAll<SVGCircleElement>(".d"));
+        const drops = Array.from(svg.querySelectorAll<SVGCircleElement>(".d"));
         const ring = svg.querySelector(".ring")!;
-        for (const d of [d1, d2]) { d.style.transformBox = "fill-box"; d.style.transformOrigin = "center"; }
+        for (const d of drops) { d.style.transformBox = "fill-box"; d.style.transformOrigin = "center"; }
         const a = (el: Element, kf: Keyframe[], ms: number, ease = EASE, delay = 0) => { const k = anim(el, kf, ms, ease, delay); A.push(k); return k; };
 
         // 1 · a pearl of light forms, the logo appears inside, a ring closes around it
-        a(d1, [{ transform: "scale(0)" }, { transform: "scale(1)" }], 750, SPRING, 100);
-        a(d2, [{ transform: "scale(0)" }, { transform: "scale(1)" }], 750, SPRING, 100);
+        for (const d of drops) a(d, [{ transform: "scale(0)" }, { transform: "scale(1)" }], 750, SPRING, 100);
         a(il, [{ opacity: 0, transform: "scale(.5)" }, { opacity: 1, transform: "scale(1)" }], 600, SPRING, 350);
         a(ring, [{ strokeDashoffset: circ, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], 800, INOUT, 350);
         a(ring, [{ opacity: 1 }, { opacity: 0 }], 300, EASE, 1150);
-        // 2 · the pearl pulses, then splits in two drops that travel to the buttons
+        // 2 · the pearl pulses, then splits in drops that travel to the buttons
         const t = c.map((b) => [b.l + b.w / 2 - cx, b.t + b.h / 2 - cy]);
-        [d1, d2].forEach((d, i) =>
+        drops.forEach((d, i) =>
           a(d, [{ transform: "translate(0,0) scale(1)" }, { transform: "translate(0,0) scale(1.12)", offset: 0.2 }, { transform: `translate(${t[i][0]}px,${t[i][1]}px) scale(.9)` }], 1050, INOUT, 1150),
         );
         // the logo rises to its place at the top
@@ -178,7 +179,7 @@ export function Gate({ title, sub, skip, you, agencies, other, logoAlt, preload 
         ch.forEach((el, i) => {
           const b = c[i], ix = Math.max(0, (b.w - 2 * R * 0.9) / 2), iy = Math.max(0, (b.h - 2 * R * 0.9) / 2);
           a(el, [{ opacity: 1, clipPath: `inset(${iy}px ${ix}px round ${R}px)` }, { opacity: 1, clipPath: "inset(-60px round 90px)" }], 750, SPRING, 2150 + i * 90);
-          a([d1, d2][i], [{ opacity: 1 }, { opacity: 0 }], 250, EASE, 2200 + i * 90);
+          a(drops[i], [{ opacity: 1 }, { opacity: 0 }], 250, EASE, 2200 + i * 90);
           a($(".obj", el), [{ opacity: 0, transform: "translateY(-40px) scale(.6)" }, { opacity: 1, transform: "none" }], 800, SPRING, 2450 + i * 90);
           a($(".txt", el), [{ opacity: 0, transform: "translateX(18px)" }, { opacity: 1, transform: "none" }], 600, EASE, 2550 + i * 90);
           a($(".go", el), [{ opacity: 0, transform: "scale(0)" }, { opacity: 1, transform: "scale(1)" }], 600, SPRING, 2700 + i * 90);
@@ -221,25 +222,27 @@ export function Gate({ title, sub, skip, you, agencies, other, logoAlt, preload 
     busy.current = true;
     const btn = e.currentTarget;
     const gate = root.current!;
-    const other = gate.querySelector(`.choice:not([data-go="${who}"])`)!;
+    const others = gate.querySelectorAll(`.choice:not([data-go="${who}"])`);
     // 1 · a jelly press, the object does its little action, the rest steps back
     btn.animate([{ scale: ".95" }, { scale: "1.04 .97", offset: 0.35 }, { scale: ".99 1.02", offset: 0.65 }, { scale: "1" }], { duration: 600, easing: "ease-out", fill: "both" });
     btn.classList.add("act");
-    other.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.88) translateY(24px)" }], { duration: 450, delay: 260, easing: EASE, fill: "both" });
+    for (const el of others) {
+      el.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.88) translateY(24px)" }], { duration: 450, delay: 260, easing: EASE, fill: "both" });
+    }
     for (const el of gate.querySelectorAll(".g-top, .g-lang")) {
       el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-28px)" }], { duration: 450, delay: 260, easing: EASE, fill: "both" });
     }
     await new Promise((r) => setTimeout(r, 540));
-    // 2 · the glass morphs into the next page's header; for agencies night spreads from the button
+    // 2 · the glass morphs into the next page's header (or its video); for agencies and the pilot night spreads from the button
     const r = btn.getBoundingClientRect();
     document.documentElement.style.setProperty("--vt-x", `${r.left + r.width / 2}px`);
     document.documentElement.style.setProperty("--vt-y", `${r.top + r.height / 2}px`);
     router.push(href, { transitionTypes: [`door-${who}`] });
   };
 
-  const door = (who: ObjectName, d: Door, blue: boolean) => (
+  const door = (who: ObjectName, d: Door, tint = "") => (
     <ViewTransition name={`door-${who}`} share="morph" default="none">
-      <Link href={d.href} className={`glass choice${blue ? " blue" : ""}`} data-go={who} onClick={(e) => go(e, who, d.href)}>
+      <Link href={d.href} className={`glass choice${tint}`} data-go={who} onClick={(e) => go(e, who, d.href)}>
         <GlassObject name={who} />
         <span className="txt">
           <b>{d.title}</b>
@@ -254,7 +257,7 @@ export function Gate({ title, sub, skip, you, agencies, other, logoAlt, preload 
 
   return (
     // The rest of the door steps back while the chosen glass morphs (for agencies, the night covers it).
-    <ViewTransition exit={{ "door-you": "door-recede", "door-agencies": "door-hold", default: "none" }} default="none">
+    <ViewTransition exit={{ "door-you": "door-recede", "door-agencies": "door-hold", "door-pilot": "door-hold", default: "none" }} default="none">
       <div className="gate" ref={root} data-lenis-prevent>
         <GlassDefs />
         <Sky dots />
@@ -273,9 +276,10 @@ export function Gate({ title, sub, skip, you, agencies, other, logoAlt, preload 
             </h1>
             <p>{sub}</p>
           </div>
-          <div className="g-choices">
-            {door("you", you, false)}
-            {door("agencies", agencies, true)}
+          <div className={`g-choices${pilot ? " three" : ""}`}>
+            {door("you", you)}
+            {door("agencies", agencies, " blue")}
+            {pilot ? door("pilot", pilot, " sky") : null}
           </div>
           <Link className="g-lang" href={other.href} hrefLang={other.lang} lang={other.lang}>
             {other.label}

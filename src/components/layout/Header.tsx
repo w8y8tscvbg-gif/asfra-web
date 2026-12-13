@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Logo } from "@/components/ui/Logo";
 import { btn } from "@/components/ui/styles";
-import { AUTOPILOT_NAV, AUTOPILOT_PATH } from "@/content/autopilot";
+import { AUTOPILOT_NAV, AUTOPILOT_PATH, AUTOPILOT_PLANS_NAV } from "@/content/autopilot";
 import { localePath, stripLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/es";
 
@@ -51,12 +51,15 @@ export function Header({ lang, t }: Props) {
     ...(lang === "es" ? [{ href: AUTOPILOT_PATH, label: AUTOPILOT_NAV }] : []),
     { href: localePath(lang, "/contacto"), label: t.nav.contact },
   ];
+  // The Piloto Automático page sells one thing: no insurance-quote ribbon, and the button goes to its plans.
+  const onPilot = stripLocale(pathname) === AUTOPILOT_PATH;
+  const ribbon = barOpen && !onPilot;
   const quoteHref = `${forYou}#cotizar`;
   const rest = stripLocale(pathname);
   const otherLang: Locale = lang === "es" ? "en" : "es";
   const switchHref = localePath(otherLang, rest);
 
-  const navTop = barOpen && !scrolled ? BAR_H + 12 : 12;
+  const navTop = ribbon && !scrolled ? BAR_H + 12 : 12;
 
   return (
     <>
@@ -64,7 +67,7 @@ export function Header({ lang, t }: Props) {
         {t.nav.skip}
       </a>
 
-      {barOpen && (
+      {ribbon && (
         <div data-chrome className="relative z-40 flex h-10 items-center overflow-hidden bg-royal text-[13px] font-semibold text-white">
           <div className="marquee-track flex shrink-0 whitespace-nowrap" aria-hidden="true">
             {Array.from({ length: 8 }).map((_, i) => (
@@ -120,8 +123,8 @@ export function Header({ lang, t }: Props) {
               <span className={lang === "en" ? "text-navy" : "text-navy/45"}>EN</span>
             </Link>
             <Magnetic strength={0.25}>
-              <Link href={quoteHref} className={`${btn.primary} !min-h-11 !px-5`}>
-                {t.nav.quote}
+              <Link href={onPilot ? "#planes" : quoteHref} className={`${btn.primary} !min-h-11 !px-5`}>
+                {onPilot ? AUTOPILOT_PLANS_NAV : t.nav.quote}
               </Link>
             </Magnetic>
             <button

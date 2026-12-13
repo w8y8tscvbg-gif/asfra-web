@@ -38,6 +38,18 @@ export const OBJECTS = {
 <rect class="door" x="44" y="88" width="16" height="20" rx="2" fill="#9CC2FF"/>
 <g class="bubble"><rect x="78" y="12" width="36" height="26" rx="10" fill="#fff"/><path d="M84 36l-4 8 10-6z" fill="#fff"/><path d="M89 25l5 5 10-10" fill="none" stroke="#005DFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
 </g>`,
+  pilot: `<ellipse class="shadow" cx="60" cy="113" rx="28" ry="5" fill="#0A2F87"/>
+<g class="float"><g class="phone" transform="rotate(8 60 58)">
+<rect x="34" y="7" width="54" height="100" rx="13" fill="#061D57"/>
+<rect x="31" y="6" width="54" height="100" rx="13" fill="#0E1A3D"/>
+<rect x="35" y="10" width="46" height="92" rx="9.5" fill="url(#ao-s)"/>
+<path d="M35 19.5a9.5 9.5 0 0 1 9.5-9.5H81L35 72z" fill="#fff" opacity=".16"/>
+<rect x="50" y="13.5" width="16" height="4.6" rx="2.3" fill="#0E1A3D"/>
+<g class="play"><circle cx="58" cy="47" r="14.5" fill="#fff"/><path d="M53.6 39.8v14.4a1.2 1.2 0 0 0 1.8 1l12-7.2a1.2 1.2 0 0 0 0-2l-12-7.2a1.2 1.2 0 0 0-1.8 1z" fill="#005DFF"/></g>
+<g fill="#fff">${[8, 15, 11, 20, 13, 17, 9].map((h, i) => `<rect class="bar" style="--k:${i}" x="${40.5 + i * 5.2}" y="${82 - h / 2}" width="3" height="${h}" rx="1.5"/>`).join("")}</g>
+</g>
+<g class="bubble"><rect x="80" y="10" width="36" height="26" rx="10" fill="#fff"/><path d="M86 34l-4 8 10-6z" fill="#fff"/><path d="M91 23l5 5 10-10" fill="none" stroke="#005DFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>`,
 } as const;
 
 export type ObjectName = keyof typeof OBJECTS;

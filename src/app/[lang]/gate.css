@@ -33,6 +33,9 @@
   background: linear-gradient(150deg, rgba(10, 47, 135, .85), rgba(0, 93, 255, .5) 60%, rgba(60, 130, 255, .6)); color: #fff;
   box-shadow: inset 0 2px 1px rgba(255, 255, 255, .6), inset 0 -2px 2px rgba(255, 255, 255, .18), inset 0 -24px 40px -26px rgba(127, 176, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .2), 0 28px 60px -26px rgba(7, 13, 34, .75);
 }
+.glass.sky {
+  background: linear-gradient(150deg, rgba(255, 255, 255, .82), rgba(127, 176, 255, .55) 60%, rgba(107, 164, 255, .7));
+}
 /* the moving highlight: drifts on its own, follows the pointer once it moves */
 .glass::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
@@ -72,6 +75,9 @@
 .obj .bubble { opacity: 0; transform: translateY(8px) scale(.6); transform-origin: 94px 30px; transform-box: view-box; }
 .act .obj .bubble { animation: g-bubble .6s var(--g-spring) .35s both; }
 @keyframes g-bubble { to { opacity: 1; transform: none; } }
+.obj .bar { transform-box: fill-box; transform-origin: center; animation: g-bar 1.1s ease-in-out calc(var(--k) * -.17s) infinite alternate; }
+@keyframes g-bar { from { transform: scaleY(.45); } to { transform: scaleY(1.15); } }
+.act .obj .play { animation: g-pop .6s var(--g-spring) both; transform-origin: 58px 47px; transform-box: view-box; }
 .obj .spark { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .act .obj .spark { animation: g-spark .7s var(--g-e) .2s both; }
 @keyframes g-spark { 0% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
@@ -98,6 +104,7 @@ html.on-gate [data-chrome], html.on-gate body > footer, html.on-gate .wa-fab { d
   -webkit-tap-highlight-color: transparent;
 }
 .gate .choice:nth-child(2) { animation-delay: -3s; }
+.gate .choice:nth-child(3) { animation-delay: -1.5s; }
 .gate .choice:active { scale: .96; }
 .gate .choice:focus-visible { outline: 3px solid var(--g-sky); outline-offset: 4px; }
 .gate .choice b { display: block; font: 700 clamp(28px, 7.4vw, 38px)/1.05 var(--font-display), ui-sans-serif, system-ui, sans-serif; letter-spacing: -.025em; }
@@ -108,11 +115,22 @@ html.on-gate [data-chrome], html.on-gate body > footer, html.on-gate .wa-fab { d
 @keyframes g-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 .g-lang { font-size: 14px; font-weight: 600; color: var(--g-muted); padding: 10px 14px; border-radius: 999px; text-decoration: none; }
 .g-lang:hover { color: var(--g-navy); }
+/* with three buttons on a phone they get a little shorter, so the door still fits without scrolling */
+@media (max-width: 779px) {
+  .g-entry:has(.three) { gap: clamp(14px, 2.6svh, 28px); padding-block: 22px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .g-choices.three { gap: 12px; }
+  .three .choice { min-height: 104px; padding-block: 11px; }
+  .three .choice .obj { width: 80px; height: 80px; }
+  .three .choice b { font-size: clamp(23px, 6.4vw, 30px); }
+  .three .choice small { font-size: 14px; }
+}
 @media (min-width: 780px) {
   .g-choices { grid-template-columns: 1fr 1fr; width: min(100%, 900px); }
   .gate .choice { grid-template-columns: 1fr auto; grid-template-rows: auto auto; padding: 26px; min-height: 300px; align-content: space-between; }
   .gate .choice .obj { grid-column: 1 / -1; width: 132px; height: 132px; }
   .gate .choice .go { align-self: end; }
+  .g-choices.three { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 1120px); }
+  .three .choice b { font-size: clamp(21px, 2vw, 27px); white-space: nowrap; }
 }
 
 /* ---------- intro ---------- */
@@ -192,6 +210,10 @@ html.gate-intro .gate .g-top h1 .w > span { translate: 0 110%; }
 @keyframes g-rise { from { opacity: 0; translate: 0 40px; scale: .95; } to { opacity: 1; translate: 0; scale: 1; } }
 /* Piloto Automático as its own page: its dark opening sits under the fixed menu */
 .pa-page .pa > .pa-b.pa-dark:first-child { padding-top: 136px; }
+.pa-film-page .pa > .pa-b.pa-dark:first-child { padding-block: 108px 48px; }
+@media (max-width: 959px) {
+  .pa-film-page .pa > .pa-b.pa-dark:first-child { padding-top: 88px; }
+}
 
 /* ---------- door → page: the glass morphs into the header ---------- */
 ::view-transition-group(.morph) { animation-duration: .8s; animation-timing-function: cubic-bezier(.3, 1.2, .5, 1); }

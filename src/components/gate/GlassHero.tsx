@@ -21,7 +21,7 @@ export function GlassHero({ who, title, sub }: { who: ObjectName; title: string;
 /** How a page behind a door arrives: it rises in ("for you") or night spreads from the button ("for agencies"). */
 export function DoorPage({ children }: { children: ReactNode }) {
   return (
-    <ViewTransition enter={{ "door-you": "door-arrive", "door-agencies": "door-wave", default: "none" }} exit="none" default="none">
+    <ViewTransition enter={{ "door-you": "door-arrive", "door-agencies": "door-wave", "door-pilot": "door-wave", default: "none" }} exit="none" default="none">
       <div>{children}</div>
     </ViewTransition>
   );

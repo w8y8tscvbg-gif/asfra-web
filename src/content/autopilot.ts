@@ -1,6 +1,7 @@
 /** "Agencia en Piloto Automático": social media service for agencies. Spanish only, so /en does not show it. */
 export const AUTOPILOT_ID = "piloto-automatico";
 export const AUTOPILOT_NAV = "Piloto Automático";
+export const AUTOPILOT_PLANS_NAV = "Ver planes";
 export const AUTOPILOT_PATH = "/piloto-automatico";
 export const AUTOPILOT_WELCOME_PATH = "/piloto-automatico/bienvenida";
 export const autopilotMeta = {
@@ -12,10 +13,14 @@ export const autopilotMeta = {
 
 export type PlanId = "esencial" | "completo";
 
-/** Video shown in the hero: a sample reel built with stock clips (Pexels), not a real client. */
+/** Example shown under "Cómo funciona": a sample reel built with stock clips (Pexels), not a real client. */
 export const AUTOPILOT_VIDEO = { src: "/piloto/ejemplo.mp4", poster: "/piloto/ejemplo.jpg" };
 /** Stripe customer portal: the client signs in with their email to change plan, update the card or cancel. */
 export const AUTOPILOT_PORTAL = "https://billing.stripe.com/p/login/7sY00l7Pb9IRfqu0pUaVa00";
+/** The commercial that opens the page. Vertical 9:16, 18 s, with sound effects and no music. */
+export const AUTOPILOT_FILM = { src: "/piloto/comercial.mp4", poster: "/piloto/comercial.jpg" };
+/** Its button on the front door, next to "Para ti" and "Para agencias". */
+export const AUTOPILOT_DOOR = { title: AUTOPILOT_NAV, text: "Haz tus videos en automático" };
 /** Interactive week demo, a static page in /public. */
 export const AUTOPILOT_WEEK_DEMO = "/piloto/semana.html";
 
@@ -27,6 +32,10 @@ export const autopilot = {
     title: ["Tu agencia en redes,", "sin grabar ni", "*aprender nada*"],
     text: "Lees un guion corto en una nota de voz. Nosotros lo convertimos en videos con tu voz y tu marca, y los publicamos por ti.",
     checks: ["Sin costo de inicio", "Sin contrato", "Cancela cuando quieras"],
+    plansCta: "Ver planes y precios",
+    filmLabel: "Comercial de Piloto Automático: lees un guion, grabas una nota de voz, recibes tu video editado, respondes APROBAR y se publica",
+    sound: "Activar sonido",
+    mute: "Quitar sonido",
     videoTag: "Así se ve un video tuyo",
     videoLabel: "Video de ejemplo de Piloto Automático, hecho con imágenes de Pexels",
     facts: [["5 min", "a la semana"], ["0", "cámaras"], ["2 redes", "Instagram y Facebook"]],
