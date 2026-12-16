@@ -7,15 +7,17 @@ import type { ElementType } from "react";
 export function Lines({ as: Tag = "h2", lines, className = "" }: { as?: ElementType; lines: readonly string[]; className?: string }) {
   return (
     <Tag className={`jl ${className}`}>
-      {lines.map((l, i) => (
+      {/* A space between lines, so copied text, search engines and screen readers don't glue the words together. */}
+      {lines.map((l, i) => [
+        i ? " " : null,
         <span className="ln" key={i}>
           <span>
             {l.split(/(\*[^*]+\*)/).map((part, j) =>
               part.startsWith("*") && part.endsWith("*") ? <em key={j}>{part.slice(1, -1)}</em> : part,
             )}
           </span>
-        </span>
-      ))}
+        </span>,
+      ])}
     </Tag>
   );
 }
@@ -25,6 +27,7 @@ export function Mono({ n, children, white = false }: { n?: string; children: Rea
   return (
     <span className={`mono${white ? " w" : ""}`}>
       {n ? <b>{n}</b> : null}
+      {n ? " " : null}
       {children}
     </span>
   );

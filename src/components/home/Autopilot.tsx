@@ -21,26 +21,22 @@ export function Autopilot({ n, payLinks }: { n: string; payLinks: Partial<Record
       <section className="pa-b pa-dark pa-hero" data-blue aria-label={t.name}>
         <div className="in">
           <p className="pa-name">{t.name}</p>
+          <Lines as="h1" lines={t.hero.title} />
+          <p className="pa-lead">{t.hero.text}</p>
+          <p className="pa-from">
+            <span>{t.hero.from}</span>
+            <b>${Math.min(...t.plans.items.map((p) => p.price))}</b>
+            <span>{t.plans.perMonth}</span>
+            <small>{t.hero.terms}</small>
+          </p>
+          <a className="btn white pa-hero-cta" href="#planes">
+            {t.hero.plansCta}
+          </a>
           <ViewTransition name="door-pilot" share="morph" default="none">
             <div className="pa-film">
               <FilmVideo src={AUTOPILOT_FILM.src} poster={AUTOPILOT_FILM.poster} label={t.hero.filmLabel} sound={t.hero.sound} mute={t.hero.mute} />
             </div>
           </ViewTransition>
-          <a className="btn white pa-hero-cta" href="#planes">
-            {t.hero.plansCta}
-          </a>
-          <Lines as="h1" lines={t.hero.title} />
-          <p className="pa-lead">{t.hero.text}</p>
-          <ul className="pa-checks">
-            {t.hero.checks.map((x) => (
-              <li key={x}>
-                <i aria-hidden>
-                  <Check className="size-3" strokeWidth={3.5} />
-                </i>
-                {x}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

@@ -57,7 +57,8 @@ export function Header({ lang, t }: Props) {
   const quoteHref = `${forYou}#cotizar`;
   const rest = stripLocale(pathname);
   const otherLang: Locale = lang === "es" ? "en" : "es";
-  const switchHref = localePath(otherLang, rest);
+  // Piloto Automático has no English page: its EN button goes to the English home.
+  const switchHref = localePath(otherLang, onPilot && otherLang === "en" ? "/" : rest);
 
   const navTop = ribbon && !scrolled ? BAR_H + 12 : 12;
 

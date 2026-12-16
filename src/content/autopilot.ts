@@ -7,7 +7,7 @@ export const AUTOPILOT_WELCOME_PATH = "/piloto-automatico/bienvenida";
 export const autopilotMeta = {
   title: "Agencia en Piloto Automático · ASFRA SERVICES",
   description:
-    "Tu agencia de seguros en redes sin grabar ni aprender nada: lees un guion en una nota de voz y publicamos videos con tu voz. Desde $197 al mes, sin contrato.",
+    "Videos para Instagram y Facebook sin salir en cámara: con tu voz o sin voz, con tu marca, y se publican cuando los apruebas. Desde $197 al mes, sin contrato.",
   cta: "Ver Piloto Automático",
 };
 
@@ -29,10 +29,12 @@ export const autopilot = {
   start: "Empezar ahora",
   hero: {
     eyebrow: "Para agencias de seguro",
-    title: ["Tu agencia en redes,", "sin grabar ni", "*aprender nada*"],
-    text: "Lees un guion corto en una nota de voz. Nosotros lo convertimos en videos con tu voz y tu marca, y los publicamos por ti.",
-    checks: ["Sin costo de inicio", "Sin contrato", "Cancela cuando quieras"],
-    plansCta: "Ver planes y precios",
+    title: ["Videos para tus redes,", "*sin salir en cámara*"],
+    text: "Con tu voz, leyendo guiones cortos, o sin voz. Los editamos con tu marca y, cuando los apruebas, los publicamos en Instagram y Facebook.",
+    /** Price line under the text; the amount is the cheapest plan. */
+    from: "Desde",
+    terms: "Sin contrato · cancela cuando quieras",
+    plansCta: "Comparar planes",
     filmLabel: "Comercial de Piloto Automático: lees un guion, grabas una nota de voz, recibes tu video editado, respondes APROBAR y se publica",
     sound: "Activar sonido",
     mute: "Quitar sonido",
@@ -88,7 +90,7 @@ export const autopilot = {
         price: 197,
         top: false,
         cta: "Empezar con Esencial",
-        items: ["8 videos al mes con tu voz (2 por semana)", "Instagram y Facebook", "Subtítulos, imágenes reales y tu marca", "Apruebas todo por WhatsApp"],
+        items: ["8 videos al mes, con tu voz o sin voz (2 por semana)", "Instagram y Facebook", "Subtítulos, imágenes reales y tu marca", "Apruebas todo por WhatsApp"],
       },
       {
         id: "completo" as PlanId,
@@ -99,7 +101,7 @@ export const autopilot = {
         cta: "Empezar con Completo",
         items: [
           "Todo lo del plan Esencial",
-          "12 videos al mes con tu voz (3 por semana)",
+          "12 videos al mes, con tu voz o sin voz (3 por semana)",
           "1 carrusel de imágenes cada semana",
           "Pides los temas que quieras por WhatsApp",
           "Reporte mensual de resultados",
