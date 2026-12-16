@@ -3,7 +3,7 @@
  *
  * What the site sends to Meta: a page view, a "Lead" when a form is actually delivered, a
  * "Contact" when someone taps a WhatsApp link, and for Piloto Automático an "InitiateCheckout"
- * when a plan is tapped and a "Purchase" when that visitor comes back paid. Nothing else is
+ * when a plan is tapped. The "Purchase" is sent by the Piloto server once Stripe confirms the payment. Nothing else is
  * tracked, and nothing is sent outside production — so local development and preview deploys
  * stay clean.
  *
@@ -39,35 +39,25 @@ export function trackLead(source: LeadSource, params: Record<string, string> = {
   window.fbq("track", "Lead", { content_category: source, ...params });
 }
 
-/** Remembers the tapped plan while the visitor is on Stripe, so the sale can be reported on return. */
-const CHECKOUT_KEY = "asfra-checkout";
-const CHECKOUT_TTL = 24 * 60 * 60 * 1000;
-
 /** A visitor tapped a Piloto Automático plan and is leaving for the payment page. */
 export function trackCheckout(plan: string, value: number) {
   if (!PIXEL_ID || typeof window === "undefined") return;
-  try {
-    localStorage.setItem(CHECKOUT_KEY, JSON.stringify({ plan, value, at: Date.now() }));
-  } catch {} // storage blocked: the sale still happens, it just is not reported
   window.fbq?.("track", "InitiateCheckout", { content_name: plan, value, currency: "USD" });
 }
 
 /**
- * The visitor is on the page Stripe opens after a payment. Only counts when they tapped a plan here in the
- * last 24 h, and only once: opening that page directly, or reloading it, reports nothing.
- * Returns false when the pixel has not loaded yet, so the caller can try again.
+ * Puts the pixel's browser id (the _fbp cookie) on the Stripe payment link as client_reference_id, dots as "_"
+ * (Stripe takes only letters, digits, "-" and "_"). The Piloto server reads it from Stripe's notice and sends it with the
+ * sale, so Meta can tie the purchase to the ad. No cookie, no change.
  */
-export function trackPurchase(): boolean {
-  if (!PIXEL_ID) return true;
-  if (!window.fbq) return false;
+export function withBrowserId(a: HTMLAnchorElement) {
+  const fbp = document.cookie.match(/(?:^|;\s*)_fbp=(fb\.\d\.\d+\.\d+)/)?.[1];
+  if (!fbp) return;
   try {
-    const saved = localStorage.getItem(CHECKOUT_KEY);
-    if (!saved) return true;
-    localStorage.removeItem(CHECKOUT_KEY);
-    const { plan, value, at } = JSON.parse(saved);
-    if (Date.now() - at < CHECKOUT_TTL) window.fbq("track", "Purchase", { content_name: plan, value, currency: "USD" });
+    const url = new URL(a.href);
+    url.searchParams.set("client_reference_id", fbp.replace(/\./g, "_"));
+    a.href = url.toString();
   } catch {}
-  return true;
 }
 
 /** Someone tapped a WhatsApp link. `page` is the path they were on; the message itself is never sent. */

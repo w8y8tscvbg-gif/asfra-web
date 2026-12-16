@@ -1,7 +1,7 @@
 "use client";
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { trackCheckout } from "@/lib/analytics";
+import { trackCheckout, withBrowserId } from "@/lib/analytics";
 import { prefersReduced } from "@/lib/scroll";
 
 /** Sample reel in a phone frame. Plays muted while on screen; with reduced motion it waits for a tap. */
@@ -94,7 +94,10 @@ export function FilmVideo({ src, poster, label, sound, mute }: { src: string; po
 /** Plan button: goes to the plan's payment page and tells Meta a checkout started. */
 export function PlanButton({ href, external, plan, price, className, children }: { href: string; external: boolean; plan: string; price: number; className: string; children: React.ReactNode }) {
   return (
-    <a className={className} href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} onClick={() => trackCheckout(plan, price)}>
+    <a className={className} href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} onClick={(e) => {
+        trackCheckout(plan, price);
+        if (!external) withBrowserId(e.currentTarget);
+      }}>
       {children}
     </a>
   );

@@ -3,14 +3,14 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { AUTOPILOT_WELCOME_PATH } from "@/content/autopilot";
-import { PIXEL_ID, trackLead, trackPageView, trackPurchase, trackWhatsApp } from "@/lib/analytics";
+import { PIXEL_ID, trackLead, trackPageView, trackWhatsApp } from "@/lib/analytics";
 import { contact } from "@/lib/site";
 
 /**
  * Meta pixel. Renders nothing at all when NEXT_PUBLIC_META_PIXEL_ID is unset, so the site
  * keeps loading no third-party script in development, in previews, or if the id is ever removed.
  *
- * Five jobs:
+ * Four jobs:
  *  1. Load the pixel and send the first PageView.
  *  2. Send a PageView on client-side navigation (the App Router does not reload the page,
  *     so without this every visit looks like a single page view).
@@ -19,7 +19,7 @@ import { contact } from "@/lib/site";
  *     to the parent window instead. Only messages from that origin are read, and only ones
  *     that say a form was submitted.
  *  4. Count taps on any WhatsApp link, except on the welcome page: those people already bought.
- *  5. On the welcome page, report the sale (see trackPurchase).
+ * The sale itself is not reported here: the Piloto server tells Meta (Conversions API) once Stripe confirms the payment.
  */
 export function MetaPixel() {
   const pathname = usePathname();
@@ -59,12 +59,6 @@ export function MetaPixel() {
     return () => document.removeEventListener("click", onClick, true);
   }, [pathname]);
 
-  // The pixel script runs after this effect on a fresh load, so wait for it.
-  useEffect(() => {
-    if (pathname !== AUTOPILOT_WELCOME_PATH || trackPurchase()) return;
-    const timer = setInterval(() => trackPurchase() && clearInterval(timer), 200);
-    return () => clearInterval(timer);
-  }, [pathname]);
 
   if (!PIXEL_ID) return null;
 
