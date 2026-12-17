@@ -472,6 +472,8 @@ html[data-form-bottom] .home .buddy { opacity: 0; }
 .home .pa-b > .in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 1000px; }
 .home .pa ul, .home .pa ol { list-style: none; margin: 0; padding: 0; }
 .home .pa h1.jl { font-size: 38px; line-height: 1; letter-spacing: -0.05em; }
+/* The hero's last line is a smaller tagline under the title. */
+.home .pa-hero h1.jl .ln:last-child { font-size: 0.6em; margin-top: 0.35em; letter-spacing: -0.03em; }
 .home .pa h2.jl { font-size: 34px; line-height: 1.02; letter-spacing: -0.045em; }
 .home .pa-dark .jl em { color: #a9caff; }
 .home .pa h3 { margin: 0; font: 700 19px/1.15 var(--display); letter-spacing: -0.02em; }
