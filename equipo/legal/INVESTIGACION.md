@@ -83,8 +83,8 @@ Textos que salen de aquí: `src/content/legal.ts` (privacidad y términos, ES/EN
 
 ### 11. Referidos de seguros en Florida
 - "Solicitar" (describir coberturas o primas, recomendar, comparar, llenar solicitudes) exige licencia (626.112(1)(b)). Un agente puede pagar a un no licenciado por referir **solo si el pago no depende en nada de la venta** (626.112(8)). Hacerlo sin licencia a sabiendas es delito grave. http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0626/Sections/0626.112.html
-- **Dato de Julián (17 dic, por voz al director):** las agencias pagan **comisión por póliza**, con el respaldo de un agente con licencia. Los textos ahora lo dicen (A8 y privacidad); falta el nombre y el n.º de licencia del agente.
-- **⚠ Lo que exige Florida en ese caso:** una persona o empresa sin licencia no puede cobrar nada que dependa de la venta (626.112(8)); el agente solo puede compartir comisiones con otros agentes con licencia o con una empresa que sea **agencia de seguros con licencia** (626.753(2)); y una empresa que actúa como agencia en su propio nombre necesita esa licencia (626.112(7)(a) y 626.172). **O ASFRA SERVICES LLC tiene licencia de agencia (con ese agente a cargo), o la comisión la cobra el agente y no ASFRA.** http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0626/Sections/0626.753.html · http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0626/Sections/0626.172.html
+- **Dato de Julián (17 dic, por voz al director):** las agencias pagan **comisión**, con el respaldo de un agente con licencia. Por decisión de Julián, la web solo dice una frase corta: "con tu permiso, con agencias de seguros y otras empresas asociadas, que pueden pagarnos una comisión por el referido" (privacidad y A7). Sin nombres, montos ni licencias. Julián no dará más datos.
+- **⚠ Lo que exige Florida en ese caso:** una persona o empresa sin licencia no puede cobrar nada que dependa de la venta (626.112(8)); el agente solo puede compartir comisiones con otros agentes con licencia o con una empresa que sea **agencia de seguros con licencia** (626.753(2)); y una empresa que actúa como agencia en su propio nombre necesita esa licencia (626.112(7)(a) y 626.172). **RIESGO ABIERTO:** si ASFRA SERVICES LLC cobra comisiones que dependen de la venta sin tener licencia de agencia en Florida (con un agente a cargo), puede violar esas normas; lo seguro es que la licencia la tenga la empresa o que la comisión la cobre el agente. http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0626/Sections/0626.753.html · http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0626/Sections/0626.172.html
 
 ### 12. Propiedad del contenido y clips de archivo
 - Pexels: uso comercial sin atribución; no vender clips sueltos ni insinuar que las personas del clip respaldan algo. https://www.pexels.com/license/ · Pixabay: igual, y sin marcas reconocibles. https://pixabay.com/service/license-summary/
@@ -124,7 +124,7 @@ Textos que salen de aquí: `src/content/legal.ts` (privacidad y términos, ES/EN
 | 14 | Causas de pausa o terminación | Falta de pago, contenido ilegal o engañoso, pérdida de licencia, bloqueo de Meta, abuso |
 | 15 | Tope de responsabilidad | Lo pagado en los últimos 12 meses (web: lo pagado por el proyecto) |
 | 16 | "Cotizar es gratis" | Queda como "Pedir una cotización no tiene costo" (dato cierto; la regla "nada gratis" es para Piloto) |
-| 17 | Páginas web | Precios aprobados; 2 o 3 pagos sin intereses; 30 días de arreglos (ya en la web); garantía de arranque (anticipo − $250) **incluida, pendiente de confirmar por Julián** |
+| 17 | Páginas web | Precios aprobados; 2 o 3 pagos sin intereses; 30 días de arreglos (ya en la web); garantía de arranque (anticipo − $250 si cancela antes de recibir el primer diseño) **confirmada por Julián el 17 dic** |
 | 18 | Proveedores | Código: Vercel, GoHighLevel, Meta, Stripe, Vultr, Google Gemini, Groq, GitHub, Telegram; clips de Pexels, Pixabay, Mixkit |
 | 19 | STOP/BAJA en GoHighLevel | **Sin comprobar**: el motor no los maneja; GoHighLevel puede hacerlo por su cuenta. Probar |
 | 20 | Aviso de cambios a clientes | Correo o WhatsApp con 30 días; pueden cancelar sin costo |
@@ -143,8 +143,8 @@ Textos que salen de aquí: `src/content/legal.ts` (privacidad y términos, ES/EN
 **Julián / cuentas:**
 - Stripe: activar la casilla de términos en los 2 enlaces de pago, poner la URL de términos en "Public details" y el cobro proporcional en el portal.
 - Meta: poner `https://asfraservices.com/privacidad` y `https://asfraservices.com/privacidad#borrar-datos` en la app "ASFRA Piloto" y hacer el Data Use Checkup anual.
-- Impuestos: PTIN 2027, plan escrito de seguridad (WISP, plantilla Pub. 5708), aviso de privacidad al cliente al empezar, sacar SSN e ITIN de WhatsApp, formulario 7216 si alguna vez se quiere ofrecer seguros a un cliente de impuestos.
-- Referidos: confirmar que ASFRA SERVICES LLC tiene licencia de agencia en Florida o que la comisión la cobra el agente con licencia (626.753(2)); dar nombre y n.º de licencia del agente para A8.
+- Impuestos (riesgo, Julián no dará el dato de quién prepara): PTIN 2027 de quien prepare, plan escrito de seguridad (WISP, plantilla Pub. 5708), aviso de privacidad al cliente al empezar, sacar SSN e ITIN de WhatsApp, formulario 7216 si alguna vez se quiere ofrecer seguros a un cliente de impuestos.
+- **Riesgo (sin pregunta pendiente):** comisiones de seguros cobradas por ASFRA sin licencia de agencia (626.753(2), 626.112(8)); ver la pregunta 11.
 - GoHighLevel: que la agencia reciba el contacto solo después del "sí" de la persona (mensaje automático por WhatsApp con el nombre de la agencia).
 
 ---
@@ -169,3 +169,5 @@ Textos que salen de aquí: `src/content/legal.ts` (privacidad y términos, ES/EN
 4. Casilla de términos obligatoria en los enlaces de pago de Stripe.
 
 **Vuelta 2 (17 dic): CAMBIOS, 12 puntos. Aplicados los 12.** Contrato: "un permiso", terminar el proyecto (10 días) frente a cancelar el mantenimiento (30 días, correo o WhatsApp), garantía de arranque con aviso por escrito, cancelar antes del precio nuevo, los daños indirectos no tapan pagos debidos ni la protección frente a terceros, "repositorio" explicado. Web: videos descargables hasta 30 días desde su publicación (lo que hace el motor), los 30 días de arreglos cuentan desde el reporte, bajas de paso a agencias sin identificarse, la política de mensajes repite "marcación automática" para agencias, aviso de horario cuando estamos cerrados y la pregunta frecuente de cancelar Piloto suma WhatsApp y correo. No quedan vueltas (máximo 2).
+
+**Respuestas finales de Julián (17 dic, por el director):** garantía de arranque sí; Gemini sigue en el plan sin costo. Se deja en la política la frase honesta ("mientras usemos el plan sin costo de Gemini, Google puede usar ese contenido para mejorar sus productos"), porque el motor necesita mandar el video con la voz para revisarlo y quitarlo no se puede hacer solo con texto. Recomendado en el motor: no poner nombre, agencia ni estado en lo que se manda a Gemini cuando no haga falta.

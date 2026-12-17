@@ -30,13 +30,6 @@ export type LegalDoc = {
   choices?: PrivacyChoicesText;
 };
 
-/**
- * The licensed Florida agent who backs ASFRA's insurance referrals (Julián, 2026-12-17: agencies pay a commission per
- * policy). PENDING: Julián must give the name and license number before these pages are published.
- */
-const AGENT_ES = "[nombre del agente], licencia de Florida n.º [número]";
-const AGENT_EN = "[agent name], Florida license no. [number]";
-
 const CONTACT = "ASFRA SERVICES LLC · 1005 Spring Garden Rd, Miami, FL 33136 · info@asfraservices.com · WhatsApp y teléfono 650-460-3470";
 const CONTACT_EN = "ASFRA SERVICES LLC · 1005 Spring Garden Rd, Miami, FL 33136 · info@asfraservices.com · WhatsApp and phone 650-460-3470";
 
@@ -115,7 +108,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc; updated
         {
           h: "Con quién los compartimos",
           ul: [
-            "**Agencias de seguros con licencia y otros proveedores** (como un abogado en asistencia en accidentes). Antes de pasarles tus datos, te decimos su nombre y te pedimos permiso. Cada uno los usa con su propia política de privacidad. ASFRA puede recibir una comisión o compensación de la agencia por las pólizas que se venden; eso no cambia el precio que te ofrecen.",
+            "**Agencias de seguros y otras empresas asociadas** (como un abogado en asistencia en accidentes). Podemos compartir tus datos con ellas, con tu permiso: antes te decimos su nombre. Pueden pagarnos una comisión por el referido. Cada una los usa con su propia política de privacidad.",
             "**Proveedores que trabajan para nosotros** y solo pueden usar tus datos para darnos su servicio:",
             "Vercel: alojamiento de la web y analítica de visitas.",
             "GoHighLevel: nuestro CRM; recibe los formularios y envía y recibe nuestros WhatsApp, textos y correos. En Piloto Automático también conecta y publica en tu Instagram y tu Facebook (y en tu perfil de Google, solo si lo activamos contigo) y da los datos del reporte.",
@@ -248,11 +241,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc; updated
           ],
         },
         { h: "A6. Llamadas y mensajes", p: ["Cómo te contactamos y cómo dejar de recibir mensajes está en nuestra Política de privacidad (sección \"Llamadas, mensajes y WhatsApp\")."] },
-        { h: "A7. Para agencias que se registran", p: ["Registrar tu agencia no garantiza una cantidad de clientes. Las condiciones comerciales se acuerdan por escrito con cada agencia."] },
-        {
-          h: "A8. Comisiones",
-          p: ["ASFRA puede recibir una comisión o compensación de las agencias de seguros por las pólizas que se venden. Esta actividad se hace con el respaldo de un agente de seguros con licencia en Florida: " + AGENT_ES + ". La comisión no cambia el precio de tu seguro: lo fija la aseguradora."],
-        },
+        { h: "A7. Para agencias que se registran", p: ["Registrar tu agencia no garantiza una cantidad de clientes. Las condiciones comerciales se acuerdan por escrito con cada agencia. Las agencias y empresas asociadas pueden pagarnos una comisión por el referido."] },
 
         {
           h: "B1. Piloto Automático: qué es y quién lo puede contratar",
@@ -504,7 +493,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc; updated
         {
           h: "Who we share it with",
           ul: [
-            "**Licensed insurance agencies and other providers** (such as an attorney for accident assistance). Before passing your details to them, we tell you their name and ask your permission. Each handles them under its own privacy policy. ASFRA may receive a commission or compensation from the agency for the policies that are sold; this does not change the price you are offered.",
+            "**Insurance agencies and other partner companies** (such as an attorney for accident assistance). We may share your data with them, with your permission: we tell you their name first. They may pay us a commission for the referral. Each handles it under its own privacy policy.",
             "**Providers that work for us** and may only use your data to provide their service to us:",
             "Vercel: website hosting and visit analytics.",
             "GoHighLevel: our CRM; it receives the forms and sends and receives our WhatsApp messages, texts and emails. For Piloto Automático it also connects and publishes to your Instagram and Facebook (and to your Google profile, only if we turn it on with you) and provides the report data.",
@@ -637,11 +626,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc; updated
           ],
         },
         { h: "A6. Calls and messages", p: ["How we contact you and how to stop receiving messages is in our Privacy Policy (\"Calls, texts and WhatsApp\")."] },
-        { h: "A7. For agencies that register", p: ["Registering your agency does not guarantee a number of clients. Business terms are agreed in writing with each agency."] },
-        {
-          h: "A8. Commissions",
-          p: ["ASFRA may receive a commission or compensation from insurance agencies for the policies that are sold. This activity is carried out with the backing of an insurance agent licensed in Florida: " + AGENT_EN + ". The commission does not change the price of your insurance: the insurer sets it."],
-        },
+        { h: "A7. For agencies that register", p: ["Registering your agency does not guarantee a number of clients. Business terms are agreed in writing with each agency. Agencies and partner companies may pay us a commission for the referral."] },
 
         {
           h: "B1. Piloto Automático: what it is and who can sign up",
