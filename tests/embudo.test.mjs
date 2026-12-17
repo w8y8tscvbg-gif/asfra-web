@@ -99,10 +99,12 @@ test("seguridad: cabeceras en todas las páginas", async () => {
   assert.ok(r.headers.get("referrer-policy"));
 });
 
-test("páginas web: existe en ES y EN, con precios marcados por confirmar", async () => {
+test("páginas web: existe en ES y EN, con precio de lanzamiento y mantenimiento por confirmar", async () => {
   const es = textOf(await html("/paginas-web"));
   const en = textOf(await html("/en/paginas-web"));
   has(es, /Precio por confirmar/, "«Precio por confirmar»");
+  has(es, /Precio de lanzamiento hasta el 31 de enero de 2027/, "fecha de fin del lanzamiento");
+  has(en, /Launch price until January 31, 2027/, "launch end date");
   has(en, /Price to be confirmed/, "«Price to be confirmed»");
   const ld = [...(await html("/paginas-web")).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const service = ld.find((b) => b["@type"] === "Service");

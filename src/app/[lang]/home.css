@@ -605,6 +605,7 @@ html[data-cover-bottom] .home .buddy { opacity: 0; }
 .home .pa-price { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
 .home .pa-price b { font: 700 48px/1 var(--display); letter-spacing: -0.05em; }
 .home .pa-price span { font-size: 15px; color: var(--muted); }
+.home .pa-price s { font: 600 20px/1 var(--display); color: var(--muted); }
 .home .pa-plans > li.top .pa-price span { color: rgba(255, 255, 255, 0.75); }
 .home .pa-plans .btn.white { color: var(--royal); }
 .home .pa p.pa-secure { display: flex; align-items: center; gap: 8px; font-size: 13px; }

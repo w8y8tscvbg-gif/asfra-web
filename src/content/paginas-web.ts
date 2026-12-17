@@ -2,10 +2,11 @@
  * "Páginas web": the website design service. Bilingual (/paginas-web and /en/paginas-web).
  * Texts come from venta-paginas-web/demo/contenido.json (the approved demo), minus the demo banner.
  *
- * PRICES AWAIT JULIÁN'S APPROVAL: every plan and care-plan price below is a proposal. The page shows
- * "Precio por confirmar" / "Price to be confirmed" next to each one, and the structured data for Google
- * carries no price at all. Once he approves them, drop `plans.tbc` from the page and add the prices to
- * the Service offers in src/app/[lang]/paginas-web/page.tsx.
+ * PLAN PRICES (approved by Julián on 2026-12-17): `launch` is charged until LAUNCH_ENDS, `price` from the
+ * day after. FTC rule (16 CFR 233.1): the struck-through price must really be charged after that date, so
+ * when LAUNCH_ENDS passes, remove `launch` (or set a new end date only with a real reason).
+ * Care-plan prices are still proposals: they keep "Precio por confirmar" (plans.tbc), and the structured
+ * data for Google carries no price.
  */
 import type { Locale } from "@/i18n/config";
 
@@ -23,8 +24,10 @@ export type WebPlan = {
   top?: boolean;
   name: string;
   sub: string;
-  /** Proposed price in USD, one-time. Not final: see the note at the top. */
+  /** Regular price in USD, one-time, charged from the day after LAUNCH_ENDS. */
   price: number;
+  /** Launch price in USD, charged until LAUNCH_ENDS. */
+  launch: number;
   meta: string;
   items: string[];
 };
@@ -54,8 +57,12 @@ export type WebDesignText = {
     sub: string;
     badge: string;
     unit: string;
-    /** Shown next to every price until Julián approves them. */
+    /** Shown next to the care-plan prices until Julián approves them. */
     tbc: string;
+    /** Under each plan price: "Precio de lanzamiento hasta el … Desde el …:" + regular price. */
+    launchNote: string;
+    /** Short tag next to the hero price. */
+    launchTag: string;
     cta: string;
     waText: string;
     items: WebPlan[];
@@ -141,6 +148,8 @@ const es: WebDesignText = {
     badge: "El que recomendamos",
     unit: "pago único",
     tbc: "Precio por confirmar",
+    launchNote: "Precio de lanzamiento hasta el 31 de enero de 2027. Desde el 1 de febrero:",
+    launchTag: "Precio de lanzamiento hasta el 31 de enero",
     cta: "Quiero este plan",
     waText: "Hola Julián, me interesa el plan",
     items: [
@@ -149,6 +158,7 @@ const es: WebDesignText = {
         name: "Página que capta",
         sub: "Una sola página para un servicio o un anuncio.",
         price: 1500,
+        launch: 1200,
         meta: "7–10 días hábiles · 2 rondas de cambios",
         items: [
           "1 página larga, 1 idioma",
@@ -165,6 +175,7 @@ const es: WebDesignText = {
         name: "Sitio completo bilingüe",
         sub: "Para verte serio en Google y en los dos idiomas.",
         price: 3900,
+        launch: 2900,
         meta: "3–4 semanas · 2 + 1 rondas de cambios",
         items: [
           "Hasta 8 páginas en español e inglés",
@@ -180,6 +191,7 @@ const es: WebDesignText = {
         name: "Sitio que vende y mide",
         sub: "Para cobrar en la web y mandar a Meta las compras confirmadas.",
         price: 7500,
+        launch: 5900,
         meta: "4–6 semanas · 3 rondas de cambios",
         items: [
           "Todo el sitio bilingüe",
@@ -325,6 +337,8 @@ const en: WebDesignText = {
     badge: "Our pick",
     unit: "one-time",
     tbc: "Price to be confirmed",
+    launchNote: "Launch price until January 31, 2027. From February 1:",
+    launchTag: "Launch price until January 31",
     cta: "I want this plan",
     waText: "Hi Julián, I'm interested in the plan",
     items: [
@@ -333,6 +347,7 @@ const en: WebDesignText = {
         name: "Lead page",
         sub: "One page for a service or an ad.",
         price: 1500,
+        launch: 1200,
         meta: "7–10 business days · 2 rounds of changes",
         items: [
           "1 long page, 1 language",
@@ -349,6 +364,7 @@ const en: WebDesignText = {
         name: "Full bilingual site",
         sub: "To look serious on Google, in both languages.",
         price: 3900,
+        launch: 2900,
         meta: "3–4 weeks · 2 + 1 rounds of changes",
         items: [
           "Up to 8 pages in English and Spanish",
@@ -364,6 +380,7 @@ const en: WebDesignText = {
         name: "Site that sells and measures",
         sub: "To take payments online and send Meta confirmed purchases.",
         price: 7500,
+        launch: 5900,
         meta: "4–6 weeks · 3 rounds of changes",
         items: [
           "The full bilingual site",

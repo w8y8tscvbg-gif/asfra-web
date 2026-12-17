@@ -22,7 +22,7 @@ const WA = { target: "_blank", rel: "noopener noreferrer" } as const;
 export function WebDesign({ lang }: { lang: Locale }) {
   const t = webDesign[lang];
   const h = t.hero;
-  const from = Math.min(...t.plans.items.map((p) => p.price));
+  const cheapest = t.plans.items.reduce((a, p) => (p.launch < a.launch ? p : a));
   return (
     <div className="pa" id={WEB_DESIGN_ID}>
       <section className="pa-b pa-dark pa-hero" data-blue aria-label={h.name}>
@@ -32,10 +32,11 @@ export function WebDesign({ lang }: { lang: Locale }) {
           <p className="pa-lead">{h.text}</p>
           <p className="pa-from">
             <span>{h.from}</span>
-            <b>{usd(from)}</b>
+            <b>{usd(cheapest.launch)}</b>
+            <s className="opacity-60">{usd(cheapest.price)}</s>
             <span>{h.unit}</span>
             <small>
-              <strong>{t.plans.tbc}</strong>
+              <strong>{t.plans.launchTag}</strong>
             </small>
           </p>
           <a className="btn white pa-hero-cta" href="#planes">
@@ -110,11 +111,14 @@ export function WebDesign({ lang }: { lang: Locale }) {
                 <h3>{p.name}</h3>
                 <p>{p.sub}</p>
                 <div className="pa-price">
-                  <b>{usd(p.price)}</b>
+                  <b>{usd(p.launch)}</b>
+                  <s>{usd(p.price)}</s>
                   <span>{t.plans.unit}</span>
                 </div>
                 <p>
-                  <strong>{t.plans.tbc}</strong>
+                  <strong>
+                    {t.plans.launchNote} {usd(p.price)}
+                  </strong>
                 </p>
                 <p>{p.meta}</p>
                 <ul>
