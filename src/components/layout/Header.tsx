@@ -72,7 +72,9 @@ export function Header({ lang, t }: Props) {
   ];
   // The Piloto Automático page sells one thing: no insurance-quote ribbon, and the button goes to its plans.
   const onPilot = stripLocale(pathname) === AUTOPILOT_PATH;
-  const ribbon = barOpen && !onPilot;
+  // The websites page sells websites too: no insurance ribbon, and the button goes to its plans.
+  const onWeb = stripLocale(pathname) === WEB_DESIGN_PATH;
+  const ribbon = barOpen && !onPilot && !onWeb;
   const quoteHref = `${forYou}#cotizar`;
   const rest = stripLocale(pathname);
   const otherLang: Locale = lang === "es" ? "en" : "es";
@@ -143,8 +145,8 @@ export function Header({ lang, t }: Props) {
               <span className={lang === "en" ? "text-navy" : "text-navy/45"}>EN</span>
             </Link>
             <Magnetic strength={0.25}>
-              <Link href={onPilot ? "#planes" : quoteHref} className={`${btn.primary} !min-h-11 !px-5`}>
-                {onPilot ? AUTOPILOT_PLANS_NAV : t.nav.quote}
+              <Link href={onPilot || onWeb ? "#planes" : quoteHref} className={`${btn.primary} !min-h-11 !px-5`}>
+                {onPilot ? AUTOPILOT_PLANS_NAV : onWeb ? (lang === "es" ? "Ver planes" : "See plans") : t.nav.quote}
               </Link>
             </Magnetic>
             <button
