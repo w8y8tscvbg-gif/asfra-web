@@ -98,3 +98,44 @@ test("seguridad: cabeceras en todas las páginas", async () => {
   assert.match(r.headers.get("content-security-policy") ?? "", /frame-ancestors 'self'/);
   assert.ok(r.headers.get("referrer-policy"));
 });
+
+test("páginas web: existe en ES y EN, con precios marcados por confirmar", async () => {
+  const es = textOf(await html("/paginas-web"));
+  const en = textOf(await html("/en/paginas-web"));
+  has(es, /Precio por confirmar/, "«Precio por confirmar»");
+  has(en, /Price to be confirmed/, "«Price to be confirmed»");
+  const ld = [...(await html("/paginas-web")).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const service = ld.find((b) => b["@type"] === "Service");
+  assert.ok(service, "falta el Service");
+  assert.ok(JSON.stringify(service).indexOf('"price"') === -1, "Google no debe recibir precios sin confirmar");
+});
+
+test("blog: índice con 6 artículos en cada idioma y todos responden", async () => {
+  for (const pre of ["", "/en"]) {
+    const page = await html(`${pre}/blog`);
+    const slugs = [...new Set([...page.matchAll(new RegExp(`href="${pre}/blog/([a-z0-9-]+)"`, "g"))].map((m) => m[1]))];
+    assert.equal(slugs.length, 6, `${pre}/blog tiene ${slugs.length} artículos`);
+    for (const s of slugs) await html(`${pre}/blog/${s}`);
+  }
+  // With Cache Components the shell may stream as 200 on a cold cache (same as /servicios/[slug]);
+  // what matters is that Google is told not to index it.
+  for (const p of ["/blog/no-existe", "/en/blog/no-existe"]) {
+    const r = await fetch(BASE + p);
+    const body = await r.text();
+    assert.ok(r.status === 404 || /<meta name="robots" content="[^"]*noindex/.test(body), `${p}: ni 404 ni noindex`);
+  }
+});
+
+test("sitemap: incluye páginas web y el blog", async () => {
+  const xml = await html("/sitemap.xml");
+  has(xml, /\/paginas-web</, "/paginas-web");
+  has(xml, /\/en\/blog\/[a-z0-9-]+</, "artículos en inglés");
+});
+
+test("idioma: el botón EN de una página en español no lleva a /en/es/…", async () => {
+  for (const p of ["/para-ti", "/paginas-web", "/blog"]) {
+    const page = await html(p);
+    assert.ok(!/href="\/en\/es[/"]/.test(page), `${p} enlaza a /en/es/…`);
+    has(page, new RegExp(`href="/en${p}"`), `enlace a /en${p}`);
+  }
+});

@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { AUTOPILOT_PATH } from "@/content/autopilot";
+import { blogPaths } from "@/content/blog";
+import { WEB_DESIGN_PATH } from "@/content/paginas-web";
 import { localePath, locales, type Locale } from "@/i18n/config";
 import { SERVICE_SLUGS, SITE_URL } from "@/lib/site";
 
 const url = (l: Locale, p: string) => `${SITE_URL}${localePath(l, p) === "/" ? "" : localePath(l, p)}`;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", "/para-ti", "/agencias", "/contacto", ...SERVICE_SLUGS.map((s) => `/servicios/${s}`)];
+  const paths = ["/", "/para-ti", "/agencias", "/contacto", WEB_DESIGN_PATH, ...SERVICE_SLUGS.map((s) => `/servicios/${s}`), ...blogPaths()];
   const all: MetadataRoute.Sitemap = paths.flatMap((p) =>
     locales.map((l) => ({
       url: url(l, p),

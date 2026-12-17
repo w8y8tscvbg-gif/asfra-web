@@ -14,8 +14,8 @@ export function localePath(locale: Locale, path = "/"): string {
 
 /** Strips the locale prefix from a browser pathname. */
 export function stripLocale(pathname: string): string {
+  // The proxy rewrites Spanish URLs to /es/..., so usePathname() may carry the default prefix too.
   for (const l of locales) {
-    if (l === defaultLocale) continue;
     if (pathname === `/${l}`) return "/";
     if (pathname.startsWith(`/${l}/`)) return pathname.slice(l.length + 1);
   }
