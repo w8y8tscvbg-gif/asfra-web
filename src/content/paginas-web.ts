@@ -82,7 +82,7 @@ const es: WebDesignText = {
   },
   hero: {
     name: "Páginas web para tu negocio",
-    title: ["Cuando te pregunten", "“¿tienes página?”,", "solo *mandas un enlace*"],
+    title: ["Una web profesional", "para tu negocio,", "sin saber de *tecnología*"],
     text: "Hacemos la web de tu negocio en español y en inglés, con formulario protegido contra spam, botón de WhatsApp y la medición de Meta y Google ya puesta. A tu nombre, con precio fijo y fechas por escrito.",
     from: "Desde",
     unit: "pago único",
@@ -266,7 +266,7 @@ const en: WebDesignText = {
   },
   hero: {
     name: "Websites for your business",
-    title: ["When someone asks", "“do you have a website?”,", "you just *send a link*"],
+    title: ["A professional website", "for your business, with", "*no tech skills* needed"],
     text: "We build your business website in English and Spanish, with a spam-protected form, a WhatsApp button and Meta and Google tracking already set up. In your name, with a fixed price and dates in writing.",
     from: "From",
     unit: "one-time",
