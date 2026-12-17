@@ -150,8 +150,8 @@ const es: WebDesignText = {
     unit: "pago único",
     tbc: "Precio por confirmar",
     launchNote: "Precio de lanzamiento hasta el 31 de enero de 2027. Desde el 1 de febrero:",
-    launchTag: "Precio de lanzamiento hasta el 31 de enero",
-    partsLabel: "o {n} pagos de {x}, sin intereses",
+    launchTag: "Lanzamiento · hasta el 31 de enero",
+    partsLabel: "o {n} pagos de {x} sin intereses",
     cta: "Quiero este plan",
     waText: "Hola Julián, me interesa el plan",
     items: [
@@ -340,8 +340,8 @@ const en: WebDesignText = {
     unit: "one-time",
     tbc: "Price to be confirmed",
     launchNote: "Launch price until January 31, 2027. From February 1:",
-    launchTag: "Launch price until January 31",
-    partsLabel: "or {n} payments of {x}, interest-free",
+    launchTag: "Launch price · until January 31",
+    partsLabel: "or {n} interest-free payments of {x}",
     cta: "I want this plan",
     waText: "Hi Julián, I'm interested in the plan",
     items: [

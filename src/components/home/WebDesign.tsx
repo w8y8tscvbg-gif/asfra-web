@@ -110,19 +110,17 @@ export function WebDesign({ lang }: { lang: Locale }) {
                 {p.top ? <span className="badge static! justify-self-start">{t.plans.badge}</span> : null}
                 <h3>{p.name}</h3>
                 <p>{p.sub}</p>
-                <div className="pa-price">
-                  <b>{usd(p.launch)}</b>
-                  <s>{usd(p.price)}</s>
-                  <span>{t.plans.unit}</span>
+                {/* Launch block: tag, price with the regular one struck through, and the payments line. */}
+                <div className="wd-price">
+                  <span className="wd-tag">{t.plans.launchTag}</span>
+                  <div className="pa-price">
+                    <b>{usd(p.launch)}</b>
+                    <s>{usd(p.price)}</s>
+                  </div>
+                  <span className="wd-parts">
+                    {t.plans.partsLabel.replace("{n}", String(p.parts)).replace("{x}", usd(Math.round((p.launch / p.parts) * 100) / 100))}
+                  </span>
                 </div>
-                <p>
-                  <strong>
-                    {t.plans.launchNote} {usd(p.price)}
-                  </strong>
-                </p>
-                <p className="font-semibold text-royal">
-                  {t.plans.partsLabel.replace("{n}", String(p.parts)).replace("{x}", usd(Math.round((p.launch / p.parts) * 100) / 100))}
-                </p>
                 <p>{p.meta}</p>
                 <ul>
                   {p.items.map((x) => (

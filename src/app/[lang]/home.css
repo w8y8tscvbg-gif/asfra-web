@@ -606,6 +606,12 @@ html[data-cover-bottom] .home .buddy { opacity: 0; }
 .home .pa-price b { font: 700 48px/1 var(--display); letter-spacing: -0.05em; }
 .home .pa-price span { font-size: 15px; color: var(--muted); }
 .home .pa-price s { font: 600 20px/1 var(--display); color: var(--muted); }
+.home .wd-price { display: grid; justify-items: start; gap: 6px; margin-top: 10px; }
+.home .wd-price .pa-price { margin-top: 0; }
+.home .wd-tag { padding: 5px 10px; border-radius: 999px; background: #fff1c2; color: #7a4b00; font: 700 11px/1 var(--display); letter-spacing: 0.02em; }
+.home .top .wd-tag { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.home .wd-parts { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.home .top .wd-parts { color: rgba(255, 255, 255, 0.8); }
 .home .pa-plans > li.top .pa-price span { color: rgba(255, 255, 255, 0.75); }
 .home .pa-plans .btn.white { color: var(--royal); }
 .home .pa p.pa-secure { display: flex; align-items: center; gap: 8px; font-size: 13px; }
@@ -647,3 +653,4 @@ html[data-buy-bar] .home .buddy { translate: 0 -72px; }
 @media (min-width: 768px) {
   .home .pa .costs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
 }
+.home .top .pa-price s { color: rgba(255, 255, 255, 0.6); }
