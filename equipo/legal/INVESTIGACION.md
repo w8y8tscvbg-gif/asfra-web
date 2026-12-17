@@ -83,7 +83,8 @@ Textos que salen de aquí: `src/content/legal.ts` (privacidad y términos, ES/EN
 
 ### 11. Referidos de seguros en Florida
 - "Solicitar" (describir coberturas o primas, recomendar, comparar, llenar solicitudes) exige licencia (626.112(1)(b)). Un agente puede pagar a un no licenciado por referir **solo si el pago no depende en nada de la venta** (626.112(8)). Hacerlo sin licencia a sabiendas es delito grave. http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0626/Sections/0626.112.html
-- **Decisión:** los textos dicen que ASFRA no es agencia, no cotiza, no compara ni recomienda, y que cualquier pago de una agencia es fijo y nunca depende de la venta (A1, A7, privacidad).
+- **Dato de Julián (17 dic, por voz al director):** las agencias pagan **comisión por póliza**, con el respaldo de un agente con licencia. Los textos ahora lo dicen (A8 y privacidad); falta el nombre y el n.º de licencia del agente.
+- **⚠ Lo que exige Florida en ese caso:** una persona o empresa sin licencia no puede cobrar nada que dependa de la venta (626.112(8)); el agente solo puede compartir comisiones con otros agentes con licencia o con una empresa que sea **agencia de seguros con licencia** (626.753(2)); y una empresa que actúa como agencia en su propio nombre necesita esa licencia (626.112(7)(a) y 626.172). **O ASFRA SERVICES LLC tiene licencia de agencia (con ese agente a cargo), o la comisión la cobra el agente y no ASFRA.** http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0626/Sections/0626.753.html · http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0626/Sections/0626.172.html
 
 ### 12. Propiedad del contenido y clips de archivo
 - Pexels: uso comercial sin atribución; no vender clips sueltos ni insinuar que las personas del clip respaldan algo. https://www.pexels.com/license/ · Pixabay: igual, y sin marcas reconocibles. https://pixabay.com/service/license-summary/
@@ -143,7 +144,7 @@ Textos que salen de aquí: `src/content/legal.ts` (privacidad y términos, ES/EN
 - Stripe: activar la casilla de términos en los 2 enlaces de pago, poner la URL de términos en "Public details" y el cobro proporcional en el portal.
 - Meta: poner `https://asfraservices.com/privacidad` y `https://asfraservices.com/privacidad#borrar-datos` en la app "ASFRA Piloto" y hacer el Data Use Checkup anual.
 - Impuestos: PTIN 2027, plan escrito de seguridad (WISP, plantilla Pub. 5708), aviso de privacidad al cliente al empezar, sacar SSN e ITIN de WhatsApp, formulario 7216 si alguna vez se quiere ofrecer seguros a un cliente de impuestos.
-- Referidos: acuerdo escrito con cada agencia con pago **fijo por contacto**.
+- Referidos: confirmar que ASFRA SERVICES LLC tiene licencia de agencia en Florida o que la comisión la cobra el agente con licencia (626.753(2)); dar nombre y n.º de licencia del agente para A8.
 - GoHighLevel: que la agencia reciba el contacto solo después del "sí" de la persona (mensaje automático por WhatsApp con el nombre de la agencia).
 
 ---
