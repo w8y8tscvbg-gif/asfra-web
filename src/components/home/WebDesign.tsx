@@ -120,6 +120,9 @@ export function WebDesign({ lang }: { lang: Locale }) {
                     {t.plans.launchNote} {usd(p.price)}
                   </strong>
                 </p>
+                <p className="font-semibold text-royal">
+                  {t.plans.partsLabel.replace("{n}", String(p.parts)).replace("{x}", usd(Math.round((p.launch / p.parts) * 100) / 100))}
+                </p>
                 <p>{p.meta}</p>
                 <ul>
                   {p.items.map((x) => (

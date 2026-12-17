@@ -28,6 +28,8 @@ export type WebPlan = {
   price: number;
   /** Launch price in USD, charged until LAUNCH_ENDS. */
   launch: number;
+  /** Interest-free payments, tied to milestones (start, design approval, before launch). */
+  parts: number;
   meta: string;
   items: string[];
 };
@@ -63,6 +65,8 @@ export type WebDesignText = {
     launchNote: string;
     /** Short tag next to the hero price. */
     launchTag: string;
+    /** "o {n} pagos de {x}": {n} payments of {x}. */
+    partsLabel: string;
     cta: string;
     waText: string;
     items: WebPlan[];
@@ -85,7 +89,7 @@ const es: WebDesignText = {
     title: "Páginas web para tu negocio · ASFRA SERVICES",
     // No price here while prices are not final: search engines show this text.
     description:
-      "Hacemos la web de tu negocio en español e inglés, con formulario anti-spam, WhatsApp y la medición de Meta y Google. Precio fijo y todo a tu nombre.",
+      "Hacemos la web de tu negocio en español e inglés, con formulario sin spam, WhatsApp y la medición de Meta y Google. Precio fijo y todo a tu nombre.",
   },
   hero: {
     name: "Páginas web para tu negocio",
@@ -114,13 +118,13 @@ const es: WebDesignText = {
     sub: "Lo que hoy contestas uno por uno por WhatsApp, contestado antes de que te escriban.",
     items: [
       ["lang", "En español y en inglés", "Cada idioma con su propia página, escrita por personas, no con un traductor automático."],
-      ["chat", "Contactos que llegan ordenados", "A tu correo, tu WhatsApp o tu CRM, con protección contra spam."],
+      ["chat", "Contactos que llegan ordenados", "A tu correo o tu WhatsApp, sin mensajes basura."],
       [
         "chart",
         "Ves qué está funcionando",
-        "Meta y Google miden formularios y toques a WhatsApp, y cada contacto llega con la fuente que lo trajo. Si vendes en línea, la compra se registra cuando Stripe la confirma.",
+        "Sabes cuántos te escriben y de dónde llegan: Facebook, Instagram o Google. Si vendes en línea, ves cada venta.",
       ],
-      ["key", "Todo queda a tu nombre", "Dominio, hosting, Stripe, cuentas de medición y el código son tuyos. Si un día te vas, te lo llevas."],
+      ["key", "Todo queda a tu nombre", "Tu dirección web, tus cuentas y el código son tuyos. Si un día te vas, te lo llevas."],
     ],
   },
   case: {
@@ -129,13 +133,10 @@ const es: WebDesignText = {
     sub: "asfraservices.com es la web con la que trabaja nuestro negocio en Miami. Esto es lo que tiene, y lo puedes probar tú:",
     link: "Abrir asfraservices.com",
     items: [
-      ["Español e inglés", "La portada y las páginas principales en los dos idiomas, cada una con su dirección para Google. Piloto Automático va solo en español."],
-      ["Cotizador y formularios", "Llegan directo al CRM, con protección básica contra spam."],
-      ["Pagos con Stripe", "El cliente elige su plan de Piloto Automático y paga en la página segura de Stripe."],
-      [
-        "Meta Pixel + API de conversiones",
-        "El píxel mide visitas, formularios y toques a WhatsApp. Las compras de Piloto Automático se envían a Meta desde el servidor para medir conversiones.",
-      ],
+      ["Español e inglés", "Cada página en los dos idiomas, para que te encuentren en Google en cualquiera de ellos."],
+      ["Cotizador y formularios", "Los pedidos llegan ordenados y sin mensajes basura."],
+      ["Cobros en línea", "Los clientes pagan con tarjeta desde la web, en una página segura."],
+      ["Anuncios que se miden", "Sabemos qué anuncio trajo cada cliente y cada venta."],
       ["WhatsApp a un toque", "En cada página, para quien prefiere escribir."],
       ["Hecha a mano", "Programada a medida, rápida en el celular y con auditoría técnica propia."],
     ],
@@ -144,12 +145,13 @@ const es: WebDesignText = {
   plans: {
     eyebrow: "Planes",
     title: ["Tres planes.", "*Precio fijo*"],
-    sub: "Planes 1 y 2: mitad para empezar y mitad antes de publicar. Plan 3: 50 % al empezar, 25 % al aprobar el diseño y 25 % antes de publicar. El plazo cuenta desde que tenemos el anticipo y tu material completo.",
+    sub: "Paga por partes, sin intereses: el plan 1 en 2 pagos y los planes 2 y 3 en 3 pagos iguales. El plazo cuenta desde el primer pago y tu material completo.",
     badge: "El que recomendamos",
     unit: "pago único",
     tbc: "Precio por confirmar",
     launchNote: "Precio de lanzamiento hasta el 31 de enero de 2027. Desde el 1 de febrero:",
     launchTag: "Precio de lanzamiento hasta el 31 de enero",
+    partsLabel: "o {n} pagos de {x}, sin intereses",
     cta: "Quiero este plan",
     waText: "Hola Julián, me interesa el plan",
     items: [
@@ -159,13 +161,14 @@ const es: WebDesignText = {
         sub: "Una sola página para un servicio o un anuncio.",
         price: 1500,
         launch: 1200,
+        parts: 2,
         meta: "7–10 días hábiles · 2 rondas de cambios",
         items: [
           "1 página larga, 1 idioma",
-          "Formulario anti-spam a tu correo, WhatsApp o CRM",
+          "Formulario que llega a tu correo o WhatsApp, sin spam",
           "Botón de WhatsApp y de llamada",
-          "Cada contacto llega con su fuente (UTM)",
-          "Meta Pixel y Google Analytics 4",
+          "Sabes de dónde llegó cada cliente",
+          "Lista para medir tus anuncios de Facebook, Instagram y Google",
           "Textos escritos por nosotros",
         ],
       },
@@ -176,30 +179,32 @@ const es: WebDesignText = {
         sub: "Para verte serio en Google y en los dos idiomas.",
         price: 3900,
         launch: 2900,
+        parts: 3,
         meta: "3–4 semanas · 2 + 1 rondas de cambios",
         items: [
           "Hasta 8 páginas en español e inglés",
-          "Hasta 2 formularios anti-spam",
-          "SEO técnico y datos de negocio local",
-          "Cada contacto llega con su fuente (UTM)",
-          "Meta Pixel y GA4 con eventos de contacto",
+          "Hasta 2 formularios, sin spam",
+          "Preparada para que te encuentren en Google en tu ciudad",
+          "Sabes de dónde llegó cada cliente",
+          "Mide cuántos te escriben desde tus anuncios",
           "Textos en los dos idiomas",
         ],
       },
       {
         id: "vende",
         name: "Sitio que vende y mide",
-        sub: "Para cobrar en la web y mandar a Meta las compras confirmadas.",
+        sub: "Para cobrar en tu web y saber qué anuncio te trajo cada venta.",
         price: 7500,
         launch: 5900,
+        parts: 3,
         meta: "4–6 semanas · 3 rondas de cambios",
         items: [
-          "Todo el sitio bilingüe",
-          "Pagos con Stripe en tu cuenta",
-          "Compra confirmada por Stripe y enviada a Meta (API de conversiones)",
-          "Cada contacto llega con su fuente (UTM)",
-          "Cotizador o formulario por pasos",
-          "Pruebas automáticas del embudo",
+          "Todo lo del sitio bilingüe",
+          "Cobra con tarjeta en tu web, directo a tu cuenta",
+          "Tus anuncios saben qué ventas trajeron, para gastar mejor",
+          "Sabes de dónde llegó cada cliente",
+          "Cotizador o formulario paso a paso",
+          "Revisión automática de que todo siga funcionando",
         ],
       },
     ],
@@ -248,7 +253,7 @@ const es: WebDesignText = {
     items: [
       [
         "¿La web queda a mi nombre?",
-        "Sí. Dominio, hosting, Stripe y las cuentas de Meta y Google son tuyos. Entramos como usuarios invitados y nos puedes quitar cuando quieras. Al recibir el pago final te transferimos el código a tu cuenta.",
+        "Sí. Tu dirección web y todas las cuentas son tuyas. Entramos como usuarios invitados y nos puedes quitar cuando quieras. Al recibir el último pago te pasamos el código a tu cuenta.",
       ],
       ["¿Tengo que darles mis contraseñas?", "No, nunca. Te pedimos que nos invites como usuario en cada servicio y te mandamos una guía paso a paso."],
       ["¿Y si no tengo textos ni fotos?", "Los textos los escribimos con tu cuestionario. Las fotos son tuyas o, si aceptas, de banco con licencia libre."],
@@ -303,13 +308,13 @@ const en: WebDesignText = {
     sub: "What you answer one by one on WhatsApp today, answered before they even message you.",
     items: [
       ["lang", "In English and Spanish", "Each language with its own page, written by people, not machine-translated."],
-      ["chat", "Leads that arrive organized", "To your email, WhatsApp or CRM, with spam protection."],
+      ["chat", "Leads that arrive organized", "To your email or WhatsApp, without junk messages."],
       [
         "chart",
         "See what's working",
-        "Meta and Google track forms and WhatsApp taps, and every lead arrives tagged with the source that brought it. If you sell online, a purchase is logged once Stripe confirms it.",
+        "You see how many people reach out and where they came from: Facebook, Instagram or Google. If you sell online, you see every sale.",
       ],
-      ["key", "Everything in your name", "Domain, hosting, Stripe, tracking accounts and the code are yours. If you ever leave, you take it all with you."],
+      ["key", "Everything in your name", "Your web address, your accounts and the code are yours. If you ever leave, you take it all with you."],
     ],
   },
   case: {
@@ -318,13 +323,10 @@ const en: WebDesignText = {
     sub: "asfraservices.com is the website our own business in Miami runs on. Here's what it has, and you can try it yourself:",
     link: "Open asfraservices.com",
     items: [
-      ["English and Spanish", "The home page and main pages in both languages, each with its own address for Google. Piloto Automático is Spanish-only."],
-      ["Quote tool and forms", "Straight into the CRM, with basic spam protection."],
-      ["Stripe payments", "Customers pick a Piloto Automático plan and pay on Stripe's secure page."],
-      [
-        "Meta Pixel + Conversions API",
-        "The pixel tracks visits, forms and WhatsApp taps. Piloto Automático purchases are sent to Meta from the server to measure conversions.",
-      ],
+      ["English and Spanish", "Every page in both languages, so people find you on Google in either one."],
+      ["Quote tool and forms", "Requests arrive organized and without junk."],
+      ["Online payments", "Customers pay by card right on the site, on a secure page."],
+      ["Ads you can measure", "We know which ad brought each customer and each sale."],
       ["One-tap WhatsApp", "On every page, for people who'd rather text."],
       ["Built by hand", "Custom-coded, fast on phones, with its own technical audit."],
     ],
@@ -333,12 +335,13 @@ const en: WebDesignText = {
   plans: {
     eyebrow: "Plans",
     title: ["Three plans.", "*Fixed price*"],
-    sub: "Plans 1 and 2: half to start, half before launch. Plan 3: 50% to start, 25% on design approval, 25% before launch. The timeline starts once we have the deposit and all your materials.",
+    sub: "Pay in parts, interest-free: plan 1 in 2 payments, plans 2 and 3 in 3 equal payments. The timeline starts with the first payment and all your materials.",
     badge: "Our pick",
     unit: "one-time",
     tbc: "Price to be confirmed",
     launchNote: "Launch price until January 31, 2027. From February 1:",
     launchTag: "Launch price until January 31",
+    partsLabel: "or {n} payments of {x}, interest-free",
     cta: "I want this plan",
     waText: "Hi Julián, I'm interested in the plan",
     items: [
@@ -348,13 +351,14 @@ const en: WebDesignText = {
         sub: "One page for a service or an ad.",
         price: 1500,
         launch: 1200,
+        parts: 2,
         meta: "7–10 business days · 2 rounds of changes",
         items: [
           "1 long page, 1 language",
-          "Spam-protected form to your email, WhatsApp or CRM",
+          "A form that reaches your email or WhatsApp, spam-free",
           "WhatsApp and call buttons",
-          "Every lead tagged with its source (UTM)",
-          "Meta Pixel and Google Analytics 4",
+          "Know where every customer came from",
+          "Ready to measure your Facebook, Instagram and Google ads",
           "Copy written by us",
         ],
       },
@@ -365,30 +369,32 @@ const en: WebDesignText = {
         sub: "To look serious on Google, in both languages.",
         price: 3900,
         launch: 2900,
+        parts: 3,
         meta: "3–4 weeks · 2 + 1 rounds of changes",
         items: [
           "Up to 8 pages in English and Spanish",
           "Up to 2 spam-protected forms",
-          "Technical SEO and local business data",
-          "Every lead tagged with its source (UTM)",
-          "Meta Pixel and GA4 with contact events",
+          "Set up so people in your city find you on Google",
+          "Know where every customer came from",
+          "See how many people reach out from your ads",
           "Copy in both languages",
         ],
       },
       {
         id: "vende",
         name: "Site that sells and measures",
-        sub: "To take payments online and send Meta confirmed purchases.",
+        sub: "To take payments on your site and know which ad brought each sale.",
         price: 7500,
         launch: 5900,
+        parts: 3,
         meta: "4–6 weeks · 3 rounds of changes",
         items: [
           "The full bilingual site",
-          "Stripe payments in your account",
-          "Stripe-confirmed purchases sent to Meta (Conversions API)",
-          "Every lead tagged with its source (UTM)",
+          "Take card payments on your site, straight to your account",
+          "Your ads know which sales they brought, so you spend smarter",
+          "Know where every customer came from",
           "Quote tool or step-by-step form",
-          "Automated funnel tests",
+          "Automatic checks that everything keeps working",
         ],
       },
     ],
@@ -437,7 +443,7 @@ const en: WebDesignText = {
     items: [
       [
         "Is the website in my name?",
-        "Yes. Domain, hosting, Stripe and the Meta and Google accounts are yours. We join as invited users and you can remove us anytime. Once the final payment is in, we transfer the code to your account.",
+        "Yes. Your web address and every account are yours. We join as invited users and you can remove us anytime. Once the last payment is in, we transfer the code to your account.",
       ],
       ["Do I have to give you my passwords?", "No, never. We ask you to invite us as a user on each service and send you a step-by-step guide."],
       ["What if I don't have copy or photos?", "We write the copy from your questionnaire. Photos are yours or, if you agree, free-license stock."],
@@ -459,4 +465,5 @@ const en: WebDesignText = {
 export const webDesign: Record<Locale, WebDesignText> = { es, en };
 
 /** Whole dollars, e.g. 1500 → "$1,500" (same grouping in both languages, as the demo shows). */
-export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+export const usd = (n: number) =>
+  `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
