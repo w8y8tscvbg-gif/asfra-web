@@ -4,6 +4,7 @@ import { WEB_DESIGN_ID, usd, webDesign, type WebGetIcon } from "@/content/pagina
 import { localePath, type Locale } from "@/i18n/config";
 import { contact, whatsappLink } from "@/lib/site";
 import { Lines, Mono } from "./Lines";
+import { PhoneDemo } from "./PhoneDemo";
 import { Accordion } from "./TrustSections";
 
 const GET_ICONS: Record<WebGetIcon, typeof Languages> = { lang: Languages, chat: MessageCircle, chart: ChartColumn, key: KeyRound };
@@ -21,7 +22,6 @@ const WA = { target: "_blank", rel: "noopener noreferrer" } as const;
 export function WebDesign({ lang }: { lang: Locale }) {
   const t = webDesign[lang];
   const h = t.hero;
-  const s = h.sample;
   const from = Math.min(...t.plans.items.map((p) => p.price));
   return (
     <div className="pa" id={WEB_DESIGN_ID}>
@@ -46,29 +46,7 @@ export function WebDesign({ lang }: { lang: Locale }) {
           </a>
           {/* Sample site on a phone. Beside the text from 960 px, like the commercial on Piloto Automático. */}
           <div className="pa-media min-[960px]:[grid-area:1/2/span_6/3]!">
-            <div className="pa-phone" role="img" aria-label={h.phoneTag}>
-              <span className="notch" aria-hidden />
-              <div className="flex h-full flex-col bg-white text-[13px] leading-snug text-navy">
-                <div className="flex items-center justify-between border-b border-navy/10 px-3.5 pt-9 pb-2.5 font-display text-sm font-bold">
-                  {s.brand}
-                  <span className="rounded-full bg-royal px-2 py-1 text-[11px] leading-none text-white">{lang.toUpperCase()}</span>
-                </div>
-                <div className="grid gap-2 bg-linear-170 from-[#eaf1ff] to-white px-3.5 py-4">
-                  <strong className="font-display text-xl leading-tight tracking-tight">{s.h}</strong>
-                  <span className="text-[12.5px] text-[#3d4a6b]">{s.p}</span>
-                  <span className="rounded-xl bg-royal p-2 text-center font-bold text-white">{s.b1}</span>
-                  <span className="rounded-xl bg-whatsapp p-2 text-center font-bold text-[#05290f]">{s.b2}</span>
-                </div>
-                <div className="grid gap-1.5 px-3.5 py-3">
-                  {s.f.map((x) => (
-                    <span className="rounded-lg border border-[#d5def5] px-2.5 py-1.5 text-[#7b88a8]" key={x}>
-                      {x}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-auto px-3.5 pt-2.5 pb-4 text-[11px] text-[#7b88a8]">{s.foot}</div>
-              </div>
-            </div>
+            <PhoneDemo lang={lang} label={h.phoneTag} />
             <span className="pa-tag">{h.phoneTag}</span>
           </div>
         </div>
