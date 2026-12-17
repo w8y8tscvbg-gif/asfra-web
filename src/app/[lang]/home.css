@@ -654,3 +654,10 @@ html[data-buy-bar] .home .buddy { translate: 0 -72px; }
   .home .pa .costs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
 }
 .home .top .pa-price s { color: rgba(255, 255, 255, 0.6); }
+.home .wd-more { margin-top: 4px; }
+.home .wd-more summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--royal); }
+.home .wd-more summary::-webkit-details-marker { display: none; }
+.home .wd-more summary::after { content: "+"; font-size: 18px; line-height: 1; }
+.home .wd-more[open] summary::after { content: "−"; }
+.home .top .wd-more summary { color: #fff; }
+.home .wd-more > p { margin-bottom: 8px; }

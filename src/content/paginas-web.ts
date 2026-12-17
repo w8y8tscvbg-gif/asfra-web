@@ -67,6 +67,8 @@ export type WebDesignText = {
     launchTag: string;
     /** "o {n} pagos de {x}": {n} payments of {x}. */
     partsLabel: string;
+    /** Button that opens what each plan includes. */
+    more: string;
     cta: string;
     waText: string;
     items: WebPlan[];
@@ -152,6 +154,7 @@ const es: WebDesignText = {
     launchNote: "Precio de lanzamiento hasta el 31 de enero de 2027. Desde el 1 de febrero:",
     launchTag: "Lanzamiento · hasta el 31 de enero",
     partsLabel: "o {n} pagos de {x} sin intereses",
+    more: "Ver qué incluye",
     cta: "Quiero este plan",
     waText: "Hola Julián, me interesa el plan",
     items: [
@@ -342,6 +345,7 @@ const en: WebDesignText = {
     launchNote: "Launch price until January 31, 2027. From February 1:",
     launchTag: "Launch price · until January 31",
     partsLabel: "or {n} interest-free payments of {x}",
+    more: "See what's included",
     cta: "I want this plan",
     waText: "Hi Julián, I'm interested in the plan",
     items: [

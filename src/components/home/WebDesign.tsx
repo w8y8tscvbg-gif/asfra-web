@@ -121,15 +121,19 @@ export function WebDesign({ lang }: { lang: Locale }) {
                     {t.plans.partsLabel.replace("{n}", String(p.parts)).replace("{x}", usd(Math.round((p.launch / p.parts) * 100) / 100))}
                   </span>
                 </div>
-                <p>{p.meta}</p>
-                <ul>
-                  {p.items.map((x) => (
-                    <li key={x}>
-                      <Check className="size-4 shrink-0" aria-hidden />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
+                {/* What the plan includes stays folded: one tap opens it (Julián: less text on the page). */}
+                <details className="wd-more">
+                  <summary>{t.plans.more}</summary>
+                  <p>{p.meta}</p>
+                  <ul>
+                    {p.items.map((x) => (
+                      <li key={x}>
+                        <Check className="size-4 shrink-0" aria-hidden />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
                 <a className={`btn ${p.top ? "white" : "blue"}`} href={whatsappLink(`${t.plans.waText} «${p.name}»`)} {...WA}>
                   {t.plans.cta}
                 </a>
