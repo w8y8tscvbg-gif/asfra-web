@@ -152,25 +152,9 @@ export function WebDesign({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section className="pa-b pa-soft">
-        <div className="in">
-          <Mono n="04">{t.costs.eyebrow}</Mono>
-          <Lines as="h2" lines={t.costs.title} />
-          <p className="pa-sub">{t.costs.sub}</p>
-          <ul className="costs">
-            {t.costs.items.map(([title, text]) => (
-              <li key={title}>
-                <b>{title}</b>
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section className="pa-b" id="proceso">
         <div className="in">
-          <Mono n="05">{t.how.eyebrow}</Mono>
+          <Mono n="04">{t.how.eyebrow}</Mono>
           <Lines as="h2" lines={t.how.title} />
           <ol className="pa-steps">
             {t.how.steps.map(([title, text], i) => (
@@ -190,7 +174,7 @@ export function WebDesign({ lang }: { lang: Locale }) {
 
       <section className="pa-b pa-dark" data-blue>
         <div className="in">
-          <Mono n="06" white>
+          <Mono n="05" white>
             {t.honest.eyebrow}
           </Mono>
           <Lines as="h2" lines={t.honest.title} />
@@ -208,7 +192,7 @@ export function WebDesign({ lang }: { lang: Locale }) {
 
       <section className="pa-b" id="preguntas">
         <div className="in">
-          <Mono n="07">{t.faq.eyebrow}</Mono>
+          <Mono n="06">{t.faq.eyebrow}</Mono>
           <Lines as="h2" lines={t.faq.title} />
           <Accordion items={t.faq.items} idPrefix="web-faq" />
         </div>
