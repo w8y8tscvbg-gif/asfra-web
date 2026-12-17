@@ -33,7 +33,10 @@ export function WebDesign({ lang }: { lang: Locale }) {
           <p className="pa-from">
             <span>{h.from}</span>
             <b>{usd(cheapest.launch)}</b>
-            <s className="opacity-60">{usd(cheapest.price)}</s>
+            <s className="opacity-60">
+              <span className="sr-only">{t.plans.regular} </span>
+              {usd(cheapest.price)}
+            </s>
             <span>{h.unit}</span>
             <small>
               <strong>{t.plans.launchTag}</strong>

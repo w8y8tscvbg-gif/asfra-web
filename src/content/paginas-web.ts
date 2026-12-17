@@ -44,7 +44,6 @@ export type WebDesignText = {
     text: string;
     from: string;
     unit: string;
-    terms: string;
     plansCta: string;
     waCta: string;
     waText: string;
@@ -60,8 +59,6 @@ export type WebDesignText = {
     unit: string;
     /** Shown next to the care-plan prices until Julián approves them. */
     tbc: string;
-    /** Under each plan price: "Precio de lanzamiento hasta el … Desde el …:" + regular price. */
-    launchNote: string;
     /** Short tag next to the hero price. */
     launchTag: string;
     /** Screen-reader text before the struck-through regular price. */
@@ -99,7 +96,6 @@ const es: WebDesignText = {
     text: "En español, en inglés o en los dos, lista para recibir clientes por WhatsApp.",
     from: "Desde",
     unit: "pago único",
-    terms: "Planes 1 y 2: mitad para empezar y mitad antes de publicar",
     plansCta: "Comparar planes",
     waCta: "Escríbeme por WhatsApp",
     waText: "Hola Julián, quiero una web para mi negocio",
@@ -117,7 +113,7 @@ const es: WebDesignText = {
         "Ves qué está funcionando",
         "Sabes cuántos te escriben y de dónde llegan: Facebook, Instagram o Google. Si vendes en línea, ves cada venta.",
       ],
-      ["key", "Todo queda a tu nombre", "Tu dirección web, tus cuentas y el código son tuyos. Si un día te vas, te lo llevas."],
+      ["key", "Todo queda a tu nombre", "Tu dirección web, tus cuentas y los archivos de tu página son tuyos. Si un día te vas, te lo llevas todo."],
     ],
   },
   case: {
@@ -142,7 +138,6 @@ const es: WebDesignText = {
     badge: "El que recomendamos",
     unit: "pago único",
     tbc: "Precio por confirmar",
-    launchNote: "Precio de lanzamiento hasta el 31 de enero de 2027. Desde el 1 de febrero:",
     launchTag: "Lanzamiento · hasta el 31 ene 2027",
     regular: "Precio normal desde el 1 de febrero de 2027:",
     partsLabel: "o {n} pagos de {x} sin intereses",
@@ -152,8 +147,8 @@ const es: WebDesignText = {
     items: [
       {
         id: "landing",
-        name: "Página que capta",
-        sub: "Una sola página para un servicio o un anuncio.",
+        name: "Página única",
+        sub: "Una sola página, en un idioma, para un servicio o un anuncio.",
         price: 1500,
         launch: 1200,
         parts: 2,
@@ -235,7 +230,7 @@ const es: WebDesignText = {
     items: [
       [
         "¿La web queda a mi nombre?",
-        "Sí. Tu dirección web y todas las cuentas son tuyas. Entramos como usuarios invitados y nos puedes quitar cuando quieras. Al recibir el último pago te pasamos el código a tu cuenta.",
+        "Sí. Tu dirección web y todas las cuentas son tuyas. Entramos como usuarios invitados y nos puedes quitar cuando quieras. Al recibir el último pago te pasamos todos los archivos de tu página.",
       ],
       ["¿Tengo que darles mis contraseñas?", "No, nunca. Te pedimos que nos invites como usuario en cada servicio y te mandamos una guía paso a paso."],
       ["¿Y si no tengo textos ni fotos?", "Los textos los escribimos con tu cuestionario. Las fotos son tuyas o, si aceptas, de banco con licencia libre."],
@@ -269,7 +264,6 @@ const en: WebDesignText = {
     text: "In English, Spanish or both, ready to bring you customers on WhatsApp.",
     from: "From",
     unit: "one-time",
-    terms: "Plans 1 and 2: half to start, half before launch",
     plansCta: "Compare plans",
     waCta: "Message me on WhatsApp",
     waText: "Hi Julián, I want a website for my business",
@@ -287,7 +281,7 @@ const en: WebDesignText = {
         "See what's working",
         "You see how many people reach out and where they came from: Facebook, Instagram or Google. If you sell online, you see every sale.",
       ],
-      ["key", "Everything in your name", "Your web address, your accounts and the code are yours. If you ever leave, you take it all with you."],
+      ["key", "Everything in your name", "Your web address, your accounts and your site's files are yours. If you ever leave, you take it all with you."],
     ],
   },
   case: {
@@ -312,7 +306,6 @@ const en: WebDesignText = {
     badge: "Our pick",
     unit: "one-time",
     tbc: "Price to be confirmed",
-    launchNote: "Launch price until January 31, 2027. From February 1:",
     launchTag: "Launch price · until Jan 31, 2027",
     regular: "Regular price from February 1, 2027:",
     partsLabel: "or {n} interest-free payments of {x}",
@@ -322,8 +315,8 @@ const en: WebDesignText = {
     items: [
       {
         id: "landing",
-        name: "Lead page",
-        sub: "One page for a service or an ad.",
+        name: "Single page",
+        sub: "One page, in one language, for a service or an ad.",
         price: 1500,
         launch: 1200,
         parts: 2,
@@ -405,10 +398,10 @@ const en: WebDesignText = {
     items: [
       [
         "Is the website in my name?",
-        "Yes. Your web address and every account are yours. We join as invited users and you can remove us anytime. Once the last payment is in, we transfer the code to your account.",
+        "Yes. Your web address and every account are yours. We join as invited users and you can remove us anytime. Once the last payment is in, we hand over all your site's files.",
       ],
       ["Do I have to give you my passwords?", "No, never. We ask you to invite us as a user on each service and send you a step-by-step guide."],
-      ["What if I don't have copy or photos?", "We write the copy from your questionnaire. Photos are yours or, if you agree, free-license stock."],
+      ["What if I don't have texts or photos?", "We write the texts from your questionnaire. Photos are yours or, if you agree, free-license stock."],
       ["Can I change things later?", "Each plan comes with rounds of changes. After launch, changes go through a care plan or by the hour."],
       ["How long does it take?", "From 7 business days to 6 weeks depending on the plan, once we have the deposit and all your materials."],
       [
