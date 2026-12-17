@@ -427,7 +427,7 @@
 }
 
 /* Part 3 */
-.home .p3 { height: 640svh; }
+.home .p3 { height: 320svh; }
 .home .p3 .stage { height: 100svh; padding-top: 92px; }
 .home .p3 .stage > .in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .home .pick > .in { display: grid; gap: 12px; }

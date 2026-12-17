@@ -1,4 +1,4 @@
-import { ChartColumn, Check, Lock, MessageCircle, Mic, Share2 } from "lucide-react";
+import { Check, FileText, Lock, MessageCircle, Mic, Share2, Upload } from "lucide-react";
 import { ViewTransition } from "react";
 import { AUTOPILOT_FILM, AUTOPILOT_ID, AUTOPILOT_PORTAL, AUTOPILOT_VIDEO, AUTOPILOT_WEEK_DEMO, autopilot as t, type PlanId } from "@/content/autopilot";
 import { whatsappLink } from "@/lib/site";
@@ -6,7 +6,8 @@ import { BuyBar, FilmVideo, HeroVideo, PlanButton } from "./AutopilotParts";
 import { Lines, Mono } from "./Lines";
 import { Accordion } from "./TrustSections";
 
-const INCLUDE_ICONS = [Mic, Share2, MessageCircle, ChartColumn];
+/** One per item of autopilot.includes.items, in the same order. */
+const INCLUDE_ICONS = [Mic, FileText, Share2, MessageCircle, Upload];
 
 /**
  * "Agencia en Piloto Automático": social media run for insurance agencies, sold right here.

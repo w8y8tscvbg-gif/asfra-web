@@ -3,22 +3,18 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { AUTOPILOT_WELCOME_PATH } from "@/content/autopilot";
-import { PIXEL_ID, trackLead, trackPageView, trackWhatsApp } from "@/lib/analytics";
+import { PIXEL_ID, trackPageView, trackWhatsApp } from "@/lib/analytics";
 import { contact } from "@/lib/site";
 
 /**
  * Meta pixel. Renders nothing at all when NEXT_PUBLIC_META_PIXEL_ID is unset, so the site
  * keeps loading no third-party script in development, in previews, or if the id is ever removed.
  *
- * Four jobs:
+ * Three jobs:
  *  1. Load the pixel and send the first PageView.
  *  2. Send a PageView on client-side navigation (the App Router does not reload the page,
  *     so without this every visit looks like a single page view).
- *  3. Catch the GoHighLevel form on /piloto-automatico. That form lives in an iframe on
- *     leadconnectorhq.com, so its submit cannot be read directly; GoHighLevel posts a message
- *     to the parent window instead. Only messages from that origin are read, and only ones
- *     that say a form was submitted.
- *  4. Count taps on any WhatsApp link, except on the welcome page: those people already bought.
+ *  3. Count taps on any WhatsApp link, except on the welcome page: those people already bought.
  * The sale itself is not reported here: the Piloto server tells Meta (Conversions API) once Stripe confirms the payment.
  */
 export function MetaPixel() {
@@ -34,20 +30,6 @@ export function MetaPixel() {
     trackPageView();
   }, [pathname]);
 
-  // The GoHighLevel form reports its submit by postMessage from its own origin.
-  useEffect(() => {
-    if (!PIXEL_ID) return;
-    const onMessage = (e: MessageEvent) => {
-      if (new URL(e.origin).hostname !== "api.leadconnectorhq.com") return;
-      const texto = typeof e.data === "string" ? e.data : JSON.stringify(e.data ?? "");
-      // GoHighLevel has used more than one shape over time; match the event, not a version.
-      if (!/form[\s_-]*submit|submitted|onFormSubmit/i.test(texto)) return;
-      trackLead("piloto-automatico");
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, []);
-
   // One listener for every WhatsApp link, present and future.
   useEffect(() => {
     if (!PIXEL_ID || pathname === AUTOPILOT_WELCOME_PATH) return;
@@ -58,7 +40,6 @@ export function MetaPixel() {
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
   }, [pathname]);
-
 
   if (!PIXEL_ID) return null;
 

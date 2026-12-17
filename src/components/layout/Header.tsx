@@ -1,9 +1,8 @@
 "use client";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Logo } from "@/components/ui/Logo";
 import { btn } from "@/components/ui/styles";
@@ -20,10 +19,10 @@ const BAR_H = 40;
 
 export function Header({ lang, t }: Props) {
   const pathname = usePathname();
-  const reduce = useReducedMotion();
   const [barOpen, setBarOpen] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > BAR_H);
@@ -33,14 +32,32 @@ export function Header({ lang, t }: Props) {
   }, []);
 
   useEffect(() => {
+    const d = menu.current;
+    if (!d) return;
     if (menuOpen) {
+      if (!d.open) d.showModal();
       window.__lenis?.stop();
       document.documentElement.style.overflow = "hidden";
     } else {
+      if (d.open) d.close();
       window.__lenis?.start();
       document.documentElement.style.overflow = "";
     }
   }, [menuOpen]);
+
+  // Escape closes the dialog by itself; its native "close" event brings the state along.
+  // Leaving the page with the menu open must not leave the page locked either.
+  useEffect(() => {
+    const d = menu.current;
+    if (!d) return;
+    const onClose = () => setMenuOpen(false);
+    d.addEventListener("close", onClose);
+    return () => {
+      d.removeEventListener("close", onClose);
+      window.__lenis?.start();
+      document.documentElement.style.overflow = "";
+    };
+  }, []);
 
   const home = localePath(lang, "/");
   const forYou = localePath(lang, "/para-ti");
@@ -142,19 +159,12 @@ export function Header({ lang, t }: Props) {
         </nav>
       </header>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            id="menu-movil"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t.nav.menu}
-            className="fixed inset-0 z-[70] flex flex-col bg-white"
-            initial={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
-            animate={reduce ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
-            exit={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: reduce ? 0.15 : 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-          >
+      <dialog
+        ref={menu}
+        id="menu-movil"
+        aria-label={t.nav.menu}
+        className="menu-movil fixed inset-0 z-[70] m-0 h-dvh max-h-none w-full max-w-none flex-col bg-white p-0 text-navy open:flex"
+      >
             <div className="flex h-20 items-center justify-between px-6">
               <Logo />
               <button
@@ -169,12 +179,7 @@ export function Header({ lang, t }: Props) {
             <ul className="flex flex-1 flex-col justify-center gap-2 px-6">
               {[...links, { href: quoteHref, label: t.nav.quote }].map((l, i) => (
                 <li key={l.href} className="overflow-hidden">
-                  <motion.span
-                    className="block"
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={{ y: 0 }}
-                    transition={{ delay: 0.25 + i * 0.07, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-                  >
+                  <span className="menu-item block" style={{ "--i": i } as CSSProperties}>
                     <Link
                       href={l.href}
                       onClick={() => setMenuOpen(false)}
@@ -183,7 +188,7 @@ export function Header({ lang, t }: Props) {
                       {l.label}
                       <ArrowUpRight className="size-7 text-royal" aria-hidden />
                     </Link>
-                  </motion.span>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -198,9 +203,7 @@ export function Header({ lang, t }: Props) {
                 {lang === "es" ? "English" : "Español"}
               </Link>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </dialog>
     </>
   );
 }

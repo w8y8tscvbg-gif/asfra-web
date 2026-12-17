@@ -1,15 +1,21 @@
 import type { MetadataRoute } from "next";
 import { AUTOPILOT_PATH } from "@/content/autopilot";
-import { localePath, locales } from "@/i18n/config";
+import { localePath, locales, type Locale } from "@/i18n/config";
 import { SERVICE_SLUGS, SITE_URL } from "@/lib/site";
+
+const url = (l: Locale, p: string) => `${SITE_URL}${localePath(l, p) === "/" ? "" : localePath(l, p)}`;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ["/", "/para-ti", "/agencias", "/contacto", ...SERVICE_SLUGS.map((s) => `/servicios/${s}`)];
   const all: MetadataRoute.Sitemap = paths.flatMap((p) =>
     locales.map((l) => ({
-      url: `${SITE_URL}${localePath(l, p) === "/" ? "" : localePath(l, p)}`,
+      url: url(l, p),
       alternates: {
-        languages: Object.fromEntries(locales.map((x) => [x, `${SITE_URL}${localePath(x, p) === "/" ? "" : localePath(x, p)}`])),
+        // Same codes as the pages' hreflang tags (src/lib/seo.ts): Spanish and English for the United States.
+        languages: {
+          ...Object.fromEntries(locales.map((x) => [x === "es" ? "es-US" : "en-US", url(x, p)])),
+          "x-default": url("es", p),
+        },
       },
       priority: p === "/" ? 1 : 0.7,
     })),

@@ -83,7 +83,7 @@ export function FilmVideo({ src, poster, label, sound, mute }: { src: string; po
 
   return (
     <>
-      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="auto" tabIndex={0} aria-label={label} />
+      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" tabIndex={0} aria-label={label} />
       <button className="pa-sound" type="button" onClick={toggle} aria-label={muted ? sound : mute}>
         {muted ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}
       </button>

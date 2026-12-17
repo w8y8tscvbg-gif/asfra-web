@@ -64,6 +64,8 @@ export const autopilot = {
       "Guiones escritos para tu agencia y tu estado",
       "Publicación programada en tus redes",
       "Apruebas cada video por WhatsApp",
+      // "Mi estudio" (the client's page on the Piloto server): brand, font, clips, their own videos and their networks.
+      "Mi estudio: sube también tus propios videos para Instagram y Facebook",
     ],
   },
   compare: {

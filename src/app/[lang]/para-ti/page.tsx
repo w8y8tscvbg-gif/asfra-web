@@ -68,6 +68,9 @@ export default async function ForYouPage({ params }: PageProps<"/[lang]/para-ti"
                   </li>
                 ))}
               </ul>
+              <a className="g-btn" href="#cotizar">
+                {h.forYou.cta} ↓
+              </a>
             </div>
             <div className="glass g-card g-rise" style={rise(2)}>
               <h2>{p.how}</h2>

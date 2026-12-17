@@ -1,5 +1,5 @@
 "use client";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -15,24 +15,27 @@ export function SmoothScroll() {
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
-    const lenis = new Lenis({
-      lerp: 0.1,
-      anchors: { offset: -96 },
-      autoRaf: false,
-    });
-    window.__lenis = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
+    // Phones and tablets scroll natively (Lenis does not smooth touch anyway), so they never load it.
+    const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    if (reduce || !mouse) return;
+
+    let lenis: Lenis | undefined;
+    let gone = false;
+    const tick = (time: number) => lenis?.raf(time * 1000);
+    import("lenis").then(({ default: L }) => {
+      if (gone) return;
+      lenis = new L({ lerp: 0.1, anchors: { offset: -96 }, autoRaf: false });
+      window.__lenis = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    });
 
     return () => {
+      gone = true;
       gsap.ticker.remove(tick);
-      lenis.destroy();
+      lenis?.destroy();
       window.__lenis = undefined;
     };
   }, []);

@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { DoorPage } from "@/components/gate/GlassHero";
 import { Autopilot } from "@/components/home/Autopilot";
 import { HomeMotion } from "@/components/home/HomeMotion";
-import { AUTOPILOT_PATH, autopilotMeta } from "@/content/autopilot";
+import { AUTOPILOT_FILM, AUTOPILOT_PATH, autopilot, autopilotMeta } from "@/content/autopilot";
 import { hasLocale, localePath } from "@/i18n/config";
+import { SITE_URL } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/piloto-automatico">): Promise<Metadata> {
   const { lang } = await params;
@@ -27,9 +28,28 @@ const PAY_LINKS = {
 export default async function AutopilotPage({ params }: PageProps<"/[lang]/piloto-automatico">) {
   const { lang } = await params;
   if (!hasLocale(lang) || lang !== "es") notFound();
+  // Product data for search engines: the two monthly plans with their prices.
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: autopilot.name,
+    description: autopilotMeta.description,
+    image: `${SITE_URL}${AUTOPILOT_FILM.poster}`,
+    brand: { "@type": "Brand", name: "ASFRA SERVICES" },
+    offers: autopilot.plans.items.map((p) => ({
+      "@type": "Offer",
+      name: p.name,
+      price: p.price,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: PAY_LINKS[p.id],
+      priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "USD", billingDuration: "P1M", unitText: "MON" },
+    })),
+  };
   return (
     <DoorPage>
       <div className="home pa-page pa-film-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd).replace(/</g, "\\u003c") }} />
         <Autopilot n="01" payLinks={PAY_LINKS} />
         <HomeMotion />
       </div>

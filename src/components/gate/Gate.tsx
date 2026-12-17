@@ -127,12 +127,23 @@ export function Gate({ title, sub, skip, you, agencies, pilot, other, logoAlt, p
         html.classList.remove("gate-intro");
         A.forEach((x) => x.cancel());
         added.forEach((x) => x.remove());
-        ov.removeEventListener("click", done);
+        ov.removeEventListener("click", onTap);
         removeEventListener("keydown", onKey);
       };
-      const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") done(); };
+      // Any key ends it; Tab then lands on the buttons as usual.
+      const onKey = () => done();
+      // A tap during the intro ends it and, if it fell where a button (or the language link) will be, opens it:
+      // the buttons work from the first moment, the intro never stands in the way.
+      const onTap = (e: globalThis.MouseEvent) => {
+        const hit = $$(".choice, .g-lang").find((el) => {
+          const r = el.getBoundingClientRect();
+          return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        });
+        done();
+        hit?.click();
+      };
       stopIntro = () => { cancelled = true; done(); };
-      ov.addEventListener("click", done);
+      ov.addEventListener("click", onTap);
       addEventListener("keydown", onKey);
 
       const run = () => {
@@ -149,7 +160,7 @@ export function Gate({ title, sub, skip, you, agencies, pilot, other, logoAlt, p
 <g filter="url(#ao-goo)">${ch.map(() => `<circle class="d" cx="${cx}" cy="${cy}" r="${R}" fill="url(#ao-drop)"/>`).join("")}</g>`;
         const il = document.createElement("img");
         il.className = "ilogo";
-        il.src = "/brand/asfra-logo.png";
+        il.src = "/brand/asfra-logo-256.webp";
         il.alt = "";
         Object.assign(il.style, { left: `${cx}px`, top: `${cy}px` });
         $(".curtain", ov).after(svg);

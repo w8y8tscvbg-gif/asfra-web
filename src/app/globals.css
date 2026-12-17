@@ -210,3 +210,13 @@ html[data-hero-end] .wa-fab {
     scroll-behavior: auto !important;
   }
 }
+
+/* Mobile menu (a native <dialog>, see Header.tsx): it unrolls from the top and its links rise one by one. */
+.menu-movil::backdrop { background: transparent; }
+.menu-movil[open] { animation: menu-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.menu-movil[open] .menu-item { animation: menu-item 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(0.25s + var(--i, 0) * 0.07s); }
+@keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes menu-item { from { translate: 0 110%; } to { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .menu-movil[open], .menu-movil[open] .menu-item { animation: none; }
+}
