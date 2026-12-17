@@ -25,7 +25,7 @@ declare global {
  * hide. It lives here, for production only, so measurement does not depend on a dashboard
  * variable that can be lost on a project move. The env var still wins when set.
  */
-const PIXEL_ID_PRODUCCION = "2178302582773226";
+const PIXEL_ID_PRODUCCION = "3222966501226720";
 
 export const PIXEL_ID =
   process.env.NEXT_PUBLIC_META_PIXEL_ID ||
