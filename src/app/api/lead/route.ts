@@ -1,10 +1,17 @@
 import { leadSchema } from "@/lib/leads";
+import { claimPhone, clientIp, countLead, fromOurSite, readSmallBody, releasePhone, tooMany } from "@/lib/spamGuard";
 import { submitLead } from "@/lib/submitLead";
 
 export async function POST(request: Request) {
+  // Only our own pages may post here; scripts hitting the API directly are refused.
+  if (!fromOurSite(request)) return Response.json({ ok: false, error: "forbidden" }, { status: 403 });
+
+  const raw = await readSmallBody(request);
+  if (raw === null) return Response.json({ ok: false, error: "too_large" }, { status: 413 });
+
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(raw);
   } catch {
     return Response.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
@@ -19,7 +26,20 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "invalid", issues: parsed.error.issues.map((i) => i.path.join(".")) }, { status: 422 });
   }
 
+  const ip = clientIp(request);
+  if (tooMany(ip)) {
+    return Response.json({ ok: false, error: "rate_limited" }, { status: 429, headers: { "retry-after": "600" } });
+  }
+
+  // The same phone again within minutes: the first one already reached the CRM. Answer ok, send nothing.
+  const phone = parsed.data.type === "quote" ? parsed.data.phone : parsed.data.whatsapp;
+  if (!claimPhone(phone)) return Response.json({ ok: true });
+
   const result = await submitLead(parsed.data);
-  if (!result.ok) return Response.json({ ok: false, error: result.reason }, { status: 503 });
+  if (!result.ok) {
+    releasePhone(phone);
+    return Response.json({ ok: false, error: result.reason }, { status: 503 });
+  }
+  countLead(ip);
   return Response.json({ ok: true });
 }

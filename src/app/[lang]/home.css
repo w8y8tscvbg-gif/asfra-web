@@ -563,7 +563,6 @@ html[data-cover-bottom] .home .buddy { opacity: 0; }
 .home .pa-cmp > li.us { background: var(--deep); color: #fff; border-color: var(--deep); box-shadow: 0 24px 50px -24px rgba(10, 47, 135, 0.7); }
 .home .pa-cmp > li.us small { color: rgba(255, 255, 255, 0.82); }
 .home .pa-cmp > li.us .p { color: #a9caff; }
-.home .pa p.pa-src { font-size: 12px; }
 .home .pa-plans { display: grid; gap: 12px; }
 .home .pa-plans > li { grid-template-rows: none; }
 .home .pa-price { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }

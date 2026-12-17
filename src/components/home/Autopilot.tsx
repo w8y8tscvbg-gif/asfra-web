@@ -157,7 +157,6 @@ export function Autopilot({ n, payLinks }: { n: string; payLinks: Partial<Record
               </li>
             ))}
           </ul>
-          <p className="pa-src">{t.compare.source}</p>
         </div>
       </section>
 
