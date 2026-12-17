@@ -16,8 +16,6 @@ const WA = { target: "_blank", rel: "noopener noreferrer" } as const;
  * "Páginas web": the website design service, in Spanish and English. Same sections, classes and colors as
  * Piloto Automático (.pa in home.css). There is no online payment: every button opens WhatsApp, we quote and
  * the client signs a written proposal.
- *
- * Prices are proposals until Julián approves them, so each one carries "Precio por confirmar" (plans.tbc).
  */
 export function WebDesign({ lang }: { lang: Locale }) {
   const t = webDesign[lang];
@@ -153,7 +151,6 @@ export function WebDesign({ lang }: { lang: Locale }) {
                 <span className="p">
                   {usd(price)}
                   {t.plans.perMonth}
-                  <small className="mt-1 block">{t.plans.tbc}</small>
                 </span>
                 <small>{text}</small>
               </li>

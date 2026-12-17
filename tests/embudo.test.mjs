@@ -99,17 +99,19 @@ test("seguridad: cabeceras en todas las páginas", async () => {
   assert.ok(r.headers.get("referrer-policy"));
 });
 
-test("páginas web: existe en ES y EN, con precio de lanzamiento y mantenimiento por confirmar", async () => {
+test("páginas web: existe en ES y EN, con precio de lanzamiento y mantenimiento aprobado", async () => {
   const es = textOf(await html("/paginas-web"));
   const en = textOf(await html("/en/paginas-web"));
-  has(es, /Precio por confirmar/, "«Precio por confirmar»");
+  has(es, /\$79\/mes/, "mantenimiento $79/mes");
+  has(es, /\$199\/mes/, "mantenimiento $199/mes");
+  assert.ok(!/por confirmar/i.test(es), "ya no debe decir «por confirmar»");
   has(es, /Lanzamiento · hasta el 31 ene 2027/, "fecha de fin del lanzamiento");
   has(en, /Launch price · until Jan 31, 2027/, "launch end date");
-  has(en, /Price to be confirmed/, "«Price to be confirmed»");
+  assert.ok(!/to be confirmed/i.test(en), "no «to be confirmed» left");
   const ld = [...(await html("/paginas-web")).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const service = ld.find((b) => b["@type"] === "Service");
   assert.ok(service, "falta el Service");
-  assert.ok(JSON.stringify(service).indexOf('"price"') === -1, "Google no debe recibir precios sin confirmar");
+  assert.ok(JSON.stringify(service).indexOf('"price"') === -1, "Google aún no recibe precios");
 });
 
 test("blog: índice con 6 artículos en cada idioma y todos responden", async () => {

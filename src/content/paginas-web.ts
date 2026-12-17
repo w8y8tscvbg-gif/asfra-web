@@ -5,8 +5,8 @@
  * PLAN PRICES (approved by Julián on 2026-12-17): `launch` is charged until LAUNCH_ENDS, `price` from the
  * day after. FTC rule (16 CFR 233.1): the struck-through price must really be charged after that date, so
  * when LAUNCH_ENDS passes, remove `launch` (or set a new end date only with a real reason).
- * Care-plan prices are still proposals: they keep "Precio por confirmar" (plans.tbc), and the structured
- * data for Google carries no price.
+ * Care-plan prices ($79 / $199 a month) approved by Julián on 2026-12-17. The structured data for Google
+ * still carries no price.
  */
 import type { Locale } from "@/i18n/config";
 
@@ -58,7 +58,6 @@ export type WebDesignText = {
     badge: string;
     unit: string;
     /** Shown next to the care-plan prices until Julián approves them. */
-    tbc: string;
     /** Short tag next to the hero price. */
     launchTag: string;
     /** Screen-reader text before the struck-through regular price. */
@@ -137,7 +136,6 @@ const es: WebDesignText = {
     sub: "Paga por partes, sin intereses: el plan 1 en 2 pagos y los planes 2 y 3 en 3 pagos iguales. El plazo cuenta desde el primer pago y tu material completo.",
     badge: "El que recomendamos",
     unit: "pago único",
-    tbc: "Precio por confirmar",
     launchTag: "Lanzamiento · hasta el 31 ene 2027",
     regular: "Precio normal desde el 1 de febrero de 2027:",
     partsLabel: "o {n} pagos de {x} sin intereses",
@@ -305,7 +303,6 @@ const en: WebDesignText = {
     sub: "Pay in parts, interest-free: plan 1 in 2 payments, plans 2 and 3 in 3 equal payments. The timeline starts with the first payment and all your materials.",
     badge: "Our pick",
     unit: "one-time",
-    tbc: "Price to be confirmed",
     launchTag: "Launch price · until Jan 31, 2027",
     regular: "Regular price from February 1, 2027:",
     partsLabel: "or {n} interest-free payments of {x}",
