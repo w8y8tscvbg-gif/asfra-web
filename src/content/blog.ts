@@ -35,6 +35,7 @@ const SRC = {
   cfoPurchasing: { label: "Florida Department of Financial Services · Purchasing Insurance", url: "https://www.myfloridacfo.com/division/consumers/purchasingInsurance" },
   s316061: { label: "Florida Statutes § 316.061", url: "https://www.flsenate.gov/Laws/Statutes/2026/316.061" },
   s316062: { label: "Florida Statutes § 316.062", url: "https://www.flsenate.gov/Laws/Statutes/2026/316.062" },
+  s316065: { label: "Florida Statutes § 316.065", url: "https://www.flsenate.gov/Laws/Statutes/2026/316.065" },
   s316066: { label: "Florida Statutes § 316.066", url: "https://www.flsenate.gov/Laws/Statutes/2026/316.066" },
   s627736: { label: "Florida Statutes § 627.736", url: "https://www.flsenate.gov/Laws/Statutes/2026/627.736" },
   s6269541: { label: "Florida Statutes § 626.9541", url: "https://www.flsenate.gov/Laws/Statutes/2026/626.9541" },
@@ -68,7 +69,7 @@ export const BLOG_POSTS: BlogPost[] = [
         {
           ul: [
             "PIP, mínimo $10,000. Paga el 80% de los gastos médicos necesarios y razonables por una lesión cubierta, hasta el límite, sin importar quién tuvo la culpa del accidente.",
-            "PDL, mínimo $10,000. Paga los daños que tú, o alguien que maneja tu vehículo asegurado, le causa a la propiedad de otra persona: otro carro, un poste o un edificio, por ejemplo.",
+            "PDL, mínimo $10,000. Paga los daños que tú causes, o que cause alguien que maneje tu vehículo asegurado, a la propiedad de otra persona: otro carro, un poste o un edificio, por ejemplo.",
           ],
         },
         { h: "¿Cuándo tienes que tenerlas?" },
@@ -90,7 +91,7 @@ export const BLOG_POSTS: BlogPost[] = [
         },
         { h: "El mínimo no cubre todo" },
         { p: "PIP cubre tus propias lesiones y PDL cubre la propiedad de otros. Ninguna de las dos paga las lesiones que le causes a otra persona: para eso existe la cobertura de responsabilidad por lesiones (Bodily Injury Liability o BI)." },
-        { p: "En Florida, la ley de responsabilidad financiera exige BI a ciertos conductores, por ejemplo a quienes causaron un accidente con lesiones o recibieron ciertas multas: mínimo $10,000 por persona y $20,000 por accidente. A quien fue condenado por manejar bajo la influencia (DUI) se le exige más: $100,000/$300,000 de BI y $50,000 de PDL." },
+        { p: "En Florida, la ley de responsabilidad financiera exige BI a ciertos conductores, por ejemplo a quienes causaron un accidente con lesiones o cometieron ciertas infracciones graves de tránsito: mínimo $10,000 por persona y $20,000 por accidente. A quien fue condenado por manejar bajo la influencia (DUI) se le exige más: $100,000/$300,000 de BI y $50,000 de PDL." },
         { p: "También hay coberturas opcionales, como conductor sin seguro (UM), choque (collision) y comprehensive. Cuánto te conviene es una decisión personal. Un agente con licencia puede explicarte las opciones para tu caso." },
       ],
     },
@@ -103,7 +104,7 @@ export const BLOG_POSTS: BlogPost[] = [
         {
           ul: [
             "PIP, at least $10,000. It pays 80% of necessary and reasonable medical expenses from a covered injury, up to the limit, no matter who caused the crash.",
-            "PDL, at least $10,000. It pays for damage that you, or someone driving your insured vehicle, cause to another person's property: another car, a pole or a building, for example.",
+            "PDL, at least $10,000. It pays for damage that you cause, or that someone driving your insured vehicle causes, to another person's property: another car, a pole or a building, for example.",
           ],
         },
         { h: "When do you need them?" },
@@ -125,7 +126,7 @@ export const BLOG_POSTS: BlogPost[] = [
         },
         { h: "The minimum does not cover everything" },
         { p: "PIP covers your own injuries and PDL covers other people's property. Neither one pays for injuries you cause to someone else: that is what Bodily Injury Liability (BI) is for." },
-        { p: "In Florida, the Financial Responsibility Law requires BI from certain drivers, for example those who caused a crash with injuries or received certain citations: at least $10,000 per person and $20,000 per crash. Drivers convicted of driving under the influence (DUI) must carry more: $100,000/$300,000 in BI and $50,000 in PDL." },
+        { p: "In Florida, the Financial Responsibility Law requires BI from certain drivers, for example those who caused a crash with injuries or committed certain serious traffic offenses: at least $10,000 per person and $20,000 per crash. Drivers convicted of driving under the influence (DUI) must carry more: $100,000/$300,000 in BI and $50,000 in PDL." },
         { p: "There are also optional coverages, such as uninsured motorist (UM), collision and comprehensive. How much you need is a personal decision. A licensed agent can explain the options for your situation." },
       ],
     },
@@ -134,7 +135,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "que-hacer-despues-de-un-accidente-en-florida",
     kind: "seguros",
     date: BLOG_DATE,
-    sources: [SRC.s316061, SRC.s316062, SRC.s316066, SRC.s627736, SRC.crashFaq, SRC.selfReportForm, SRC.cfoToolkit],
+    sources: [SRC.s316061, SRC.s316062, SRC.s316065, SRC.s316066, SRC.s627736, SRC.crashFaq, SRC.selfReportForm, SRC.cfoToolkit],
     es: {
       title: "Qué hacer después de un accidente de carro en Florida",
       description: "Los pasos que pide la ley de Florida después de un choque, cuándo hacer tu propio reporte y el plazo de 14 días para usar tu PIP.",
@@ -146,7 +147,7 @@ export const BLOG_POSTS: BlogPost[] = [
             "Detente en el lugar o lo más cerca posible. Si solo hubo daños y tu carro bloquea el tráfico, la ley pide hacer un esfuerzo razonable para moverlo.",
             "Ayuda a los heridos. La ley pide dar ayuda razonable a cualquier persona lesionada, incluido llevarla, o hacer que la lleven, a atención médica si es claro que la necesita o si lo pide.",
             "Da tus datos: nombre, dirección y el número de registro del vehículo que manejas. Si te lo piden, muestra tu licencia.",
-            "Llama a la policía para reportar el accidente cuando puedas, aunque parezca menor: un golpe pequeño puede costar más de lo que parece. Pide al oficial una copia del formulario de intercambio de información (Driver Exchange of Information).",
+            "Llama a la policía para reportar el accidente (la ley lo exige si hay heridos, fallecidos o daños aparentes de al menos $500; aun si parece menor, un golpe pequeño puede costar más de lo que parece). Pide al oficial una copia del formulario de intercambio de información (Driver Exchange of Information).",
             "Anota el nombre, la dirección y el teléfono de los testigos, por si tu compañía de seguros los necesita después.",
           ],
         },
@@ -154,12 +155,12 @@ export const BLOG_POSTS: BlogPost[] = [
         {
           ul: [
             "Llama a tu compañía de seguros y a tu agente cuanto antes. Si no reportas el accidente a tiempo, la compañía puede negar el reclamo.",
-            "Si te lastimaste, busca atención médica pronto. Para que tu PIP pague, la atención inicial tiene que ser dentro de los 14 días después del accidente. Si el médico determina que no tuviste una condición médica de emergencia, el pago se limita a $2,500.",
+            "Si te lastimaste, busca atención médica pronto. Para que tu PIP pague, la atención inicial tiene que ser dentro de los 14 días después del accidente. Si un médico u otro proveedor médico autorizado por la ley determina que no tuviste una condición médica de emergencia, el pago se limita a $2,500.",
             "Antes de reparar el carro, asegúrate de que la compañía de seguros revisó el daño. Tienes derecho a elegir el taller.",
           ],
         },
         { h: "¿Cuándo tienes que hacer tu propio reporte?" },
-        { p: "Si el choque causó daños a un vehículo u otra propiedad y no requiere un reporte de la policía, el conductor tiene que enviar un reporte escrito al Departamento de Seguridad en Carreteras y Vehículos Motorizados (FLHSMV) dentro de 10 días después del accidente. El formulario es el HSMV 90011S." },
+        { p: "Si el choque causó daños a un vehículo u otra propiedad y no requiere un reporte de la policía, el conductor tiene que enviar un reporte escrito al Departamento de Seguridad en Carreteras y Vehículos Motorizados (FLHSMV) dentro de los 10 días siguientes al accidente. El formulario es el HSMV 90011S." },
         { h: "Cómo pedir una copia del reporte" },
         { p: "Los reportes de choques se piden en FloridaCrashPortal.gov. Durante los primeros 60 días son confidenciales: solo los pueden pedir las personas involucradas y otras personas autorizadas por la ley, como sus agentes de seguro con licencia. Después de 60 días son públicos." },
         { h: "Si hubo lesiones o hay dudas" },
@@ -177,7 +178,7 @@ export const BLOG_POSTS: BlogPost[] = [
             "Stop at the scene or as close to it as possible. If there was only property damage and your car is blocking traffic, the law asks you to make every reasonable effort to move it.",
             "Help anyone who is hurt. The law requires reasonable assistance to injured people, including taking them, or arranging for them to be taken, to medical care if they clearly need it or ask for it.",
             "Give your information: name, address and the registration number of the vehicle you are driving. If asked, show your driver license.",
-            "Call the police to report the crash when you can, even if it seems minor: a small dent can cost more than it looks. Ask the officer for a copy of the Driver Exchange of Information form.",
+            "Call the police to report the crash (the law requires it if anyone is injured or killed, or if apparent property damage is at least $500; even if it seems minor, a small dent can cost more than it looks). Ask the officer for a copy of the Driver Exchange of Information form.",
             "Write down the names, addresses and phone numbers of witnesses, in case your insurance company needs them later.",
           ],
         },
@@ -185,7 +186,7 @@ export const BLOG_POSTS: BlogPost[] = [
         {
           ul: [
             "Call your insurance company and your agent as soon as possible. If you don't report the crash in time, the company may deny the claim.",
-            "If you are hurt, get medical care soon. For your PIP to pay, initial care must happen within 14 days after the crash. If the provider determines you did not have an emergency medical condition, payment is limited to $2,500.",
+            "If you are hurt, get medical care soon. For your PIP to pay, initial care must happen within 14 days after the crash. If a physician or other legally authorized medical provider determines you did not have an emergency medical condition, payment is limited to $2,500.",
             "Before repairing the car, make sure the insurance company has inspected the damage. You have the right to choose the repair shop.",
           ],
         },
@@ -209,7 +210,7 @@ export const BLOG_POSTS: BlogPost[] = [
       body: [
         { p: "Muchas personas nos preguntan si pueden asegurar su carro con ITIN o con la licencia de su país. La respuesta depende de cada compañía de seguros y de tu situación. Aquí está lo que dicen las fuentes oficiales, sin promesas." },
         { h: "Qué es el ITIN (y qué no es)" },
-        { p: "El ITIN es un número de 9 dígitos que da el IRS a personas que necesitan un número de contribuyente para los impuestos federales y no pueden tener un Seguro Social. Se puede pedir sin importar el estatus migratorio." },
+        { p: "El ITIN es un número de 9 dígitos que da el IRS a personas que necesitan un número de contribuyente para los impuestos federales y no son elegibles para un número de Seguro Social. Se puede pedir sin importar el estatus migratorio." },
         {
           ul: [
             "No te autoriza a trabajar en Estados Unidos.",
@@ -224,12 +225,12 @@ export const BLOG_POSTS: BlogPost[] = [
         {
           ul: [
             "Si estás de visita, el FLHSMV dice que puedes manejar si llevas contigo una licencia válida a tu nombre de tu país de residencia.",
-            "Si te haces residente de Florida, tienes que sacar la licencia de Florida dentro de 30 días. Según el FLHSMV, eres residente si, por ejemplo, inscribes a tus hijos en escuela pública, aceptas un empleo o vives en Florida más de seis meses seguidos.",
+            "Si te haces residente de Florida, tienes que sacar la licencia de Florida dentro de los 30 días siguientes. Según el FLHSMV, eres residente si, por ejemplo, inscribes a tus hijos en escuela pública, aceptas un empleo o vives en Florida más de seis meses seguidos.",
             "Si alquilas un carro, pregunta antes a la compañía de alquiler qué licencia acepta.",
           ],
         },
         { h: "Licencias de otros estados que Florida no acepta" },
-        { p: "El FLHSMV publica una lista de clases de licencia de otros estados que no son válidas en Florida, por ejemplo la de Connecticut marcada \"DO – Not for Federal Identification\" y la de Delaware \"Driving Privilege Only – Not Valid for Identification\". La misma página dice que otras clases pueden no ser válidas si el conductor no tiene presencia legal en Estados Unidos. Revisa la lista oficial antes de manejar." },
+        { p: "El FLHSMV publica una lista de clases de licencia de otros estados que no son válidas en Florida, por ejemplo la de Connecticut marcada \"DO – Not for Federal Identification\" y la de Delaware \"Driving Privilege Only – Not Valid for Identification\". La misma página advierte que la lista no es exhaustiva y que tampoco son válidas otras clases de licencia emitidas por otros estados exclusivamente a personas que no pueden demostrar presencia legal en Estados Unidos. Revisa la lista oficial antes de manejar." },
         { h: "Antes de cotizar" },
         {
           ul: [
@@ -267,7 +268,7 @@ export const BLOG_POSTS: BlogPost[] = [
           ],
         },
         { h: "Out-of-state licenses Florida does not accept" },
-        { p: "FLHSMV publishes a list of license classes from other states that are not valid in Florida, for example Connecticut's \"DO – Not for Federal Identification\" and Delaware's \"Driving Privilege Only – Not Valid for Identification\". The same page says other classes may not be valid if the driver is not lawfully present in the United States. Check the official list before you drive." },
+        { p: "FLHSMV publishes a list of license classes from other states that are not valid in Florida, for example Connecticut's \"DO – Not for Federal Identification\" and Delaware's \"Driving Privilege Only – Not Valid for Identification\". The same page notes the list is not exhaustive and that other out-of-state license classes issued exclusively to people who cannot prove lawful presence in the United States are also invalid. Check the official list before you drive." },
         { h: "Before you get a quote" },
         {
           ul: [
@@ -309,7 +310,7 @@ export const BLOG_POSTS: BlogPost[] = [
         { h: "5. Una cotización es un estimado" },
         { p: "Se calcula con la información que das. Si esa información cambia, el precio final puede cambiar." },
         { h: "6. Entiende el deducible" },
-        { p: "Un deducible más alto baja el pago mensual, pero lo pagas de tu bolsillo cada vez que haces un reclamo. Piensa cuánto podrías pagar si pasa algo." },
+        { p: "Un deducible más alto baja la prima, pero lo pagas de tu bolsillo cada vez que haces un reclamo bajo una cobertura con deducible (como choque o comprehensive). Piensa cuánto podrías pagar si pasa algo." },
         { h: "7. Pregunta por descuentos" },
         { p: "Algunas compañías dan descuentos, por ejemplo por un buen historial de manejo o por ciertos equipos de seguridad del carro. Pregunta cuáles hay y qué documentos necesitas." },
         { h: "8. Si tu carro es financiado" },
@@ -334,7 +335,7 @@ export const BLOG_POSTS: BlogPost[] = [
           ul: [
             "The vehicle: year, make, model and value.",
             "Your driving history: crashes and violations.",
-            "How much and what for you use the car (personal or commercial).",
+            "How much you drive and what you use the car for (personal or commercial).",
             "The area where you live.",
             "The driver's age and, in some cases, credit history.",
           ],
@@ -344,7 +345,7 @@ export const BLOG_POSTS: BlogPost[] = [
         { h: "5. A quote is an estimate" },
         { p: "It is calculated with the information you give. If that information changes, the final price may change." },
         { h: "6. Understand the deductible" },
-        { p: "A higher deductible lowers your premium, but you pay it out of pocket every time you file a claim. Think about how much you could pay if something happens." },
+        { p: "A higher deductible lowers your premium, but you pay it out of pocket every time you file a claim under a coverage that has a deductible (such as collision or comprehensive). Think about how much you could pay if something happens." },
         { h: "7. Ask about discounts" },
         { p: "Some companies offer discounts, for example for a clean driving record or certain safety equipment in the car. Ask which ones exist and what documents you need." },
         { h: "8. If your car is financed" },
