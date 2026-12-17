@@ -143,3 +143,22 @@ test("idioma: el botón EN de una página en español no lleva a /en/es/…", as
     has(page, new RegExp(`href="/en${p}"`), `enlace a /en${p}`);
   }
 });
+
+test("legal: textos finales, sin marcas, fuera de Google y con la opción de no rastreo", async () => {
+  for (const [p, re] of [["/privacidad", /Global Privacy Control/], ["/en/privacidad", /Global Privacy Control/], ["/terminos", /se renueva solo cada mes/i], ["/en/terminos", /renews automatically every month/i]]) {
+    const page = await html(p);
+    assert.ok(!/\[(ABOGADO|LAWYER|POR DEFINIR|TBD)|Borrador en revisión|Draft under/i.test(textOf(page)), `${p} aún tiene marcas de borrador`);
+    has(page, /<meta name="robots" content="[^"]*noindex/, `${p}: noindex hasta el sí de Julián`);
+    has(textOf(page), re, `${p}: texto clave`);
+  }
+  const privacy = await html("/privacidad");
+  has(privacy, /id="opciones"/, "sección #opciones");
+  has(privacy, /id="borrar-datos"/, "sección #borrar-datos (URL de borrado para Meta)");
+  has(await html("/para-ti"), /href="\/privacidad#opciones"/, "enlace «Tus opciones de privacidad» en el pie");
+});
+
+test("legal: el permiso de cotización nombra solo a ASFRA y el registro de agencias pide su propia casilla", async () => {
+  const quote = textOf(await html("/para-ti"));
+  has(quote, /ASFRA me dirá su nombre y me pedirá permiso/, "permiso uno a uno en la cotización");
+  assert.equal((await lead({ type: "agency", lang: "es", agencyName: "Agencia Prueba", state: "FL", license: "A123", whatsapp: "3055550123", email: "a@b.co", capacity: 3, website: "" })).status, 422, "sin casilla debe rechazarse");
+});

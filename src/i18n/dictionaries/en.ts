@@ -105,6 +105,9 @@ const en: Dictionary = {
     next: "Next",
     back: "Back",
     step: "Step {n} of 2",
+    consent:
+      "I agree that ASFRA SERVICES LLC may message me on WhatsApp, by text or by email and call the number I gave, about my agency registration and its services for agencies, including with automated dialing (automated calls or messages) or recorded messages. Agreeing is not a condition of purchase. To opt out, reply STOP or BAJA. See the",
+    consentLink: "Privacy Policy",
     submit: "Register my agency",
     sending: "Sending…",
     success: "Thank you! We received your agency's registration and will contact you.",
@@ -174,7 +177,7 @@ const en: Dictionary = {
       open: "Open now · until 10 p.m. (Miami time)",
       closed: "Closed now · we open at 8 a.m. (Miami time)",
       team: [["Julián Ascencio", "CEO"], ["Luciana Francese", "Manager"], ["Mateo Francese", "Sales"], ["Carolina Witjens", "Sales"], ["Alejo Ribas", "Sales"]],
-      facts: [["Hours", "Every day, 8 a.m. to 10 p.m. (Miami time)"], ["Languages", "Spanish and English"], ["Where", "13 states"]],
+      facts: [["Hours", "Every day, 8 a.m. to 10 p.m. Miami time (calls only 8 a.m. to 8 p.m. your time)"], ["Languages", "Spanish and English"], ["Where", "13 states"]],
       phoneLabel: "Phone and WhatsApp",
       emailLabel: "Email",
       igLabel: "Instagram",
@@ -190,7 +193,7 @@ const en: Dictionary = {
         ["Can I insure my car with a foreign driver's license?", "Yes. You can insure your car with a license from another country."],
         ["Do I need a Social Security number for my LLC or my ITIN?", "No. You don't need a Social Security number for your ITIN or your LLC."],
         ["Are you the insurance company?", "No. ASFRA is not an insurance company. We connect you with licensed insurance agencies in your state."],
-        ["What are your hours?", "Every day, Sunday to Sunday, 8 a.m. to 10 p.m., Miami time."],
+        ["What are your hours?", "Every day, Sunday to Sunday, 8 a.m. to 10 p.m., Miami time. We only call between 8 a.m. and 8 p.m., your local time."],
       ],
     },
     ready: {
@@ -221,7 +224,7 @@ const en: Dictionary = {
     phonePlaceholder: "(305) 555-0123",
     disclosure: "ASFRA is not an insurance company. It connects you with licensed insurance agencies in your state.",
     consent:
-      "I agree that ASFRA SERVICES LLC and licensed insurance agencies may contact me by call, text message or WhatsApp about my quote, including with automated systems. Agreeing is not a condition of purchase. I can opt out at any time. See the",
+      "I agree that ASFRA SERVICES LLC may call me and message me by text or WhatsApp at the number I gave, about my quote, including with automated dialing (automated calls or messages) or recorded messages. Before passing my details to an insurance agency or another provider (such as an attorney for accident assistance), ASFRA will tell me its name and ask my permission. Agreeing is not a condition of purchase. To opt out, reply STOP or BAJA. See the",
     consentLink: "Privacy Policy",
     errName: "Enter your name.",
     errPhone: "Enter a 10-digit phone number.",
@@ -229,8 +232,8 @@ const en: Dictionary = {
     send: "Send",
     sending: "Sending…",
     thanks: "Thank you, {name}! We got your details.",
-    nextOpen: "We're open. We'll contact you soon by phone or WhatsApp.",
-    nextClosed: "We open at 8 a.m. (Miami time). We'll contact you as soon as we open.",
+    nextOpen: "We're open. We'll reply soon on WhatsApp; if you prefer a call, we only call between 8 a.m. and 8 p.m., your local time.",
+    nextClosed: "We open at 8 a.m. (Miami time). We'll contact you during business hours (calls only starting at 8 a.m., your local time).",
     sendByWhatsapp: "Also send by WhatsApp",
     again: "Start over",
     error: "We couldn't send the form. Try again or message us on",
@@ -238,6 +241,7 @@ const en: Dictionary = {
   legal: {
     privacy: "Privacy",
     terms: "Terms",
+    choices: "Your privacy choices",
     notInsurer: "ASFRA SERVICES LLC is not an insurance company.",
   },
   validation: {

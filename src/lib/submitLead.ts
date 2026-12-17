@@ -84,9 +84,10 @@ export function toCrmPayload(lead: Lead) {
     service_slug: "",
     service_name: "",
     requested_service: "",
-    contact_consent: "",
-    contact_consent_text: "",
-    contact_consent_at: "",
+    // Proof of the agency's consent to be contacted (WhatsApp, text, call, email): what it agreed to and when.
+    contact_consent: "yes",
+    contact_consent_text: (lead.lang === "en" ? en : es).agencyForm.consent.replace(/\s*(Ver la|See the)$/, ""),
+    contact_consent_at: base.received_at,
     agency_name: lead.agencyName.trim(),
     license_number: lead.license.trim(),
     weekly_capacity: String(lead.capacity),

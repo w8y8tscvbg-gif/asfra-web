@@ -102,12 +102,15 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
           <p>
             © <CurrentYear /> ASFRA SERVICES LLC. {t.footer.rights} {t.legal.notInsurer}
           </p>
-          <nav aria-label={`${t.legal.privacy} · ${t.legal.terms}`} className="flex gap-5">
+          <nav aria-label={`${t.legal.privacy} · ${t.legal.terms}`} className="flex flex-wrap gap-x-5">
             <Link href={localePath(lang, "/privacidad")} className="inline-flex min-h-9 items-center hover:text-white">
               {t.legal.privacy}
             </Link>
             <Link href={localePath(lang, "/terminos")} className="inline-flex min-h-9 items-center hover:text-white">
               {t.legal.terms}
+            </Link>
+            <Link href={`${localePath(lang, "/privacidad")}#opciones`} className="inline-flex min-h-9 items-center hover:text-white">
+              {t.legal.choices}
             </Link>
           </nav>
         </div>

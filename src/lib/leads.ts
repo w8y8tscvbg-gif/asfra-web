@@ -31,6 +31,8 @@ export const agencySchema = z.object({
   whatsapp: phone,
   email: z.email({ error: "email" }),
   capacity: z.number({ error: "number" }).int("number").min(1, "number").max(10000, "number"),
+  /** The agency agreed to be contacted by ASFRA on WhatsApp, text, call and email (WhatsApp and the TCPA ask for it). */
+  consent: z.literal(true, { error: "consent" }),
   website: honeypot,
   lang,
 });
