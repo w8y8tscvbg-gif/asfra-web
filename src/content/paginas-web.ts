@@ -49,7 +49,6 @@ export type WebDesignText = {
     waCta: string;
     waText: string;
     phoneTag: string;
-    sample: { brand: string; h: string; p: string; b1: string; b2: string; f: string[]; foot: string };
   };
   gets: { eyebrow: string; title: string[]; sub: string; items: [WebGetIcon, string, string][] };
   case: { eyebrow: string; title: string[]; sub: string; link: string; items: Pair[]; note: string };
@@ -65,6 +64,8 @@ export type WebDesignText = {
     launchNote: string;
     /** Short tag next to the hero price. */
     launchTag: string;
+    /** Screen-reader text before the struck-through regular price. */
+    regular: string;
     /** "o {n} pagos de {x}": {n} payments of {x}. */
     partsLabel: string;
     /** Button that opens what each plan includes. */
@@ -77,7 +78,6 @@ export type WebDesignText = {
     perMonth: string;
     maintNote: string;
   };
-  costs: { eyebrow: string; title: string[]; sub: string; items: Pair[] };
   how: { eyebrow: string; title: string[]; steps: Pair[] };
   honest: { eyebrow: string; title: string[]; text: string; noTitle: string; no: string[] };
   faq: { eyebrow: string; title: string[]; items: Pair[] };
@@ -96,7 +96,7 @@ const es: WebDesignText = {
   hero: {
     name: "Páginas web para tu negocio",
     title: ["Páginas web profesionales", "para tu negocio", "sin saber de *tecnología*"],
-    text: "En español e inglés, lista para recibir clientes por WhatsApp.",
+    text: "En español, en inglés o en los dos, lista para recibir clientes por WhatsApp.",
     from: "Desde",
     unit: "pago único",
     terms: "Planes 1 y 2: mitad para empezar y mitad antes de publicar",
@@ -104,15 +104,6 @@ const es: WebDesignText = {
     waCta: "Escríbeme por WhatsApp",
     waText: "Hola Julián, quiero una web para mi negocio",
     phoneTag: "Negocio de ejemplo",
-    sample: {
-      brand: "Rivera Plumbing",
-      h: "Plomería en Miami, hoy mismo.",
-      p: "Destapes, fugas y calentadores. Precio antes de empezar.",
-      b1: "Pedir cotización",
-      b2: "Escribir por WhatsApp",
-      f: ["Nombre", "Teléfono", "¿Qué necesitas?"],
-      foot: "Privacidad · Términos",
-    },
   },
   gets: {
     eyebrow: "Qué recibes",
@@ -152,7 +143,8 @@ const es: WebDesignText = {
     unit: "pago único",
     tbc: "Precio por confirmar",
     launchNote: "Precio de lanzamiento hasta el 31 de enero de 2027. Desde el 1 de febrero:",
-    launchTag: "Lanzamiento · hasta el 31 de enero",
+    launchTag: "Lanzamiento · hasta el 31 ene 2027",
+    regular: "Precio normal desde el 1 de febrero de 2027:",
     partsLabel: "o {n} pagos de {x} sin intereses",
     more: "Ver qué incluye",
     cta: "Quiero este plan",
@@ -212,24 +204,11 @@ const es: WebDesignText = {
       },
     ],
     maint: [
-      ["Mantenimiento Básico", 79, "Seguridad, copias, revisión de formularios y píxel, y 30 minutos de cambios al mes."],
+      ["Mantenimiento Básico", 79, "Seguridad, copias, revisión de formularios y de la medición, y 30 minutos de cambios al mes."],
       ["Mantenimiento Crecimiento", 199, "Lo del Básico, 2 horas de cambios al mes, una sección nueva al trimestre e informe mensual."],
     ],
     perMonth: "/mes",
     maintNote: "El mantenimiento es opcional y sin permanencia: se cancela con 30 días de aviso.",
-  },
-  costs: {
-    eyebrow: "Lo que pagas aparte",
-    title: ["Sin sorpresas:", "*esto lo pagas tú*, a tu nombre"],
-    sub: "No está dentro del precio. Lo contratas con tu tarjeta y queda a tu nombre. Precios públicos de referencia; pueden cambiar.",
-    items: [
-      ["Dominio", "Cada año, en tu registrador."],
-      ["Hosting (Vercel Pro)", "$20 al mes por usuario que publica. Usamos 1."],
-      ["Comisiones de Stripe", "Solo si cobras en la web: 2.9 % + 30¢ por cobro con tarjeta de EE. UU."],
-      ["Correo profesional", "Opcional. Ej.: Google Workspace desde $7 por usuario al mes, plan anual."],
-      ["Anuncios", "Si decides anunciarte, directo a Meta o Google."],
-      ["Tu abogado", "Revisa privacidad, términos y las reglas de tu sector."],
-    ],
   },
   how: {
     eyebrow: "Cómo trabajamos",
@@ -239,7 +218,7 @@ const es: WebDesignText = {
       ["Propuesta por escrito", "Alcance, precio fijo, pagos y fechas."],
       ["Anticipo y cuestionario", "Un cuestionario para contarnos todo. Accesos solo por invitación, nunca contraseñas."],
       ["Diseño privado", "Lo ves en tu celular antes que nadie y pides cambios."],
-      ["Revisión antes de publicar", "Velocidad, SEO, seguridad, formularios y medición, revisados por alguien distinto de quien la hizo."],
+      ["Revisión antes de publicar", "Velocidad, Google, seguridad, formularios y medición, revisados por alguien distinto de quien la hizo."],
       ["Publicación y entrega", "Tu dominio, tus cuentas y una guía de dónde está cada cosa."],
     ],
   },
@@ -287,7 +266,7 @@ const en: WebDesignText = {
   hero: {
     name: "Websites for your business",
     title: ["Professional websites", "for your business", "*no tech skills* needed"],
-    text: "In English and Spanish, ready to bring you customers on WhatsApp.",
+    text: "In English, Spanish or both, ready to bring you customers on WhatsApp.",
     from: "From",
     unit: "one-time",
     terms: "Plans 1 and 2: half to start, half before launch",
@@ -295,15 +274,6 @@ const en: WebDesignText = {
     waCta: "Message me on WhatsApp",
     waText: "Hi Julián, I want a website for my business",
     phoneTag: "Sample business",
-    sample: {
-      brand: "Rivera Plumbing",
-      h: "Plumbing in Miami, today.",
-      p: "Clogs, leaks and water heaters. Price before we start.",
-      b1: "Get a quote",
-      b2: "Message us on WhatsApp",
-      f: ["Name", "Phone", "What do you need?"],
-      foot: "Privacy · Terms",
-    },
   },
   gets: {
     eyebrow: "What you get",
@@ -343,7 +313,8 @@ const en: WebDesignText = {
     unit: "one-time",
     tbc: "Price to be confirmed",
     launchNote: "Launch price until January 31, 2027. From February 1:",
-    launchTag: "Launch price · until January 31",
+    launchTag: "Launch price · until Jan 31, 2027",
+    regular: "Regular price from February 1, 2027:",
     partsLabel: "or {n} interest-free payments of {x}",
     more: "See what's included",
     cta: "I want this plan",
@@ -363,7 +334,7 @@ const en: WebDesignText = {
           "WhatsApp and call buttons",
           "Know where every customer came from",
           "Ready to measure your Facebook, Instagram and Google ads",
-          "Copy written by us",
+          "Texts written by us",
         ],
       },
       {
@@ -381,7 +352,7 @@ const en: WebDesignText = {
           "Set up so people in your city find you on Google",
           "Know where every customer came from",
           "See how many people reach out from your ads",
-          "Copy in both languages",
+          "Texts in both languages",
         ],
       },
       {
@@ -403,24 +374,11 @@ const en: WebDesignText = {
       },
     ],
     maint: [
-      ["Basic care", 79, "Security, backups, form and pixel checks, and 30 minutes of changes a month."],
+      ["Basic care", 79, "Security, backups, form and tracking checks, and 30 minutes of changes a month."],
       ["Growth care", 199, "Everything in Basic, 2 hours of changes a month, a new section each quarter and a monthly report."],
     ],
     perMonth: "/mo",
     maintNote: "Care plans are optional with no commitment: cancel with 30 days' notice.",
-  },
-  costs: {
-    eyebrow: "What you pay separately",
-    title: ["No surprises:", "*you pay these*, in your name"],
-    sub: "Not included in the price. You sign up with your card and it stays in your name. Public reference prices; they may change.",
-    items: [
-      ["Domain", "Every year, at your registrar."],
-      ["Hosting (Vercel Pro)", "$20 a month per user who deploys. We use 1."],
-      ["Stripe fees", "Only if you take payments: 2.9% + 30¢ per US card charge."],
-      ["Business email", "Optional. E.g. Google Workspace from $7 per user a month, annual plan."],
-      ["Ads", "If you choose to advertise, paid directly to Meta or Google."],
-      ["Your lawyer", "Reviews privacy, terms and your industry's rules."],
-    ],
   },
   how: {
     eyebrow: "How we work",
@@ -430,7 +388,7 @@ const en: WebDesignText = {
       ["Written proposal", "Scope, fixed price, payments and dates."],
       ["Deposit and questionnaire", "A questionnaire to tell us everything. Access by invitation only, never passwords."],
       ["Private design", "You see it on your phone first and ask for changes."],
-      ["Pre-launch check", "Speed, SEO, security, forms and tracking, checked by someone other than who built it."],
+      ["Pre-launch check", "Speed, Google, security, forms and tracking, checked by someone other than who built it."],
       ["Launch and handover", "Your domain, your accounts and a guide to where everything lives."],
     ],
   },

@@ -24,7 +24,7 @@ const SAMPLES: Record<Locale, Sample[]> = {
       brand: "Bella Studio",
       kind: "Salón de belleza",
       h: "Tu mejor look empieza aquí",
-      rating: "4.9 · 128 reseñas",
+      rating: "Abierto hoy · 9am–7pm",
       cta: "Reservar cita",
       chips: ["Corte", "Color", "Uñas"],
       from: "María",
@@ -36,7 +36,7 @@ const SAMPLES: Record<Locale, Sample[]> = {
       brand: "Sabor Latino",
       kind: "Restaurante",
       h: "Comida casera, hecha con amor",
-      rating: "4.8 · 342 reseñas",
+      rating: "Abierto hoy · 11am–10pm",
       cta: "Ver el menú",
       chips: ["Almuerzo", "Domicilio", "Catering"],
       from: "Carlos",
@@ -48,7 +48,7 @@ const SAMPLES: Record<Locale, Sample[]> = {
       brand: "Torres Seguros",
       kind: "Agencia de seguros",
       h: "Protege lo que más quieres",
-      rating: "5.0 · 87 reseñas",
+      rating: "Cotiza en 2 minutos",
       cta: "Cotizar gratis",
       chips: ["Auto", "Casa", "Vida"],
       from: "Ana",
@@ -62,7 +62,7 @@ const SAMPLES: Record<Locale, Sample[]> = {
       brand: "Bella Studio",
       kind: "Beauty salon",
       h: "Your best look starts here",
-      rating: "4.9 · 128 reviews",
+      rating: "Open today · 9am–7pm",
       cta: "Book now",
       chips: ["Haircut", "Color", "Nails"],
       from: "Maria",
@@ -74,7 +74,7 @@ const SAMPLES: Record<Locale, Sample[]> = {
       brand: "Sabor Latino",
       kind: "Restaurant",
       h: "Home-style food, made with love",
-      rating: "4.8 · 342 reviews",
+      rating: "Open today · 11am–10pm",
       cta: "See the menu",
       chips: ["Lunch", "Delivery", "Catering"],
       from: "Carlos",
@@ -86,7 +86,7 @@ const SAMPLES: Record<Locale, Sample[]> = {
       brand: "Torres Insurance",
       kind: "Insurance agency",
       h: "Protect what matters most",
-      rating: "5.0 · 87 reviews",
+      rating: "Quote in 2 minutes",
       cta: "Free quote",
       chips: ["Auto", "Home", "Life"],
       from: "Ana",
@@ -112,7 +112,7 @@ export function PhoneDemo({ lang, label }: { lang: Locale; label: string }) {
             </div>
             <small>{s.kind}</small>
             <strong>{s.h}</strong>
-            <em>★★★★★ {s.rating}</em>
+            <em>{s.rating}</em>
           </div>
           <div className="wd-body">
             <span className="wd-cta">{s.cta}</span>

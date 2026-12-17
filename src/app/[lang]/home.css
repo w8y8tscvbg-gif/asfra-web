@@ -495,8 +495,8 @@ html[data-form-bottom] .home .buddy { opacity: 0; }
 .home .pa-inc i { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: rgba(0, 93, 255, 0.1); color: var(--royal); }
 .home .pa-plans > li { position: relative; display: grid; gap: 8px; align-content: start; grid-template-rows: auto auto 1fr auto; padding: 24px 18px 18px; border-radius: 24px; background: #fff; border: 1px solid var(--line); }
 .home .pa-plans h3 { font-size: 26px; }
-.home .pa-plans > li > ul { display: grid; gap: 10px; align-content: start; margin: 10px 0 16px; }
-.home .pa-plans > li > ul li { display: flex; gap: 10px; font-size: 15px; line-height: 1.4; }
+.home .pa-plans > li > ul, .home .pa-plans .wd-more > ul { display: grid; gap: 10px; align-content: start; margin: 10px 0 16px; }
+.home .pa-plans > li > ul li, .home .pa-plans .wd-more > ul li { display: flex; gap: 10px; font-size: 15px; line-height: 1.4; }
 .home .pa-plans svg.lucide { margin-top: 3px; color: var(--royal); }
 .home .pa-plans .btn { width: 100%; padding: 0 12px; font-size: 15px; }
 .home .pa-plans > li.top { background: var(--deep); color: #fff; border-color: var(--deep); box-shadow: 0 24px 50px -24px rgba(10, 47, 135, 0.7); }

@@ -115,16 +115,19 @@ export function WebDesign({ lang }: { lang: Locale }) {
                   <span className="wd-tag">{t.plans.launchTag}</span>
                   <div className="pa-price">
                     <b>{usd(p.launch)}</b>
-                    <s>{usd(p.price)}</s>
+                    <s>
+                      <span className="sr-only">{t.plans.regular} </span>
+                      {usd(p.price)}
+                    </s>
                   </div>
                   <span className="wd-parts">
                     {t.plans.partsLabel.replace("{n}", String(p.parts)).replace("{x}", usd(Math.round((p.launch / p.parts) * 100) / 100))}
                   </span>
                 </div>
                 {/* What the plan includes stays folded: one tap opens it (Julián: less text on the page). */}
+                <p>{p.meta}</p>
                 <details className="wd-more">
                   <summary>{t.plans.more}</summary>
-                  <p>{p.meta}</p>
                   <ul>
                     {p.items.map((x) => (
                       <li key={x}>
