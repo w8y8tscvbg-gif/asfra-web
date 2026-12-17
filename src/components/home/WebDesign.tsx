@@ -37,7 +37,6 @@ export function WebDesign({ lang }: { lang: Locale }) {
             <small>
               <strong>{t.plans.tbc}</strong>
             </small>
-            <small>{h.terms}</small>
           </p>
           <a className="btn white pa-hero-cta" href="#planes">
             {h.plansCta}
