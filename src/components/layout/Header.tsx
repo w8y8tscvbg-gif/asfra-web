@@ -7,6 +7,7 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { Logo } from "@/components/ui/Logo";
 import { btn } from "@/components/ui/styles";
 import { AUTOPILOT_NAV, AUTOPILOT_PATH, AUTOPILOT_PLANS_NAV } from "@/content/autopilot";
+import { WEB_DESIGN_PATH, webDesign } from "@/content/paginas-web";
 import { localePath, stripLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/es";
 
@@ -66,11 +67,14 @@ export function Header({ lang, t }: Props) {
     { href: localePath(lang, "/agencias"), label: t.nav.agencies },
     // Spanish-only page.
     ...(lang === "es" ? [{ href: AUTOPILOT_PATH, label: AUTOPILOT_NAV }] : []),
+    { href: localePath(lang, WEB_DESIGN_PATH), label: webDesign[lang].nav },
     { href: localePath(lang, "/contacto"), label: t.nav.contact },
   ];
   // The Piloto Automático page sells one thing: no insurance-quote ribbon, and the button goes to its plans.
   const onPilot = stripLocale(pathname) === AUTOPILOT_PATH;
-  const ribbon = barOpen && !onPilot;
+  // The websites page sells websites too: no insurance ribbon, and the button goes to its plans.
+  const onWeb = stripLocale(pathname) === WEB_DESIGN_PATH;
+  const ribbon = barOpen && !onPilot && !onWeb;
   const quoteHref = `${forYou}#cotizar`;
   const rest = stripLocale(pathname);
   const otherLang: Locale = lang === "es" ? "en" : "es";
@@ -119,7 +123,7 @@ export function Header({ lang, t }: Props) {
             <Logo priority />
           </Link>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="whitespace-nowrap rounded-full px-2.5 py-2 text-[15px] text-navy/80 transition-colors hover:text-navy lg:px-4">
@@ -141,8 +145,8 @@ export function Header({ lang, t }: Props) {
               <span className={lang === "en" ? "text-navy" : "text-navy/45"}>EN</span>
             </Link>
             <Magnetic strength={0.25}>
-              <Link href={onPilot ? "#planes" : quoteHref} className={`${btn.primary} !min-h-11 !px-5`}>
-                {onPilot ? AUTOPILOT_PLANS_NAV : t.nav.quote}
+              <Link href={onPilot || onWeb ? "#planes" : quoteHref} className={`${btn.primary} !min-h-11 !px-5`}>
+                {onPilot ? AUTOPILOT_PLANS_NAV : onWeb ? (lang === "es" ? "Ver planes" : "See plans") : t.nav.quote}
               </Link>
             </Magnetic>
             <button
@@ -151,7 +155,7 @@ export function Header({ lang, t }: Props) {
               aria-label={t.nav.menu}
               aria-expanded={menuOpen}
               aria-controls="menu-movil"
-              className="grid size-11 place-items-center rounded-xl bg-navy/[0.05] md:hidden"
+              className="grid size-11 place-items-center rounded-xl bg-navy/[0.05] lg:hidden"
             >
               <Menu className="size-5" aria-hidden />
             </button>

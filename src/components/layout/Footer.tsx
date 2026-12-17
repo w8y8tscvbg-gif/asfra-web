@@ -4,6 +4,8 @@ import { RevealText } from "@/components/motion/RevealText";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
 import { container } from "@/components/ui/styles";
+import { BLOG_PATH, BLOG_UI } from "@/content/blog";
+import { WEB_DESIGN_PATH, webDesign } from "@/content/paginas-web";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/es";
 import { contact, SERVICE_SLUGS } from "@/lib/site";
@@ -44,6 +46,16 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
               <li>
                 <Link href={localePath(lang, "/agencias")} className="inline-flex min-h-9 items-center hover:text-white">
                   {t.nav.agencies}
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(lang, WEB_DESIGN_PATH)} className="inline-flex min-h-9 items-center hover:text-white">
+                  {webDesign[lang].nav}
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(lang, BLOG_PATH)} className="inline-flex min-h-9 items-center hover:text-white">
+                  {BLOG_UI[lang].title}
                 </Link>
               </li>
               <li>
