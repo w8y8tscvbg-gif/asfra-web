@@ -187,7 +187,7 @@ const en: Dictionary = {
         ["Which states do you work in?", "13: California, Texas, Mississippi, Alabama, Florida, Georgia, South Carolina, North Carolina, Virginia, Maryland, Pennsylvania, New Jersey and Connecticut."],
         ["How do I contact you?", "Through the form, by phone or on WhatsApp at 650-460-3470."],
         ["How much does a quote cost?", "Nothing. Quotes are free."],
-        ["Can I insure my car with a foreign driver's license?", "Yes. You can insure your car with a license from another country."],
+        ["Can I insure my car with a foreign driver's license?", "Yes, many companies accept it; it depends on each one."],
         ["Do I need a Social Security number for my LLC or my ITIN?", "No. You don't need a Social Security number for your ITIN or your LLC."],
         ["Are you the insurance company?", "No. ASFRA is not an insurance company. We connect you with licensed insurance agencies in your state."],
         ["What are your hours?", "Every day, Sunday to Sunday, 8 a.m. to 10 p.m., Miami time."],

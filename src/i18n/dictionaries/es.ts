@@ -185,7 +185,7 @@ const es = {
         ["¿En qué estados trabajan?", "En 13: California, Texas, Mississippi, Alabama, Florida, Georgia, South Carolina, North Carolina, Virginia, Maryland, Pennsylvania, New Jersey y Connecticut."],
         ["¿Cómo los contacto?", "Por el formulario, por teléfono o por WhatsApp al 650-460-3470."],
         ["¿Cuánto cuesta cotizar?", "Nada. Cotizar es gratis."],
-        ["¿Puedo asegurar mi carro con licencia de otro país?", "Sí. Puedes asegurar tu carro con licencia de otro país."],
+        ["¿Puedo asegurar mi carro con licencia de otro país?", "Sí, muchas compañías lo aceptan; depende de cada una."],
         ["¿Necesito Social Security para mi LLC o mi ITIN?", "No. No necesitas Social Security para tu ITIN ni para tu LLC."],
         ["¿Ustedes son la aseguradora?", "No. ASFRA no es una aseguradora. Te conectamos con agencias de seguros con licencia en tu estado."],
         ["¿En qué horario atienden?", "Todos los días, de domingo a domingo, de 8 a. m. a 10 p. m., hora de Miami."],
