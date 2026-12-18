@@ -1,14 +1,19 @@
 "use client";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AUTOPILOT_WELCOME_PATH } from "@/content/autopilot";
 import { PIXEL_ID, trackPageView, trackWhatsApp } from "@/lib/analytics";
+import { onPrivacyChoice, trackingAllowed } from "@/lib/privacyChoice";
 import { contact } from "@/lib/site";
 
 /**
  * Meta pixel. Renders nothing at all when NEXT_PUBLIC_META_PIXEL_ID is unset, so the site
  * keeps loading no third-party script in development, in previews, or if the id is ever removed.
+ *
+ * It loads only after the page knows the visitor has not said no (Global Privacy Control or "No vender ni compartir"
+ * on the privacy page). If they say no later, consent is revoked on the spot and nothing more is sent.
+ * There is no <noscript> image: without JavaScript the choice cannot be read, so nothing is sent then either.
  *
  * Three jobs:
  *  1. Load the pixel and send the first PageView.
@@ -20,6 +25,19 @@ import { contact } from "@/lib/site";
 export function MetaPixel() {
   const pathname = usePathname();
   const first = useRef(true);
+  // Unknown on the server and on the first paint: the pixel waits until the browser says it may load.
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    if (!PIXEL_ID) return;
+    const sync = () => {
+      const ok = trackingAllowed();
+      setAllowed(ok);
+      if (!ok) window.fbq?.("consent", "revoke");
+    };
+    sync();
+    return onPrivacyChoice(sync);
+  }, []);
 
   // PageView on client-side navigation. The script's own init already sent the first one.
   useEffect(() => {
@@ -41,11 +59,10 @@ export function MetaPixel() {
     return () => document.removeEventListener("click", onClick, true);
   }, [pathname]);
 
-  if (!PIXEL_ID) return null;
+  if (!PIXEL_ID || !allowed) return null;
 
   return (
-    <>
-      <Script id="meta-pixel" strategy="afterInteractive">
+    <Script id="meta-pixel" strategy="afterInteractive">
         {`!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -54,18 +71,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
-      </Script>
-      <noscript>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          height="1"
-          width="1"
-          style={{ display: "none" }}
-          alt=""
-          src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`}
-        />
-      </noscript>
-    </>
+fbq('consent','grant');fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
+    </Script>
   );
 }

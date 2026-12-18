@@ -616,6 +616,9 @@ html[data-cover-bottom] .home .buddy { opacity: 0; }
 .home .pa-plans .btn.white { color: var(--royal); }
 .home .pa p.pa-secure { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .home .pa-secure svg { color: var(--royal); }
+.home .pa p.pa-renews { padding-top: 12px; font-size: 12.5px; line-height: 1.4; color: inherit; opacity: 0.8; }
+.home .pa p.pa-renewal { max-width: 34rem; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.home .pa-renewal a { color: inherit; text-decoration: underline; }
 .home .pa-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 39; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.88); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 0.3s; }
 .home .pa-bar.on { transform: none; }
 .home .pa-bar > div { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.3; color: var(--muted); }

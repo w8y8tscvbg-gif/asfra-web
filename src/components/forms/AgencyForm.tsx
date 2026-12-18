@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { btn } from "@/components/ui/styles";
-import type { Locale } from "@/i18n/config";
+import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/es";
 import { trackLead } from "@/lib/analytics";
 import { fmt } from "@/lib/fmt";
@@ -39,6 +39,8 @@ export function AgencyForm({ lang, t, onStateChange }: Props) {
       license: "",
       whatsapp: "",
       email: "",
+      // The box starts unticked; the schema only accepts `true`.
+      consent: false as unknown as true,
       website: "",
     },
   });
@@ -137,6 +139,29 @@ export function AgencyForm({ lang, t, onStateChange }: Props) {
               {...register("capacity", { valueAsNumber: true })}
             />
           </Field>
+          <div className={`md:col-span-2 ${hideOnMobile(2)}`}>
+            <label className="flex gap-3 text-sm leading-relaxed text-navy/75">
+              <input
+                id={id("consent")}
+                type="checkbox"
+                className="mt-1 size-4 shrink-0 accent-royal"
+                {...aria("consent")}
+                {...register("consent")}
+              />
+              <span>
+                {t.agencyForm.consent}{" "}
+                <a href={localePath(lang, "/privacidad")} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy underline">
+                  {t.agencyForm.consentLink}
+                </a>
+                .
+              </span>
+            </label>
+            {errors.consent ? (
+              <p id={`${id("consent")}-error`} role="alert" className="mt-1.5 text-sm text-red-600">
+                {msg(errors.consent.message)}
+              </p>
+            ) : null}
+          </div>
         </fieldset>
       </div>
 

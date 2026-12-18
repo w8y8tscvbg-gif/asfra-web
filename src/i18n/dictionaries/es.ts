@@ -103,6 +103,9 @@ const es = {
     next: "Siguiente",
     back: "Atrás",
     step: "Paso {n} de 2",
+    consent:
+      "Acepto que ASFRA SERVICES LLC me escriba por WhatsApp, mensaje de texto o correo y me llame al número que di, sobre el registro de mi agencia y sus servicios para agencias, incluso con marcación automática (llamadas o mensajes automáticos) o mensajes grabados. Aceptar no es obligatorio para comprar. Para cancelar, responde STOP o BAJA. Ver la",
+    consentLink: "Política de privacidad",
     submit: "Registrar mi agencia",
     sending: "Enviando…",
     success: "¡Gracias! Recibimos el registro de tu agencia y te contactaremos.",
@@ -172,7 +175,7 @@ const es = {
       open: "Abiertos ahora · hasta las 10 p. m. (hora de Miami)",
       closed: "Cerrado ahora · abrimos a las 8 a. m. (hora de Miami)",
       team: [["Julián Ascencio", "CEO"], ["Luciana Francese", "Manager"], ["Mateo Francese", "Ventas"], ["Carolina Witjens", "Ventas"], ["Alejo Ribas", "Ventas"]],
-      facts: [["Horario", "Todos los días, de 8 a. m. a 10 p. m. (hora de Miami)"], ["Idiomas", "Español e inglés"], ["Dónde", "13 estados"]],
+      facts: [["Horario", "Todos los días, de 8 a. m. a 10 p. m. hora de Miami (llamadas solo de 8 a. m. a 8 p. m. en tu zona)"], ["Idiomas", "Español e inglés"], ["Dónde", "13 estados"]],
       phoneLabel: "Teléfono y WhatsApp",
       emailLabel: "Correo",
       igLabel: "Instagram",
@@ -188,7 +191,7 @@ const es = {
         ["¿Puedo asegurar mi carro con licencia de otro país?", "Sí, muchas compañías lo aceptan; depende de cada una."],
         ["¿Necesito Social Security para mi LLC o mi ITIN?", "No. No necesitas Social Security para tu ITIN ni para tu LLC."],
         ["¿Ustedes son la aseguradora?", "No. ASFRA no es una aseguradora. Te conectamos con agencias de seguros con licencia en tu estado."],
-        ["¿En qué horario atienden?", "Todos los días, de domingo a domingo, de 8 a. m. a 10 p. m., hora de Miami."],
+        ["¿En qué horario atienden?", "Todos los días, de domingo a domingo, de 8 a. m. a 10 p. m., hora de Miami. Solo llamamos de 8 a. m. a 8 p. m., hora de tu zona."],
       ],
     },
     ready: {
@@ -219,7 +222,7 @@ const es = {
     phonePlaceholder: "(305) 555-0123",
     disclosure: "ASFRA no es una aseguradora. Te conecta con agencias de seguros con licencia en tu estado.",
     consent:
-      "Acepto que ASFRA SERVICES LLC y agencias de seguros con licencia me contacten por llamada, mensaje de texto o WhatsApp sobre mi cotización, incluso con sistemas automáticos. Aceptar no es obligatorio para comprar. Puedo cancelar cuando quiera. Ver la",
+      "Acepto que ASFRA SERVICES LLC me llame y me escriba por mensaje de texto o WhatsApp al número que di, sobre mi cotización, incluso con marcación automática (llamadas o mensajes automáticos) o mensajes grabados. Antes de pasar mis datos a una agencia de seguros o a otro proveedor (como un abogado en asistencia en accidentes), ASFRA me dirá su nombre y me pedirá permiso. Aceptar no es obligatorio para comprar. Para cancelar, responde STOP o BAJA. Ver la",
     consentLink: "Política de privacidad",
     errName: "Escribe tu nombre.",
     errPhone: "Escribe un teléfono de 10 dígitos.",
@@ -227,8 +230,8 @@ const es = {
     send: "Enviar",
     sending: "Enviando…",
     thanks: "¡Gracias, {name}! Recibimos tus datos.",
-    nextOpen: "Estamos abiertos. Te contactamos pronto por teléfono o WhatsApp.",
-    nextClosed: "Abrimos a las 8 a. m. (hora de Miami). Te contactamos en cuanto abramos.",
+    nextOpen: "Estamos abiertos. Te respondemos pronto por WhatsApp; si prefieres llamada, solo llamamos de 8 a. m. a 8 p. m., hora de tu zona.",
+    nextClosed: "Abrimos a las 8 a. m. (hora de Miami). Te contactamos en horario de atención (llamadas solo desde las 8 a. m., hora de tu zona).",
     sendByWhatsapp: "Enviar también por WhatsApp",
     again: "Empezar de nuevo",
     error: "No pudimos enviar el formulario. Inténtalo de nuevo o escríbenos por",
@@ -236,6 +239,7 @@ const es = {
   legal: {
     privacy: "Privacidad",
     terms: "Términos",
+    choices: "Tus opciones de privacidad",
     notInsurer: "ASFRA SERVICES LLC no es una aseguradora.",
   },
   validation: {

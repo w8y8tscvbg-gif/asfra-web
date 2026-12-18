@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { container } from "@/components/ui/styles";
 import type { LegalDoc } from "@/content/legal";
+import { PrivacyChoices } from "./PrivacyChoices";
 
 /** Turns **text** into bold. */
 function Rich({ text }: { text: string }) {
@@ -24,7 +25,7 @@ export function LegalPage({ doc, updatedLabel }: { doc: LegalDoc; updatedLabel: 
         </p>
         <p className="mt-6 text-lg leading-relaxed text-navy/80">{doc.intro}</p>
         {doc.sections.map((s, i) => (
-          <section key={s.h} className="mt-10">
+          <section key={s.h} id={s.id} className="mt-10 scroll-mt-28">
             <h2 className="flex items-baseline gap-3 text-2xl">
               <span className="font-mono text-sm text-royal">{String(i + 1).padStart(2, "0")}</span>
               {s.h}
@@ -48,6 +49,7 @@ export function LegalPage({ doc, updatedLabel }: { doc: LegalDoc; updatedLabel: 
                 <Rich text={s.box} />
               </p>
             ) : null}
+            {s.choices && doc.choices ? <PrivacyChoices t={doc.choices} /> : null}
           </section>
         ))}
       </div>

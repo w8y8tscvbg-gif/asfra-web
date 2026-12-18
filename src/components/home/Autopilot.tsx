@@ -1,4 +1,5 @@
 import { Check, FileText, Lock, MessageCircle, Mic, Share2 } from "lucide-react";
+import Link from "next/link";
 import { ViewTransition } from "react";
 import { AUTOPILOT_FILM, AUTOPILOT_ID, AUTOPILOT_PORTAL, AUTOPILOT_VIDEO, AUTOPILOT_WEEK_DEMO, autopilot as t, type PlanId } from "@/content/autopilot";
 import { whatsappLink } from "@/lib/site";
@@ -66,6 +67,7 @@ export function Autopilot({ n, payLinks }: { n: string; payLinks: Partial<Record
                       </li>
                     ))}
                   </ul>
+                  <p className="pa-renews">{t.plans.renewsCard(p.price)}</p>
                   <PlanButton
                     className={`btn ${p.top ? "white" : "blue"}`}
                     href={link || whatsappLink(t.plans.fallback(p.name))}
@@ -87,6 +89,10 @@ export function Autopilot({ n, payLinks }: { n: string; payLinks: Partial<Record
           <p className="pa-secure">
             <Lock className="size-4 shrink-0" aria-hidden />
             {t.plans.secure}
+          </p>
+          <p className="pa-renewal">
+            {t.plans.renewal.text} <Link href="/terminos#b3">{t.plans.renewal.terms}</Link> {t.plans.renewal.and}{" "}
+            <Link href="/privacidad">{t.plans.renewal.privacy}</Link>.
           </p>
           <a className="pa-alt" href={whatsappLink(t.close.altMessage)} target="_blank" rel="noopener noreferrer">
             {t.close.alt}

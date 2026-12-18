@@ -109,6 +109,15 @@ export const autopilot = {
     ],
     note: ["Sin costo de inicio", "Mes a mes, sin contrato", "Cancela cuando quieras"],
     secure: "Pago seguro con tarjeta · cobro mensual automático",
+    /** Shown under the plans, before the card is asked for (ROSCA: material terms before billing). */
+    /** One line inside each plan card, right above its payment button. */
+    renewsCard: (price: number) => "Se cobra hoy $" + price + " y después cada mes, el mismo día, hasta que canceles.",
+    renewal: {
+      text: "Se cobra hoy ($197 o $297 según tu plan) y después cada mes, el mismo día, hasta que canceles. Si cancelas antes de tu próximo cobro, en tu cuenta, por WhatsApp o por correo, no se te vuelve a cobrar. Al pagar aceptas los",
+      terms: "Términos",
+      and: "y la",
+      privacy: "Política de privacidad",
+    },
     /** Used only while the payment links are not set up: the button opens WhatsApp with the plan already written. */
     fallback: (plan: string) => `Hola, quiero activar el plan ${plan} de Piloto Automático.`,
   },
@@ -117,7 +126,7 @@ export const autopilot = {
     title: ["Preguntas *frecuentes*"],
     items: [
       ["¿Cuándo se me cobra?", "El primer pago es hoy, al activar tu plan. Después se cobra solo cada mes, el mismo día."],
-      ["¿Cómo cancelo?", "Desde tu cuenta: tocas \"¿Ya eres cliente? Administra tu plan\" al final de esta página, entras con tu correo y tocas \"Cancelar\". Sigues activo hasta el final del mes que pagaste. Sin contratos ni penalidades."],
+      ["¿Cómo cancelo?", "Desde tu cuenta: tocas \"¿Ya eres cliente? Administra tu plan\" al final de esta página, entras con tu correo y tocas \"Cancelar\". También puedes pedirlo por WhatsApp (650-460-3470) o correo (info@asfraservices.com). Sigues activo hasta el final del mes que pagaste. Sin contratos ni penalidades."],
       ["¿Tengo que grabar video?", "No. Solo lees los guiones en notas de voz por WhatsApp. Si quieres, también puedes mandar fotos o videos de tu oficina."],
       ["¿Qué necesitan de mí para empezar?", "El nombre de tu agencia, tu logo, tus colores y acceso a tus redes. Te los pedimos por WhatsApp después de pagar."],
       ["¿Puedo cambiar de plan?", "Sí, cuando quieras, desde tu cuenta. Si subes de plan, empieza de inmediato. Si bajas, se aplica en tu siguiente mes."],
